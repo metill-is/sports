@@ -14,9 +14,10 @@ judging, 2026-11-26).
 - **Don't ask permission for these.** Do them.
 - **Tell: the landing hook writes the log row.** When your `git push` or `gh pr merge` lands on `main`, the hook
   (`cockpit/tools/log_landing.py`, owner 2026-11-30: "Yes, mechanise it") writes
-  `cockpit/log/<yyyy-mm>/<ts>-claude-land-<sha12>.json` in the private cockpit repo, with a computed and checked
-  `reverse` command, and tells you "Logged `<path>`; revert: `<cmd>`". Relay that line; don't write a second row. An
-  auto-merge that lands later is logged by the next trigger or session start.
+  `cockpit/log/<yyyy-mm>/<ts>-claude-land-<sha12>.json` in the private cockpit repo, with a computed `reverse`
+  command (checked to apply cleanly on `main` when written; data and ledger commits are never in it), and tells you
+  "Logged `<path>`; revert: `<cmd>`". Relay that line; don't write a second row. A queued or pending landing (busy
+  hook, auto-merge) is logged by the next trigger or session start.
 - **Write the row yourself only** when the hook says it could not, or when the action is not a landing on `main` (a
   re-run job, freed space): `cockpit/log/<yyyy-mm>/<ts>-<writer>-<id>.json` (`id, ts, station, tier: "claude", title,
   why, reverse, refs`), committed and pushed; `reverse` is the exact command that undoes it.

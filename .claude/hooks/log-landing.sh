@@ -24,6 +24,21 @@ if [ "$mode" = post ]; then
   esac
 fi
 
+# When the writer is missing or crashes on a real push/merge, say so: the rule reads silence as "logged".
+cannot_run() {
+  printf '%s' "$input" | python3 -I -c '
+import json, re, sys
+try:
+    cmd = str(json.load(sys.stdin).get("tool_input", {}).get("command", ""))
+except Exception:
+    sys.exit(0)
+if re.search(r"\bgit\b[^\n]*\bpush\b|\bgh\b[^\n]*\bpr\b[^\n]*\bmerge\b", cmd):
+    msg = ("The landing hook could not run (" + sys.argv[1] + "). If this command landed on main, write the log row "
+           "yourself as .claude/rules/decision-policy.md says. Say this in your reply.")
+    print(json.dumps({"hookSpecificOutput": {"hookEventName": "PostToolUse", "additionalContext": msg}}))
+' "$1" 2>/dev/null
+}
+
 dir=$(mktemp -d "${TMPDIR:-/tmp}/log-landing.XXXXXX") || exit 0
 tool="$dir/log_landing.py"
 cleanup() { rm -f "$tool" "$dir/input.json"; rmdir "$dir" 2>/dev/null; }
@@ -33,13 +48,16 @@ if ! git -C "$cockpit" show refs/remotes/origin/main:tools/log_landing.py >"$too
     cp "$cockpit/tools/log_landing.py" "$tool"
   else
     cleanup
+    [ "$mode" = post ] && cannot_run "writer not found on $cockpit origin/main"
     exit 0
   fi
 fi
 
 case "$mode" in
   post)
-    printf '%s' "$input" | python3 -I "$tool" hook
+    if ! printf '%s' "$input" | python3 -I "$tool" hook; then
+      cannot_run "the writer failed"
+    fi
     cleanup
     ;;
   session-start)
