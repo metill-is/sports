@@ -26,6 +26,13 @@ fi
 
 # When the writer is missing or crashes on a real push/merge, say so: the rule reads silence as "logged".
 cannot_run() {
+  if ! command -v python3 >/dev/null 2>&1; then     # no python: a cruder match, a fixed message
+    local re='git.{0,250}push|gh.{0,80}pr.{0,80}merge'
+    if [[ $input =~ $re ]]; then
+      printf '%s\n' '{"hookSpecificOutput": {"hookEventName": "PostToolUse", "additionalContext": "The landing hook could not run (python3 not found). If this command landed on main, write the log row yourself as .claude/rules/decision-policy.md says. Say this in your reply."}}'
+    fi
+    return 0
+  fi
   printf '%s' "$input" | python3 -I -c '
 import json, re, sys
 try:
