@@ -1,6 +1,6 @@
 # Lengjan discovery — proposed competitions
 
-Generated: 2026-11-26T17:20:09Z
+Generated: 2026-11-30T19:45:21Z
 Unmodelled competitions offered (in our sports/countries): 0
 
 _No new modelled competitions to wire._
