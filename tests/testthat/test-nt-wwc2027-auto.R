@@ -25,7 +25,13 @@ test_that("the listed round 2 parses into 16 unplayed legs, the ties the right w
   expect_equal(sum(legs$leg == 1L), 8L)
   expect_true(all(is.na(legs$goals_home)))
   ties <- unplayed()
-  expect_identical(wwc2027_apply_results(ties, legs), ties)
+  # Nothing is finished: only the kick-off dates are filled, for every tie.
+  dated <- wwc2027_apply_results(ties, legs)
+  expect_true(all(dated$leg1_date == "2026-12-01"))
+  expect_true(all(dated$leg2_date == "2026-12-05"))
+  same <- setdiff(names(ties), c("leg1_date", "leg2_date"))
+  expect_identical(dated[same], ties[same])
+  expect_identical(wwc2027_apply_results(dated, legs), dated)
   # Every UEFA name is the ties table's (martj42) spelling.
   expect_setequal(c(legs$home, legs$away), c(ties$team_a, ties$team_b))
 })
@@ -40,6 +46,10 @@ test_that("round 1 as it finished: the 90-minute score, and the winner after ext
   pb <- legs[legs$home == "Poland" & legs$away == "Belgium", ]
   expect_equal(pb$leg, 2L)
   expect_equal(c(pb$goals_home, pb$goals_away), c(2L, 1L))
+  expect_equal(c(pb$total_home, pb$total_away), c(3L, 2L))
+  expect_equal(c(pb$pens_home, pb$pens_away), c(4L, 3L))
+  expect_identical(pb$reason, "WIN_ON_PENALTIES")
+  expect_identical(pb$date, "2026-10-13")
   expect_identical(pb$winner, "Poland")
   ties <- data.frame(
     team_a = "Belgium", team_b = "Poland", leg1_goals_a = NA_integer_,
@@ -48,6 +58,11 @@ test_that("round 1 as it finished: the 90-minute score, and the winner after ext
   out <- wwc2027_apply_results(ties, legs[legs$home %in% c("Belgium", "Poland") & legs$away %in% c("Belgium", "Poland"), ])
   expect_equal(c(out$leg1_goals_a, out$leg1_goals_b), c(1L, 0L))
   expect_identical(out$winner, "Poland")
+  # Second leg with Poland at home: 3-2 after extra time (Belgium 2), 3-3 on
+  # aggregate, Poland 4-3 on penalties.
+  expect_equal(c(out$leg2_goals_a, out$leg2_goals_b), c(2L, 3L))
+  expect_equal(c(out$leg2_pens_a, out$leg2_pens_b), c(3L, 4L))
+  expect_identical(out$decided_in, "penalties")
 })
 
 test_that("finished first legs fill the scores; live and unplayed legs leave the table alone", {
@@ -72,9 +87,88 @@ test_that("finished second legs set the winners, penalties included; a thin feed
   expect_false(anyNA(leg2$winner))
   expect_identical(leg2$winner[leg2$team_b == "Republic of Ireland"], "Republic of Ireland") # on penalties
   expect_identical(leg2$winner[leg2$team_a == "Portugal"], "Iceland")
+  # Iceland 1-1 Portugal at home: 3-2 on aggregate in 90 minutes.
+  ice <- leg2[leg2$team_a == "Portugal", ]
+  expect_equal(c(ice$leg2_goals_a, ice$leg2_goals_b), c(1L, 1L))
+  expect_identical(ice$decided_in, "regulation")
+  expect_true(is.na(ice$leg2_pens_a) && is.na(ice$leg2_pens_b))
+  # Ireland 1-0 Poland, 1-1 on aggregate, a goalless extra time, 4-3 on penalties.
+  irl <- leg2[leg2$team_b == "Republic of Ireland", ]
+  expect_equal(c(irl$leg2_goals_a, irl$leg2_goals_b), c(0L, 1L))
+  expect_equal(c(irl$leg2_pens_a, irl$leg2_pens_b), c(3L, 4L))
+  expect_identical(irl$decided_in, "penalties")
+  expect_identical(sort(unique(leg2$decided_in)), c("penalties", "regulation"))
   # The feed going back to "upcoming" (or empty) keeps what was recorded.
   expect_identical(wwc2027_apply_results(leg2, wwc2027_uefa_legs(fx("uefa_round2_upcoming.json"))), leg2)
   expect_identical(wwc2027_apply_results(leg2, wwc2027_uefa_legs(list())), leg2)
+})
+
+# A two-leg feed for one tie, A (home first) v B, in the feed's shape.
+mini_feed <- function(leg1 = c(1L, 0L), reg2 = c(1L, 0L), tot2 = reg2, pens2 = NULL,
+                      winner = "B", reason = "WIN_ON_AGGREGATE") {
+  match <- function(home, away, leg, reg, tot, pens = NULL, win = NULL) {
+    score <- list(regular = list(home = reg[1], away = reg[2]), total = list(home = tot[1], away = tot[2]))
+    if (!is.null(pens)) score$penalty <- list(home = pens[1], away = pens[2])
+    m <- list(
+      round = list(metaData = list(name = "WEQ Play-offs Round 2")),
+      homeTeam = list(internationalName = home), awayTeam = list(internationalName = away),
+      leg = list(number = leg), status = "FINISHED",
+      kickOffTime = list(dateTime = sprintf("2026-12-0%dT17:00:00Z", if (leg == 1L) 1L else 5L)),
+      score = score
+    )
+    if (!is.null(win)) m$winner <- list(aggregate = list(reason = reason, team = list(internationalName = win)))
+    m
+  }
+  list(
+    match("A", "B", 1L, leg1, leg1),
+    match("B", "A", 2L, reg2, tot2, pens2, winner)
+  )
+}
+mini_ties <- function() data.frame(team_a = "A", team_b = "B", stringsAsFactors = FALSE)
+
+test_that("a second leg won in extra time is told apart from 90 minutes and penalties", {
+  # A won the first leg 1-0; B won the second 1-0 after 90 (1-1 on aggregate)
+  # and 2-0 after extra time.
+  out <- wwc2027_apply_results(mini_ties(), wwc2027_uefa_legs(mini_feed(tot2 = c(2L, 0L))))
+  expect_identical(out$winner, "B")
+  expect_equal(c(out$leg2_goals_a, out$leg2_goals_b), c(0L, 2L))
+  expect_identical(out$decided_in, "extra_time")
+  expect_true(is.na(out$leg2_pens_a))
+  expect_identical(c(out$leg1_date, out$leg2_date), c("2026-12-01", "2026-12-05"))
+  # The same tie settled in 90 minutes: B 2-0 at home.
+  reg <- wwc2027_apply_results(mini_ties(), wwc2027_uefa_legs(mini_feed(reg2 = c(2L, 0L))))
+  expect_identical(reg$decided_in, "regulation")
+  # Goalless extra time, then penalties.
+  pen <- wwc2027_apply_results(mini_ties(), wwc2027_uefa_legs(
+    mini_feed(pens2 = c(5L, 4L), reason = "WIN_ON_PENALTIES")
+  ))
+  expect_identical(pen$decided_in, "penalties")
+  expect_equal(c(pen$leg2_pens_a, pen$leg2_pens_b), c(4L, 5L))
+})
+
+test_that("a winner the scores contradict stops the run", {
+  # B 2-0 at home gives B the tie, not A.
+  expect_error(
+    wwc2027_apply_results(mini_ties(), wwc2027_uefa_legs(mini_feed(reg2 = c(2L, 0L), winner = "A"))),
+    "do not give"
+  )
+  # Level on aggregate with no shoot-out cannot have a winner.
+  expect_error(
+    wwc2027_apply_results(mini_ties(), wwc2027_uefa_legs(mini_feed())),
+    "do not give"
+  )
+  # Won on penalties, per the feed, but no shoot-out score.
+  expect_error(
+    wwc2027_apply_results(mini_ties(), wwc2027_uefa_legs(mini_feed(reason = "WIN_ON_PENALTIES"))),
+    "no shoot-out score"
+  )
+  # The shoot-out's loser named as winner.
+  expect_error(
+    wwc2027_apply_results(mini_ties(), wwc2027_uefa_legs(
+      mini_feed(pens2 = c(3L, 4L), reason = "WIN_ON_PENALTIES")
+    )),
+    "do not give"
+  )
 })
 
 test_that("a match that is not a tie the right way round stops the run", {
@@ -131,6 +225,24 @@ test_that("a simulated leg night publishes the reweighted forecast", {
   pl2 <- jsonlite::read_json(file.path(out2, "playoff.json"))
   expect_true(all(vapply(pl2$ties, `[[`, "", "status") == "decided"))
   expect_identical(sort(vapply(pl2$places, function(p) p$p_win, 1)), c(rep(0, 8), rep(1, 8)))
+  # The second legs are recorded: Iceland 1-1 Portugal, 3-2 Iceland on aggregate.
+  ice2 <- pl2$ties[[which(vapply(pl2$ties, `[[`, "", "team_a") == "Portugal")]]
+  l2 <- ice2$legs[[2]]
+  expect_true(l2$played)
+  expect_identical(l2$home, "Iceland")
+  expect_equal(c(l2$goals_home, l2$goals_away), c(1L, 1L))
+  expect_false(l2$extra_time)
+  expect_null(l2$penalties_home)
+  expect_null(l2$p_home)
+  expect_equal(c(ice2$aggregate_a, ice2$aggregate_b), c(2L, 3L))
+  expect_identical(ice2$decided_in, "regulation")
+  irl2 <- pl2$ties[[which(vapply(pl2$ties, `[[`, "", "team_b") == "Republic of Ireland")]]
+  expect_identical(irl2$decided_in, "penalties")
+  expect_true(irl2$legs[[2]]$extra_time)
+  expect_equal(c(irl2$legs[[2]]$penalties_home, irl2$legs[[2]]$penalties_away), c(4L, 3L))
+  expect_equal(c(irl2$aggregate_a, irl2$aggregate_b), c(1L, 1L))
+  # Every tie now has both kick-off dates.
+  expect_true(all(vapply(pl2$ties, function(t) identical(t$legs[[1]]$date, "2026-12-01"), TRUE)))
 })
 
 wf_path <- here::here(".github", "workflows", "wwc2027-playoff.yml")

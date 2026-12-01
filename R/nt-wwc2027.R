@@ -1,10 +1,9 @@
 # 2027 Women's World Cup: the UEFA play-off forecast between and after its
 # legs, the finals forecast after the 11 December 2026 draw, and their publish
 # tree data/publish/world_cup/kvenna/. The tree has no schema in
-# config/publish-schemas/ and no metill-platform route reads it (the platform
-# reads world_cup/karla/ for the 2026 men's tournament), so it is sports-side
-# JSON only until the owner decides otherwise (owner, 24 November 2026:
-# "Sports-side JSON only"). Icelandic names at the boundary.
+# config/publish-schemas/; metill-platform's /hm2027-kvenna/ page reads it
+# (built 26 November 2026, listed 27 November) and guards the shape itself.
+# Icelandic names at the boundary.
 
 #' Forecast a round of two-legged ties from a national-team fit.
 #'
@@ -194,12 +193,20 @@ nt_two_leg_forecast <- function(fit, ties, et_factor = 1 / 3, shootout_p = 0.5) 
 #' play-off ([nt_playoff_places()]). Probabilities are averaged over the
 #' forecast's weighted draws and rounded to four decimals.
 #'
-#' The second leg's score is not recorded: a decided tie lists its second
-#' leg as unplayed, with no score and no forecast.
+#' A decided tie whose ties table has the second leg's result (from
+#' `wwc2027_apply_results()`) lists that leg as played: `goals_home` and
+#' `goals_away` after extra time, `extra_time` (whether it was played) and the
+#' shoot-out score `penalties_home` / `penalties_away` (null without one).
+#' The tie then carries `aggregate_a` / `aggregate_b` (both legs, extra time
+#' included, penalties not) and `decided_in` ("regulation", "extra_time" or
+#' "penalties"). Without that result a decided tie lists its second leg as
+#' unplayed, with no score and no forecast. Nothing is added for a tie that
+#' is not decided.
 #'
 #' @param forecast Output of [nt_two_leg_forecast()]; its `ties` need
-#'   `rank_a` and `rank_b` (smaller is better) and may carry `leg1_date` and
-#'   `leg2_date`.
+#'   `rank_a` and `rank_b` (smaller is better) and may carry `leg1_date`,
+#'   `leg2_date` and, for a decided tie, `leg2_goals_a`, `leg2_goals_b`,
+#'   `leg2_pens_a`, `leg2_pens_b` and `decided_in`.
 #' @param n_direct Number of winners that qualify directly (seven of eight in
 #'   the 2027 UEFA play-offs).
 #' @param state_as_of,data_through The fit's cutoff (written as `state_as_of`)
@@ -235,6 +242,7 @@ publish_wwc2027_playoff <- function(forecast, n_direct = 7L, state_as_of, data_t
   r2 <- forecast$rates$leg2
   wmean <- function(x) sum(x * w)
   rnd <- function(x, digits = 4L) round(x, digits)
+  val <- function(name, j) if (name %in% names(ties)) ties[[name]][j] else NA
   date_of <- function(name, j) {
     if (!name %in% names(ties) || is.na(ties[[name]][j]) || !nzchar(ties[[name]][j])) {
       return(NULL)
@@ -242,7 +250,8 @@ publish_wwc2027_playoff <- function(forecast, n_direct = 7L, state_as_of, data_t
     as.character(ties[[name]][j])
   }
 
-  leg_record <- function(leg, j, home, away, rate_home, rate_away, played, goals_home, goals_away, open) {
+  leg_record <- function(leg, j, home, away, rate_home, rate_away, played, goals_home, goals_away, open,
+                         extra = NULL) {
     rec <- list(
       leg = leg, date = date_of(paste0("leg", leg, "_date"), j),
       home = home, home_is = is_name(home), away = away, away_is = is_name(away),
@@ -251,7 +260,7 @@ publish_wwc2027_playoff <- function(forecast, n_direct = 7L, state_as_of, data_t
       goals_away = if (played) goals_away else NULL
     )
     if (played || !open) {
-      return(rec)
+      return(c(rec, if (played) extra))
     }
     # WHY: home/draw/away from the Poisson comparison, which sums every
     # score; a grid cut at a fixed goal count loses mass in a lopsided match.
@@ -276,6 +285,19 @@ publish_wwc2027_playoff <- function(forecast, n_direct = 7L, state_as_of, data_t
     st <- ties$status[j]
     played <- st != "scheduled" && !is.na(ties$leg1_goals_a[j])
     decided <- st == "decided"
+    # A decided tie's second leg, when the ties table has it (team_b at home).
+    g2a <- val("leg2_goals_a", j)
+    g2b <- val("leg2_goals_b", j)
+    played2 <- decided && !is.na(g2a) && !is.na(g2b)
+    how <- if (played2) val("decided_in", j) else NA_character_
+    pens_or_null <- function(x) if (is.na(x)) NULL else as.integer(x)
+    leg2_extra <- if (played2) {
+      list(
+        extra_time = if (is.na(how)) NA else how %in% c("extra_time", "penalties"),
+        penalties_home = pens_or_null(val("leg2_pens_b", j)),
+        penalties_away = pens_or_null(val("leg2_pens_a", j))
+      )
+    }
     p_a <- wmean(d$a_wins[, j])
     q <- .nt_wquantile(d$a_wins[, j], w, c(0.05, 0.95))
     rec <- list(
@@ -291,14 +313,23 @@ publish_wwc2027_playoff <- function(forecast, n_direct = 7L, state_as_of, data_t
           ties$leg1_goals_a[j], ties$leg1_goals_b[j],
           open = !decided
         ),
-        leg_record(2L, j, b, a, r2$home[, j], r2$away[, j], FALSE, NA, NA, open = !decided)
+        leg_record(2L, j, b, a, r2$home[, j], r2$away[, j], played2, g2b, g2a,
+          open = !decided, extra = leg2_extra
+        )
       )
     )
     if (decided) {
+      result <- if (played2 && played) {
+        list(
+          aggregate_a = as.integer(ties$leg1_goals_a[j] + g2a),
+          aggregate_b = as.integer(ties$leg1_goals_b[j] + g2b),
+          decided_in = how
+        )
+      }
       return(c(rec, list(
         decided_by = NULL, p_extra_time = NULL, p_penalties = NULL,
         aggregate_margin = NULL, after_first_leg = NULL
-      )))
+      ), result))
     }
     part <- function(p) wmean(d[[p]][, j])
     lead <- if (played) ties$leg1_goals_a[j] - ties$leg1_goals_b[j] else 0L

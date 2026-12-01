@@ -7,9 +7,10 @@ name: Womens World Cup 2027 Play-off
 # others sports leagues").
 #
 # Each run reads the round-2 matches from UEFA's public match feed, fills
-# finished legs into data/wc/structure/wwc2027_playoff_round2.csv (first leg:
-# the 90-minute score; second leg: the tie's winner, extra time and penalties
-# included) and, only when that table changed, republishes
+# kick-off dates and finished legs into
+# data/wc/structure/wwc2027_playoff_round2.csv (first leg: the 90-minute score;
+# second leg: the tie's winner, its score after extra time, any shoot-out and
+# how the tie was decided) and, only when that table changed, republishes
 # data/publish/world_cup/kvenna/ from the compact pre-leg fit
 # data/wc/wwc2027/playoff_fit.rds (scripts/nt/wwc2027_auto_playoff.R; the
 # same code path as the manual scripts/nt/wwc2027_publish_playoff.R). No

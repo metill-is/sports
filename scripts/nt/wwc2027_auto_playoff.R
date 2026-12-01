@@ -2,8 +2,10 @@
 # Automatic refresh of the 2027 Women's World Cup UEFA play-off forecast,
 # run by .github/workflows/wwc2027-playoff.yml on the leg nights (1 and 5
 # December 2026). Reads the round-2 matches from UEFA's match feed, fills the
-# finished legs into data/wc/structure/wwc2027_playoff_round2.csv (first leg:
-# its 90-minute score; second leg: the tie's winner), and only if that table
+# kick-off dates and finished legs into
+# data/wc/structure/wwc2027_playoff_round2.csv (first leg: its 90-minute
+# score; second leg: the tie's winner, its score after extra time, any
+# shoot-out and how the tie was decided), and only if that table
 # changed republishes data/publish/world_cup/kvenna/ from the compact pre-leg
 # fit data/wc/wwc2027/playoff_fit.rds, by the same code path as the manual
 # scripts/nt/wwc2027_publish_playoff.R. Light work: no refit.

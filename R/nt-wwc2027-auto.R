@@ -61,15 +61,20 @@ wwc2027_fetch_uefa <- function(from = "2026-11-30", to = "2026-12-06") {
 #' Finished play-off legs from UEFA's match feed.
 #'
 #' Keeps the round-2 matches only. The score of a leg is its 90-minute
-#' (`regular`) score, the model's unit; a first leg has no extra time. The
-#' winner of a tie is the feed's aggregate winner on the second leg, which
-#' covers extra time and penalties.
+#' (`regular`) score, the model's unit; a first leg has no extra time. A
+#' finished leg also carries its score after extra time (`total`), the
+#' shoot-out score (`penalty`, second legs only) and, on a second leg, the
+#' feed's aggregate winner and its reason, which cover extra time and
+#' penalties. Every leg carries its kick-off date, finished or not.
 #'
 #' @param matches Parsed feed ([wwc2027_fetch_uefa()]).
 #' @param round The feed's round name to keep.
-#' @return Tibble `home`, `away`, `leg`, `status`, `goals_home`,
-#'   `goals_away` (`NA` unless finished), `winner` (`NA` unless a finished
-#'   second leg names one).
+#' @return Tibble `home`, `away`, `leg`, `status`, `date` (`kickOffTime`'s
+#'   local `date`, else the day of its UTC `dateTime`; `NA` without either),
+#'   `goals_home`, `goals_away`, `total_home`, `total_away` (`NA` unless
+#'   finished; `total` falls back to the 90-minute score when the feed has
+#'   none), `pens_home`, `pens_away` (`NA` without a shoot-out), `winner` and
+#'   `reason` (`NA` unless a finished second leg names a winner).
 #' @noRd
 wwc2027_uefa_legs <- function(matches, round = .WWC2027_UEFA_ROUND) {
   get <- function(x, ...) {
@@ -89,40 +94,101 @@ wwc2027_uefa_legs <- function(matches, round = .WWC2027_UEFA_ROUND) {
     }
     status <- chr(m$status)
     done <- identical(status, "FINISHED")
+    date <- chr(get(m, "kickOffTime", "date"))
+    if (is.na(date)) date <- substr(chr(get(m, "kickOffTime", "dateTime")), 1L, 10L)
+    goals_home <- if (done) num(get(m, "score", "regular", "home")) else NA_integer_
+    goals_away <- if (done) num(get(m, "score", "regular", "away")) else NA_integer_
+    total_home <- if (done) num(get(m, "score", "total", "home")) else NA_integer_
+    total_away <- if (done) num(get(m, "score", "total", "away")) else NA_integer_
+    if (is.na(total_home) || is.na(total_away)) {
+      total_home <- goals_home
+      total_away <- goals_away
+    }
     tibble::tibble(
       home = chr(get(m, "homeTeam", "internationalName")),
       away = chr(get(m, "awayTeam", "internationalName")),
       leg = num(get(m, "leg", "number")),
       status = status,
-      goals_home = if (done) num(get(m, "score", "regular", "home")) else NA_integer_,
-      goals_away = if (done) num(get(m, "score", "regular", "away")) else NA_integer_,
-      winner = if (done) chr(get(m, "winner", "aggregate", "team", "internationalName")) else NA_character_
+      date = date,
+      goals_home = goals_home,
+      goals_away = goals_away,
+      total_home = total_home,
+      total_away = total_away,
+      pens_home = if (done) num(get(m, "score", "penalty", "home")) else NA_integer_,
+      pens_away = if (done) num(get(m, "score", "penalty", "away")) else NA_integer_,
+      winner = if (done) chr(get(m, "winner", "aggregate", "team", "internationalName")) else NA_character_,
+      reason = if (done) chr(get(m, "winner", "aggregate", "reason")) else NA_character_
     )
   })
   out <- do.call(rbind, Filter(Negate(is.null), rows))
   if (is.null(out)) {
     out <- tibble::tibble(
       home = character(), away = character(), leg = integer(), status = character(),
-      goals_home = integer(), goals_away = integer(), winner = character()
+      date = character(), goals_home = integer(), goals_away = integer(),
+      total_home = integer(), total_away = integer(), pens_home = integer(),
+      pens_away = integer(), winner = character(), reason = character()
     )
   }
   out
 }
 
+# The columns the ties table carries for results, with their types. The
+# second leg's score is after extra time (`total`), the shoot-out score is
+# empty without one, and `decided_in` is "regulation", "extra_time" or
+# "penalties".
+.WWC2027_RESULT_COLS <- list(
+  leg1_date = NA_character_, leg2_date = NA_character_,
+  leg1_goals_a = NA_integer_, leg1_goals_b = NA_integer_, winner = NA_character_,
+  leg2_goals_a = NA_integer_, leg2_goals_b = NA_integer_,
+  leg2_pens_a = NA_integer_, leg2_pens_b = NA_integer_, decided_in = NA_character_
+)
+
+# Give a ties table every result column, typed, keeping the values it has.
+.wwc2027_result_cols <- function(ties) {
+  for (n in names(.WWC2027_RESULT_COLS)) {
+    proto <- .WWC2027_RESULT_COLS[[n]]
+    x <- if (n %in% names(ties)) ties[[n]] else rep(NA, nrow(ties))
+    ties[[n]] <- if (is.character(proto)) as.character(x) else as.integer(x)
+  }
+  ties
+}
+
+# How a finished second leg decided its tie: a shoot-out score means
+# penalties; otherwise a score after extra time that differs from the
+# 90-minute one means extra time (extra time is played only when the
+# aggregate is level after 90 minutes, and a goalless one goes to penalties).
+.wwc2027_decided_in <- function(regular_home, regular_away, total_home, total_away,
+                                pens_home, pens_away) {
+  if (!is.na(pens_home) && !is.na(pens_away)) {
+    return("penalties")
+  }
+  if (!identical(c(regular_home, regular_away), c(total_home, total_away))) {
+    return("extra_time")
+  }
+  "regulation"
+}
+
 #' Fill the play-off ties with finished legs.
 #'
-#' A finished first leg (`team_a` at home) sets `leg1_goals_a` and
-#' `leg1_goals_b`; a finished second leg (`team_b` at home) with a winner
-#' sets `winner`. A value the feed does not have is left as it is, so an
+#' Every leg the feed dates sets `leg1_date` or `leg2_date`. A finished first
+#' leg (`team_a` at home) sets `leg1_goals_a` and `leg1_goals_b`; a finished
+#' second leg (`team_b` at home) with a winner sets `winner`, its score after
+#' extra time (`leg2_goals_a`, `leg2_goals_b`), any shoot-out score
+#' (`leg2_pens_a`, `leg2_pens_b`) and how the tie was decided
+#' (`decided_in`: "regulation", "extra_time" or "penalties"). Missing result
+#' columns are added. A value the feed does not have is left as it is, so an
 #' empty or failed feed never erases a result. Every round-2 match in the
 #' feed must belong to a tie, the right way round, or this stops: a renamed
-#' team must not silently drop a result.
+#' team must not silently drop a result. So does a second leg whose winner
+#' the aggregate (or, level on aggregate, the shoot-out) contradicts.
 #'
 #' @param ties The ties table (`data/wc/structure/wwc2027_playoff_round2.csv`).
 #' @param legs Output of [wwc2027_uefa_legs()].
 #' @return `ties` with the results filled in.
 #' @noRd
 wwc2027_apply_results <- function(ties, legs) {
+  ties <- .wwc2027_result_cols(ties)
+  if (!"date" %in% names(legs)) legs$date <- NA_character_
   key1 <- paste(ties$team_a, ties$team_b, sep = "|")
   key2 <- paste(ties$team_b, ties$team_a, sep = "|")
   for (i in seq_len(nrow(legs))) {
@@ -132,6 +198,7 @@ wwc2027_apply_results <- function(ties, legs) {
     if (is.na(j)) {
       cli::cli_abort("UEFA match {.val {l$home}} v {.val {l$away}} (leg {l$leg}) is not a tie the right way round in the ties table.")
     }
+    if (!is.na(l$date)) ties[[paste0("leg", l$leg, "_date")]][j] <- l$date
     if (!identical(l$status, "FINISHED")) next
     if (l$leg == 1L) {
       if (is.na(l$goals_home) || is.na(l$goals_away)) {
@@ -140,10 +207,38 @@ wwc2027_apply_results <- function(ties, legs) {
       ties$leg1_goals_a[j] <- l$goals_home
       ties$leg1_goals_b[j] <- l$goals_away
     } else if (!is.na(l$winner)) {
-      if (!l$winner %in% c(ties$team_a[j], ties$team_b[j])) {
-        cli::cli_abort("Winner {.val {l$winner}} is not in the tie {.val {ties$team_a[j]}} v {.val {ties$team_b[j]}}.")
+      a <- ties$team_a[j]
+      b <- ties$team_b[j]
+      if (!l$winner %in% c(a, b)) {
+        cli::cli_abort("Winner {.val {l$winner}} is not in the tie {.val {a}} v {.val {b}}.")
       }
       ties$winner[j] <- l$winner
+      if (is.na(l$total_home) || is.na(l$total_away)) next
+      # The second leg has team_b at home.
+      how <- .wwc2027_decided_in(
+        l$goals_home, l$goals_away, l$total_home, l$total_away, l$pens_home, l$pens_away
+      )
+      if (identical(l$reason, "WIN_ON_PENALTIES") && how != "penalties") {
+        cli::cli_abort("Second leg {.val {l$home}} v {.val {l$away}} was won on penalties but has no shoot-out score.")
+      }
+      if (!is.na(ties$leg1_goals_a[j])) {
+        agg_a <- ties$leg1_goals_a[j] + l$total_away
+        agg_b <- ties$leg1_goals_b[j] + l$total_home
+        by_score <- if (how == "penalties") {
+          if (agg_a != agg_b) NA_character_ else if (l$pens_away > l$pens_home) a else b
+        } else if (agg_a > agg_b) a else if (agg_b > agg_a) b else NA_character_
+        if (!identical(by_score, l$winner)) {
+          cli::cli_abort(c(
+            "The scores of {.val {a}} v {.val {b}} do not give the feed's winner {.val {l$winner}}.",
+            i = "Aggregate {agg_a}-{agg_b}, decided in {how}."
+          ))
+        }
+      }
+      ties$leg2_goals_a[j] <- l$total_away
+      ties$leg2_goals_b[j] <- l$total_home
+      ties$leg2_pens_a[j] <- l$pens_away
+      ties$leg2_pens_b[j] <- l$pens_home
+      ties$decided_in[j] <- how
     }
   }
   ties
@@ -155,10 +250,7 @@ wwc2027_read_ties <- function(path) {
   ties <- utils::read.csv(path,
     stringsAsFactors = FALSE, encoding = "UTF-8", na.strings = c("", "NA")
   )
-  ties$leg1_goals_a <- as.integer(ties$leg1_goals_a)
-  ties$leg1_goals_b <- as.integer(ties$leg1_goals_b)
-  ties$winner <- as.character(ties$winner)
-  ties
+  .wwc2027_result_cols(ties)
 }
 
 #' Write the play-off ties table in its committed format (no quotes, empty
