@@ -1,35 +1,35 @@
 {
-  "generated_at": "2026-11-29T19:54:41Z",
+  "generated_at": "2026-12-01T00:56:36Z",
   "overall": "WARN",
   "n_fail": 0,
-  "n_warn": 4,
+  "n_warn": 2,
   "checks": [
     {
       "check": "fit_freshness",
       "scope": "basketball_iceland male",
       "status": "OK",
-      "value": "1d old, current with results",
+      "value": "3d old, current with results",
       "threshold": "<= 2d"
     },
     {
       "check": "fit_freshness",
       "scope": "basketball_iceland female",
       "status": "OK",
-      "value": "0d old, current with results",
+      "value": "1d old, current with results",
       "threshold": "<= 2d"
     },
     {
       "check": "fit_freshness",
       "scope": "handball_iceland male",
       "status": "OK",
-      "value": "0d old, current with results",
+      "value": "1d old, current with results",
       "threshold": "<= 2d"
     },
     {
       "check": "fit_freshness",
       "scope": "handball_iceland female",
       "status": "OK",
-      "value": "3d old, current with results",
+      "value": "5d old, current with results",
       "threshold": "<= 2d"
     },
     {
@@ -49,15 +49,15 @@
     {
       "check": "odds_freshness",
       "scope": "basketball_iceland",
-      "status": "WARN",
-      "value": "next fixture in 2d, no upcoming odds scraped",
+      "status": "OK",
+      "value": "odds cover upcoming fixtures (next in 0d)",
       "threshold": "odds for fixtures within 3d"
     },
     {
       "check": "odds_freshness",
       "scope": "handball_iceland",
-      "status": "OK",
-      "value": "next fixture in 4d; odds not posted yet",
+      "status": "WARN",
+      "value": "next fixture in 2d, no upcoming odds scraped",
       "threshold": "odds for fixtures within 3d"
     },
     {
@@ -133,58 +133,58 @@
     {
       "check": "divergence_drift",
       "scope": "handball/iceland/male",
-      "status": "WARN",
-      "value": "0.550%",
+      "status": "OK",
+      "value": "0.275%",
       "threshold": "< 0.5%"
     },
     {
       "check": "rhat_drift",
       "scope": "handball/iceland/male",
       "status": "OK",
-      "value": "1.014",
+      "value": "1.012",
       "threshold": "< 1.020"
     },
     {
       "check": "engine_reference",
       "scope": "football/iceland/male",
-      "status": "WARN",
-      "value": "2026-11-23: mean |p_INLA - p_NUTS| = 0.0032 over 528 fixtures (off-season pairings); NUTS 0 divergences, Rhat 1.026 (hyperparameters and states); INLA mode status 0",
+      "status": "OK",
+      "value": "2026-11-30: mean |p_INLA - p_NUTS| = 0.0028 over 528 fixtures (off-season pairings); NUTS 0 divergences, Rhat 1.005 (hyperparameters and states); INLA mode status 0",
       "threshold": "<= 0.01; NUTS divergences < 0.5%, Rhat <= 1.02; INLA mode found and gate passed"
     },
     {
       "check": "engine_reference",
       "scope": "football/iceland/female",
       "status": "OK",
-      "value": "2026-11-23: mean |p_INLA - p_NUTS| = 0.0030 over 312 fixtures (off-season pairings); NUTS 0 divergences, Rhat 1.005 (hyperparameters and states); INLA mode status 0",
+      "value": "2026-11-30: mean |p_INLA - p_NUTS| = 0.0028 over 312 fixtures (off-season pairings); NUTS 0 divergences, Rhat 1.002 (hyperparameters and states); INLA mode status 0",
       "threshold": "<= 0.01; NUTS divergences < 0.5%, Rhat <= 1.02; INLA mode found and gate passed"
     },
     {
       "check": "engine_reference",
       "scope": "handball/iceland/male",
-      "status": "PAUSED",
-      "value": "no weekly reference fit of handball yet",
-      "threshold": "n/a"
+      "status": "OK",
+      "value": "2026-11-30: mean |p_INLA - p_NUTS| = 0.0014 (result), 0.0026 (spread line), 0.0034 (total line); largest at one fixture 0.0063, 0.0076, 0.0087 over 30 fixtures (upcoming); NUTS 0 divergences, Rhat 1.002 (forecasts); INLA mode status 0",
+      "threshold": "mean: result <= 0.01, spread and total lines <= 0.025; one fixture: result <= 0.04, lines <= 0.075; NUTS divergences < 0.5%, Rhat <= 1.02; INLA mode found and gate passed"
     },
     {
       "check": "engine_reference",
       "scope": "handball/iceland/female",
-      "status": "PAUSED",
-      "value": "no weekly reference fit of handball yet",
-      "threshold": "n/a"
+      "status": "OK",
+      "value": "2026-11-30: mean |p_INLA - p_NUTS| = 0.0023 (result), 0.0044 (spread line), 0.0070 (total line); largest at one fixture 0.0080, 0.0079, 0.0199 over 9 fixtures (upcoming); NUTS 0 divergences, Rhat 1.002 (forecasts); INLA mode status 0",
+      "threshold": "mean: result <= 0.01, spread and total lines <= 0.025; one fixture: result <= 0.04, lines <= 0.075; NUTS divergences < 0.5%, Rhat <= 1.02; INLA mode found and gate passed"
     },
     {
       "check": "engine_reference",
       "scope": "basketball/iceland/male",
-      "status": "PAUSED",
-      "value": "no weekly reference fit of basketball yet",
-      "threshold": "n/a"
+      "status": "OK",
+      "value": "2026-11-30: mean |p_INLA - p_NUTS| = 0.0018 (result), 0.0031 (spread line), 0.0031 (total line); largest at one fixture 0.0088, 0.0094, 0.0116 over 24 fixtures (upcoming); NUTS 0 divergences, Rhat 1.005 (forecasts); INLA mode status 0",
+      "threshold": "mean: result <= 0.01, spread and total lines <= 0.025; one fixture: result <= 0.04, lines <= 0.075; NUTS divergences < 0.5%, Rhat <= 1.02; INLA mode found and gate passed"
     },
     {
       "check": "engine_reference",
       "scope": "basketball/iceland/female",
-      "status": "PAUSED",
-      "value": "no weekly reference fit of basketball yet",
-      "threshold": "n/a"
+      "status": "OK",
+      "value": "2026-11-30: mean |p_INLA - p_NUTS| = 0.0017 (result), 0.0040 (spread line), 0.0054 (total line); largest at one fixture 0.0119, 0.0119, 0.0109 over 17 fixtures (upcoming); NUTS 0 divergences, Rhat 1.003 (forecasts); INLA mode status 0",
+      "threshold": "mean: result <= 0.01, spread and total lines <= 0.025; one fixture: result <= 0.04, lines <= 0.075; NUTS divergences < 0.5%, Rhat <= 1.02; INLA mode found and gate passed"
     },
     {
       "check": "orphaned_bets",
