@@ -146,29 +146,31 @@ test_that("a second leg won in extra time is told apart from 90 minutes and pena
   expect_equal(c(pen$leg2_pens_a, pen$leg2_pens_b), c(4L, 5L))
 })
 
-test_that("a winner the scores contradict stops the run", {
+test_that("scores that contradict the winner, or are missing, record the winner only", {
+  winner_only <- function(out, winner) {
+    expect_identical(out$winner, winner)
+    expect_true(all(is.na(c(out$leg2_goals_a, out$leg2_goals_b, out$leg2_pens_a, out$leg2_pens_b))))
+    expect_true(is.na(out$decided_in))
+  }
+  apply <- function(...) wwc2027_apply_results(mini_ties(), wwc2027_uefa_legs(mini_feed(...)))
   # B 2-0 at home gives B the tie, not A.
-  expect_error(
-    wwc2027_apply_results(mini_ties(), wwc2027_uefa_legs(mini_feed(reg2 = c(2L, 0L), winner = "A"))),
-    "do not give"
-  )
+  expect_warning(out <- apply(reg2 = c(2L, 0L), winner = "A"), "do not give")
+  winner_only(out, "A")
   # Level on aggregate with no shoot-out cannot have a winner.
-  expect_error(
-    wwc2027_apply_results(mini_ties(), wwc2027_uefa_legs(mini_feed())),
-    "do not give"
-  )
+  expect_warning(out <- apply(), "do not give")
+  winner_only(out, "B")
   # Won on penalties, per the feed, but no shoot-out score.
-  expect_error(
-    wwc2027_apply_results(mini_ties(), wwc2027_uefa_legs(mini_feed(reason = "WIN_ON_PENALTIES"))),
-    "no shoot-out score"
-  )
+  expect_warning(out <- apply(reason = "WIN_ON_PENALTIES"), "no shoot-out score")
+  winner_only(out, "B")
   # The shoot-out's loser named as winner.
-  expect_error(
-    wwc2027_apply_results(mini_ties(), wwc2027_uefa_legs(
-      mini_feed(pens2 = c(3L, 4L), reason = "WIN_ON_PENALTIES")
-    )),
-    "do not give"
-  )
+  expect_warning(out <- apply(pens2 = c(3L, 4L), reason = "WIN_ON_PENALTIES"), "do not give")
+  winner_only(out, "B")
+  # No score after extra time in the feed: never the 90-minute score instead.
+  feed <- mini_feed(reg2 = c(2L, 0L))
+  feed[[2]]$score$total <- NULL
+  expect_warning(out <- wwc2027_apply_results(mini_ties(), wwc2027_uefa_legs(feed)), "no full score")
+  winner_only(out, "B")
+  expect_identical(out$leg1_goals_a, 1L) # the first leg is still recorded
 })
 
 test_that("a match that is not a tie the right way round stops the run", {

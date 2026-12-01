@@ -72,8 +72,8 @@ wwc2027_fetch_uefa <- function(from = "2026-11-30", to = "2026-12-06") {
 #' @return Tibble `home`, `away`, `leg`, `status`, `date` (`kickOffTime`'s
 #'   local `date`, else the day of its UTC `dateTime`; `NA` without either),
 #'   `goals_home`, `goals_away`, `total_home`, `total_away` (`NA` unless
-#'   finished; `total` falls back to the 90-minute score when the feed has
-#'   none), `pens_home`, `pens_away` (`NA` without a shoot-out), `winner` and
+#'   finished, and `total` also when the feed has none), `pens_home`,
+#'   `pens_away` (`NA` without a shoot-out), `winner` and
 #'   `reason` (`NA` unless a finished second leg names a winner).
 #' @noRd
 wwc2027_uefa_legs <- function(matches, round = .WWC2027_UEFA_ROUND) {
@@ -98,12 +98,9 @@ wwc2027_uefa_legs <- function(matches, round = .WWC2027_UEFA_ROUND) {
     if (is.na(date)) date <- substr(chr(get(m, "kickOffTime", "dateTime")), 1L, 10L)
     goals_home <- if (done) num(get(m, "score", "regular", "home")) else NA_integer_
     goals_away <- if (done) num(get(m, "score", "regular", "away")) else NA_integer_
+    # No fallback to the 90-minute score: after extra time it would be wrong.
     total_home <- if (done) num(get(m, "score", "total", "home")) else NA_integer_
     total_away <- if (done) num(get(m, "score", "total", "away")) else NA_integer_
-    if (is.na(total_home) || is.na(total_away)) {
-      total_home <- goals_home
-      total_away <- goals_away
-    }
     tibble::tibble(
       home = chr(get(m, "homeTeam", "internationalName")),
       away = chr(get(m, "awayTeam", "internationalName")),
@@ -179,8 +176,11 @@ wwc2027_uefa_legs <- function(matches, round = .WWC2027_UEFA_ROUND) {
 #' columns are added. A value the feed does not have is left as it is, so an
 #' empty or failed feed never erases a result. Every round-2 match in the
 #' feed must belong to a tie, the right way round, or this stops: a renamed
-#' team must not silently drop a result. So does a second leg whose winner
-#' the aggregate (or, level on aggregate, the shoot-out) contradicts.
+#' team must not silently drop a result. A second leg with no score after
+#' extra time, or whose scores contradict the feed's winner (by aggregate or,
+#' level on aggregate, by the shoot-out), records the winner only and warns:
+#' the winner is UEFA's, a misread score must not reach the page, and an
+#' unattended leg night must still publish who went through.
 #'
 #' @param ties The ties table (`data/wc/structure/wwc2027_playoff_round2.csv`).
 #' @param legs Output of [wwc2027_uefa_legs()].
@@ -213,13 +213,17 @@ wwc2027_apply_results <- function(ties, legs) {
         cli::cli_abort("Winner {.val {l$winner}} is not in the tie {.val {a}} v {.val {b}}.")
       }
       ties$winner[j] <- l$winner
-      if (is.na(l$total_home) || is.na(l$total_away)) next
+      if (is.na(l$total_home) || is.na(l$total_away) || is.na(l$goals_home) || is.na(l$goals_away)) {
+        cli::cli_warn("Second leg {.val {l$home}} v {.val {l$away}} has no full score: only its winner is recorded.")
+        next
+      }
       # The second leg has team_b at home.
       how <- .wwc2027_decided_in(
         l$goals_home, l$goals_away, l$total_home, l$total_away, l$pens_home, l$pens_away
       )
       if (identical(l$reason, "WIN_ON_PENALTIES") && how != "penalties") {
-        cli::cli_abort("Second leg {.val {l$home}} v {.val {l$away}} was won on penalties but has no shoot-out score.")
+        cli::cli_warn("Second leg {.val {l$home}} v {.val {l$away}} was won on penalties but has no shoot-out score: only its winner is recorded.")
+        next
       }
       if (!is.na(ties$leg1_goals_a[j])) {
         agg_a <- ties$leg1_goals_a[j] + l$total_away
@@ -228,10 +232,11 @@ wwc2027_apply_results <- function(ties, legs) {
           if (agg_a != agg_b) NA_character_ else if (l$pens_away > l$pens_home) a else b
         } else if (agg_a > agg_b) a else if (agg_b > agg_a) b else NA_character_
         if (!identical(by_score, l$winner)) {
-          cli::cli_abort(c(
-            "The scores of {.val {a}} v {.val {b}} do not give the feed's winner {.val {l$winner}}.",
+          cli::cli_warn(c(
+            "The scores of {.val {a}} v {.val {b}} do not give the feed's winner {.val {l$winner}}: only the winner is recorded.",
             i = "Aggregate {agg_a}-{agg_b}, decided in {how}."
           ))
+          next
         }
       }
       ties$leg2_goals_a[j] <- l$total_away
