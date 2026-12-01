@@ -17,8 +17,9 @@ publish_wwc2027_playoff(
 }
 \arguments{
 \item{forecast}{Output of [nt_two_leg_forecast()]; its `ties` need
-`rank_a` and `rank_b` (smaller is better) and may carry `leg1_date` and
-`leg2_date`.}
+`rank_a` and `rank_b` (smaller is better) and may carry `leg1_date`,
+`leg2_date` and, for a decided tie, `leg2_goals_a`, `leg2_goals_b`,
+`leg2_pens_a`, `leg2_pens_b` and `decided_in`.}
 
 \item{n_direct}{Number of winners that qualify directly (seven of eight in
 the 2027 UEFA play-offs).}
@@ -52,6 +53,13 @@ play-off ([nt_playoff_places()]). Probabilities are averaged over the
 forecast's weighted draws and rounded to four decimals.
 }
 \details{
-The second leg's score is not recorded: a decided tie lists its second
-leg as unplayed, with no score and no forecast.
+A decided tie whose ties table has the second leg's result (from
+`wwc2027_apply_results()`) lists that leg as played: `goals_home` and
+`goals_away` after extra time, `extra_time` (whether it was played) and the
+shoot-out score `penalties_home` / `penalties_away` (null without one).
+The tie then carries `aggregate_a` / `aggregate_b` (both legs, extra time
+included, penalties not) and `decided_in` ("regulation", "extra_time" or
+"penalties"). Without that result a decided tie lists its second leg as
+unplayed, with no score and no forecast. Nothing is added for a tie that
+is not decided.
 }

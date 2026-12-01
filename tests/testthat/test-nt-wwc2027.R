@@ -138,6 +138,54 @@ test_that("the play-off JSON holds the forecast's numbers", {
   expect_equal(p_direct + p_ic, p_win, tolerance = 1e-3)
 })
 
+test_that("a decided tie records its second leg and aggregate only when the ties table has them", {
+  dir <- withr::local_tempdir()
+  fit <- wwc_tie_fit()
+  pub <- function(ties) {
+    fc <- nt_two_leg_forecast(fit, ties)
+    out <- publish_wwc2027_playoff(fc,
+      n_direct = 1L, state_as_of = as.Date("2026-12-01"), data_through = as.Date("2026-10-13"),
+      root = dir, country_csv = wwc_names_csv(dir), featured_team = "X",
+      generated_at = "2026-12-05T23:00:00Z"
+    )
+    jsonlite::read_json(file.path(out, "playoff.json"))$ties
+  }
+  # Tie 1: P 1-1 X, then X 2-1 P after extra time (3-2 X on aggregate).
+  ties <- wwc_tie_table(
+    leg1_goals_a = c(1L, NA), leg1_goals_b = c(1L, NA), winner = c("X", NA),
+    leg2_goals_a = c(1L, NA), leg2_goals_b = c(2L, NA),
+    leg2_pens_a = c(NA_integer_, NA), leg2_pens_b = c(NA_integer_, NA),
+    decided_in = c("extra_time", NA)
+  )
+  t1 <- pub(ties)[[1]]
+  expect_equal(t1$status, "decided")
+  l2 <- t1$legs[[2]]
+  expect_true(l2$played)
+  expect_equal(c(l2$home, l2$away), c("X", "P"))
+  expect_equal(c(l2$goals_home, l2$goals_away), c(2L, 1L))
+  expect_true(l2$extra_time)
+  expect_null(l2$penalties_home)
+  expect_equal(c(t1$aggregate_a, t1$aggregate_b), c(2L, 3L))
+  expect_identical(t1$decided_in, "extra_time")
+  expect_null(t1$decided_by)
+
+  # Without the second leg's result (the old ties table): leg 2 unplayed, no
+  # score, no aggregate, as before.
+  old <- wwc_tie_table(leg1_goals_a = c(1L, NA), leg1_goals_b = c(1L, NA), winner = c("X", NA))
+  o1 <- pub(old)[[1]]
+  expect_false(o1$legs[[2]]$played)
+  expect_null(o1$legs[[2]]$goals_home)
+  expect_false("extra_time" %in% names(o1$legs[[2]]))
+  expect_false(any(c("aggregate_a", "aggregate_b", "decided_in") %in% names(o1)))
+
+  # A tie still open never gets the fields, even if a stray value is there.
+  open <- wwc_tie_table(leg1_goals_a = c(1L, NA), leg1_goals_b = c(1L, NA), leg2_goals_a = c(9L, NA), leg2_goals_b = c(9L, NA))
+  p1 <- pub(open)[[1]]
+  expect_equal(p1$status, "first_leg_played")
+  expect_false(p1$legs[[2]]$played)
+  expect_false(any(c("aggregate_a", "decided_in") %in% names(p1)))
+})
+
 test_that("the publisher refuses a team without an Icelandic name", {
   dir <- withr::local_tempdir()
   fc <- nt_two_leg_forecast(wwc_tie_fit(), wwc_tie_table())
