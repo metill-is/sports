@@ -1,10 +1,10 @@
 {
-  "generated_at": "2026-12-01T20:05:18Z",
-  "fit_date": "2026-12-01",
+  "generated_at": "2026-12-02T12:50:02Z",
+  "fit_date": "2026-12-02",
   "state_as_of": "2026-12-01",
   "data_through": "2026-10-13",
   "n_draws": 4000,
-  "effective_draws": 2923.3,
+  "effective_draws": 2685,
   "rules": {
     "away_goals": false,
     "extra_time": "two 15-minute periods at the second leg",
@@ -50,7 +50,7 @@
           "goals_home": null,
           "goals_away": null,
           "p_home": 0.9335,
-          "p_draw": 0.0514,
+          "p_draw": 0.0513,
           "p_away": 0.0152,
           "xg_home": 3.844,
           "xg_away": 0.337,
@@ -58,12 +58,12 @@
             {
               "home_goals": 3,
               "away_goals": 0,
-              "p": 0.1377
+              "p": 0.1376
             },
             {
               "home_goals": 4,
               "away_goals": 0,
-              "p": 0.1294
+              "p": 0.1295
             },
             {
               "home_goals": 2,
@@ -78,7 +78,7 @@
             {
               "home_goals": 6,
               "away_goals": 0,
-              "p": 0.0678
+              "p": 0.0679
             },
             {
               "home_goals": 1,
@@ -125,7 +125,7 @@
         },
         {
           "margin_a": "-4",
-          "p": 0.0514
+          "p": 0.0513
         },
         {
           "margin_a": "-3",
@@ -177,10 +177,10 @@
       "rank_b": 8,
       "winner": null,
       "winner_is": null,
-      "p_a": 0.0781,
-      "p_b": 0.9219,
-      "p_a_interval": [0.0146, 0.183],
-      "p_b_interval": [0.817, 0.9854],
+      "p_a": 0.0775,
+      "p_b": 0.9225,
+      "p_a_interval": [0.0144, 0.1811],
+      "p_b_interval": [0.8189, 0.9856],
       "legs": [
         {
           "leg": 1,
@@ -203,16 +203,16 @@
           "played": false,
           "goals_home": null,
           "goals_away": null,
-          "p_home": 0.6693,
-          "p_draw": 0.1941,
-          "p_away": 0.1366,
-          "xg_home": 2.072,
-          "xg_away": 0.737,
+          "p_home": 0.6706,
+          "p_draw": 0.1937,
+          "p_away": 0.1358,
+          "xg_home": 2.076,
+          "xg_away": 0.735,
           "scorelines": [
             {
               "home_goals": 2,
               "away_goals": 0,
-              "p": 0.1243
+              "p": 0.1246
             },
             {
               "home_goals": 1,
@@ -222,7 +222,7 @@
             {
               "home_goals": 1,
               "away_goals": 1,
-              "p": 0.0911
+              "p": 0.0909
             },
             {
               "home_goals": 2,
@@ -232,58 +232,58 @@
             {
               "home_goals": 3,
               "away_goals": 0,
-              "p": 0.0879
+              "p": 0.0882
             },
             {
               "home_goals": 0,
               "away_goals": 0,
-              "p": 0.0641
+              "p": 0.064
             },
             {
               "home_goals": 3,
               "away_goals": 1,
-              "p": 0.0598
-            },
-            {
-              "home_goals": 0,
-              "away_goals": 1,
-              "p": 0.0494
+              "p": 0.0599
             },
             {
               "home_goals": 4,
               "away_goals": 0,
-              "p": 0.049
+              "p": 0.0492
+            },
+            {
+              "home_goals": 0,
+              "away_goals": 1,
+              "p": 0.0492
             },
             {
               "home_goals": 1,
               "away_goals": 2,
-              "p": 0.0355
+              "p": 0.0353
             }
           ]
         }
       ],
       "decided_by": {
-        "a_regulation": 0.0419,
-        "a_extra_time": 0.0134,
-        "a_penalties": 0.0228,
-        "b_regulation": 0.8634,
+        "a_regulation": 0.0415,
+        "a_extra_time": 0.0133,
+        "a_penalties": 0.0227,
+        "b_regulation": 0.8642,
         "b_extra_time": 0.0356,
-        "b_penalties": 0.0228
+        "b_penalties": 0.0227
       },
-      "p_extra_time": 0.0947,
-      "p_penalties": 0.0456,
+      "p_extra_time": 0.0942,
+      "p_penalties": 0.0453,
       "aggregate_margin": [
         {
           "margin_a": "<= -5",
-          "p": 0.1123
+          "p": 0.1128
         },
         {
           "margin_a": "-4",
-          "p": 0.125
+          "p": 0.1254
         },
         {
           "margin_a": "-3",
-          "p": 0.1963
+          "p": 0.1966
         },
         {
           "margin_a": "-2",
@@ -291,19 +291,19 @@
         },
         {
           "margin_a": "-1",
-          "p": 0.1941
+          "p": 0.1937
         },
         {
           "margin_a": "0",
-          "p": 0.0947
+          "p": 0.0942
         },
         {
           "margin_a": "1",
-          "p": 0.0317
+          "p": 0.0315
         },
         {
           "margin_a": "2",
-          "p": 0.0081
+          "p": 0.008
         },
         {
           "margin_a": "3",
@@ -331,10 +331,10 @@
       "rank_b": 11,
       "winner": null,
       "winner_is": null,
-      "p_a": 0.1355,
-      "p_b": 0.8645,
-      "p_a_interval": [0.0373, 0.2839],
-      "p_b_interval": [0.7161, 0.9627],
+      "p_a": 0.1353,
+      "p_b": 0.8647,
+      "p_a_interval": [0.0368, 0.2831],
+      "p_b_interval": [0.7169, 0.9632],
       "legs": [
         {
           "leg": 1,
@@ -357,36 +357,36 @@
           "played": false,
           "goals_home": null,
           "goals_away": null,
-          "p_home": 0.5252,
-          "p_draw": 0.2587,
-          "p_away": 0.2161,
-          "xg_home": 1.475,
-          "xg_away": 0.803,
+          "p_home": 0.5257,
+          "p_draw": 0.2586,
+          "p_away": 0.2157,
+          "xg_home": 1.476,
+          "xg_away": 0.802,
           "scorelines": [
             {
               "home_goals": 1,
               "away_goals": 0,
-              "p": 0.1483
+              "p": 0.1484
             },
             {
               "home_goals": 1,
               "away_goals": 1,
-              "p": 0.1163
+              "p": 0.1162
             },
             {
               "home_goals": 2,
               "away_goals": 0,
-              "p": 0.1101
+              "p": 0.1102
             },
             {
               "home_goals": 0,
               "away_goals": 0,
-              "p": 0.1053
+              "p": 0.1052
             },
             {
               "home_goals": 0,
               "away_goals": 1,
-              "p": 0.0861
+              "p": 0.086
             },
             {
               "home_goals": 2,
@@ -396,12 +396,12 @@
             {
               "home_goals": 3,
               "away_goals": 0,
-              "p": 0.0574
+              "p": 0.0575
             },
             {
               "home_goals": 1,
               "away_goals": 2,
-              "p": 0.048
+              "p": 0.0479
             },
             {
               "home_goals": 3,
@@ -411,33 +411,33 @@
             {
               "home_goals": 0,
               "away_goals": 2,
-              "p": 0.0371
+              "p": 0.037
             }
           ]
         }
       ],
       "decided_by": {
-        "a_regulation": 0.072,
-        "a_extra_time": 0.0247,
+        "a_regulation": 0.0718,
+        "a_extra_time": 0.0246,
         "a_penalties": 0.0388,
-        "b_regulation": 0.7839,
+        "b_regulation": 0.7843,
         "b_extra_time": 0.0417,
         "b_penalties": 0.0388
       },
-      "p_extra_time": 0.1441,
-      "p_penalties": 0.0777,
+      "p_extra_time": 0.1439,
+      "p_penalties": 0.0776,
       "aggregate_margin": [
         {
           "margin_a": "<= -5",
-          "p": 0.0435
+          "p": 0.0437
         },
         {
           "margin_a": "-4",
-          "p": 0.0757
+          "p": 0.0758
         },
         {
           "margin_a": "-3",
-          "p": 0.1578
+          "p": 0.1579
         },
         {
           "margin_a": "-2",
@@ -445,19 +445,19 @@
         },
         {
           "margin_a": "-1",
-          "p": 0.2587
+          "p": 0.2586
         },
         {
           "margin_a": "0",
-          "p": 0.1441
+          "p": 0.1439
         },
         {
           "margin_a": "1",
-          "p": 0.0531
+          "p": 0.053
         },
         {
           "margin_a": "2",
-          "p": 0.0148
+          "p": 0.0147
         },
         {
           "margin_a": "3",
@@ -476,7 +476,7 @@
     },
     {
       "tie": 4,
-      "status": "scheduled",
+      "status": "first_leg_played",
       "team_a": "Wales",
       "team_a_is": "Wales",
       "rank_a": 20,
@@ -485,10 +485,10 @@
       "rank_b": 6,
       "winner": null,
       "winner_is": null,
-      "p_a": 0.1695,
-      "p_b": 0.8305,
-      "p_a_interval": [0.0227, 0.4229],
-      "p_b_interval": [0.5771, 0.9773],
+      "p_a": 0.0607,
+      "p_b": 0.9393,
+      "p_a_interval": [0.0116, 0.147],
+      "p_b_interval": [0.853, 0.9884],
       "legs": [
         {
           "leg": 1,
@@ -497,66 +497,9 @@
           "home_is": "Wales",
           "away": "Norway",
           "away_is": "Noregur",
-          "played": false,
-          "goals_home": null,
-          "goals_away": null,
-          "p_home": 0.1868,
-          "p_draw": 0.2384,
-          "p_away": 0.5748,
-          "xg_home": 0.765,
-          "xg_away": 1.646,
-          "scorelines": [
-            {
-              "home_goals": 0,
-              "away_goals": 1,
-              "p": 0.1446
-            },
-            {
-              "home_goals": 0,
-              "away_goals": 2,
-              "p": 0.1187
-            },
-            {
-              "home_goals": 1,
-              "away_goals": 1,
-              "p": 0.1084
-            },
-            {
-              "home_goals": 0,
-              "away_goals": 0,
-              "p": 0.0931
-            },
-            {
-              "home_goals": 1,
-              "away_goals": 2,
-              "p": 0.0848
-            },
-            {
-              "home_goals": 1,
-              "away_goals": 0,
-              "p": 0.0734
-            },
-            {
-              "home_goals": 0,
-              "away_goals": 3,
-              "p": 0.0687
-            },
-            {
-              "home_goals": 1,
-              "away_goals": 3,
-              "p": 0.0468
-            },
-            {
-              "home_goals": 2,
-              "away_goals": 1,
-              "p": 0.0432
-            },
-            {
-              "home_goals": 2,
-              "away_goals": 2,
-              "p": 0.0322
-            }
-          ]
+          "played": true,
+          "goals_home": 1,
+          "goals_away": 2
         },
         {
           "leg": 2,
@@ -568,273 +511,122 @@
           "played": false,
           "goals_home": null,
           "goals_away": null,
-          "p_home": 0.69,
-          "p_draw": 0.193,
-          "p_away": 0.117,
-          "xg_home": 2.037,
-          "xg_away": 0.618,
+          "p_home": 0.6959,
+          "p_draw": 0.1912,
+          "p_away": 0.1129,
+          "xg_home": 2.049,
+          "xg_away": 0.612,
           "scorelines": [
             {
               "home_goals": 1,
               "away_goals": 0,
-              "p": 0.1409
+              "p": 0.1412
             },
             {
               "home_goals": 2,
               "away_goals": 0,
-              "p": 0.1391
+              "p": 0.1407
             },
             {
               "home_goals": 3,
               "away_goals": 0,
-              "p": 0.0968
+              "p": 0.0981
             },
             {
               "home_goals": 1,
               "away_goals": 1,
-              "p": 0.0878
+              "p": 0.0871
             },
             {
               "home_goals": 2,
               "away_goals": 1,
-              "p": 0.0826
+              "p": 0.0832
             },
             {
               "home_goals": 0,
               "away_goals": 0,
-              "p": 0.0755
+              "p": 0.0744
             },
             {
               "home_goals": 3,
               "away_goals": 1,
-              "p": 0.0548
+              "p": 0.0557
             },
             {
               "home_goals": 4,
               "away_goals": 0,
-              "p": 0.0533
+              "p": 0.0538
             },
             {
               "home_goals": 0,
               "away_goals": 1,
-              "p": 0.0494
+              "p": 0.048
             },
             {
-              "home_goals": 1,
-              "away_goals": 2,
-              "p": 0.029
+              "home_goals": 4,
+              "away_goals": 1,
+              "p": 0.0293
             }
           ]
         }
       ],
       "decided_by": {
-        "a_regulation": 0.1273,
-        "a_extra_time": 0.0138,
-        "a_penalties": 0.0283,
-        "b_regulation": 0.7586,
-        "b_extra_time": 0.0436,
-        "b_penalties": 0.0283
+        "a_regulation": 0.0302,
+        "a_extra_time": 0.01,
+        "a_penalties": 0.0204,
+        "b_regulation": 0.8871,
+        "b_extra_time": 0.0317,
+        "b_penalties": 0.0204
       },
-      "p_extra_time": 0.1141,
-      "p_penalties": 0.0567,
+      "p_extra_time": 0.0826,
+      "p_penalties": 0.0409,
       "aggregate_margin": [
         {
           "margin_a": "<= -5",
-          "p": 0.1859
+          "p": 0.1164
         },
         {
           "margin_a": "-4",
-          "p": 0.1142
+          "p": 0.1313
         },
         {
           "margin_a": "-3",
-          "p": 0.1462
+          "p": 0.2055
         },
         {
           "margin_a": "-2",
-          "p": 0.1618
+          "p": 0.2428
         },
         {
           "margin_a": "-1",
-          "p": 0.1504
+          "p": 0.1912
         },
         {
           "margin_a": "0",
-          "p": 0.1141
+          "p": 0.0826
         },
         {
           "margin_a": "1",
-          "p": 0.0697
+          "p": 0.0239
         },
         {
           "margin_a": "2",
-          "p": 0.0349
+          "p": 0.0052
         },
         {
           "margin_a": "3",
-          "p": 0.0147
+          "p": 0.0009
         },
         {
           "margin_a": "4",
-          "p": 0.0054
+          "p": 0.0001
         },
         {
           "margin_a": ">= 5",
-          "p": 0.0026
+          "p": 0
         }
       ],
-      "after_first_leg": [
-        {
-          "goals_a": 0,
-          "goals_b": 0,
-          "p_score": 0.0931,
-          "p_a": 0.2045
-        },
-        {
-          "goals_a": 1,
-          "goals_b": 0,
-          "p_score": 0.0734,
-          "p_a": 0.4553
-        },
-        {
-          "goals_a": 2,
-          "goals_b": 0,
-          "p_score": 0.0308,
-          "p_a": 0.7105
-        },
-        {
-          "goals_a": 3,
-          "goals_b": 0,
-          "p_score": 0.0092,
-          "p_a": 0.8804
-        },
-        {
-          "goals_a": 4,
-          "goals_b": 0,
-          "p_score": 0.0022,
-          "p_a": 0.961
-        },
-        {
-          "goals_a": 0,
-          "goals_b": 1,
-          "p_score": 0.1446,
-          "p_a": 0.0607
-        },
-        {
-          "goals_a": 1,
-          "goals_b": 1,
-          "p_score": 0.1084,
-          "p_a": 0.2041
-        },
-        {
-          "goals_a": 2,
-          "goals_b": 1,
-          "p_score": 0.0432,
-          "p_a": 0.4536
-        },
-        {
-          "goals_a": 3,
-          "goals_b": 1,
-          "p_score": 0.0122,
-          "p_a": 0.7084
-        },
-        {
-          "goals_a": 4,
-          "goals_b": 1,
-          "p_score": 0.0028,
-          "p_a": 0.8789
-        },
-        {
-          "goals_a": 0,
-          "goals_b": 2,
-          "p_score": 0.1187,
-          "p_a": 0.0125
-        },
-        {
-          "goals_a": 1,
-          "goals_b": 2,
-          "p_score": 0.0848,
-          "p_a": 0.0609
-        },
-        {
-          "goals_a": 2,
-          "goals_b": 2,
-          "p_score": 0.0322,
-          "p_a": 0.2037
-        },
-        {
-          "goals_a": 3,
-          "goals_b": 2,
-          "p_score": 0.0086,
-          "p_a": 0.4518
-        },
-        {
-          "goals_a": 4,
-          "goals_b": 2,
-          "p_score": 0.0018,
-          "p_a": 0.7062
-        },
-        {
-          "goals_a": 0,
-          "goals_b": 3,
-          "p_score": 0.0687,
-          "p_a": 0.0019
-        },
-        {
-          "goals_a": 1,
-          "goals_b": 3,
-          "p_score": 0.0468,
-          "p_a": 0.0127
-        },
-        {
-          "goals_a": 2,
-          "goals_b": 3,
-          "p_score": 0.0169,
-          "p_a": 0.061
-        },
-        {
-          "goals_a": 3,
-          "goals_b": 3,
-          "p_score": 0.0043,
-          "p_a": 0.2031
-        },
-        {
-          "goals_a": 4,
-          "goals_b": 3,
-          "p_score": 0.0009,
-          "p_a": 0.45
-        },
-        {
-          "goals_a": 0,
-          "goals_b": 4,
-          "p_score": 0.0315,
-          "p_a": 0.0002
-        },
-        {
-          "goals_a": 1,
-          "goals_b": 4,
-          "p_score": 0.0205,
-          "p_a": 0.0019
-        },
-        {
-          "goals_a": 2,
-          "goals_b": 4,
-          "p_score": 0.0071,
-          "p_a": 0.0128
-        },
-        {
-          "goals_a": 3,
-          "goals_b": 4,
-          "p_score": 0.0017,
-          "p_a": 0.0612
-        },
-        {
-          "goals_a": 4,
-          "goals_b": 4,
-          "p_score": 0.0003,
-          "p_a": 0.2025
-        }
-      ]
+      "after_first_leg": null
     },
     {
       "tie": 5,
@@ -847,10 +639,10 @@
       "rank_b": 12,
       "winner": null,
       "winner_is": null,
-      "p_a": 0.2184,
-      "p_b": 0.7816,
-      "p_a_interval": [0.0717, 0.4216],
-      "p_b_interval": [0.5784, 0.9283],
+      "p_a": 0.2172,
+      "p_b": 0.7828,
+      "p_a_interval": [0.0715, 0.4208],
+      "p_b_interval": [0.5792, 0.9285],
       "legs": [
         {
           "leg": 1,
@@ -873,31 +665,31 @@
           "played": false,
           "goals_home": null,
           "goals_away": null,
-          "p_home": 0.4345,
-          "p_draw": 0.2549,
-          "p_away": 0.3106,
-          "xg_home": 1.401,
-          "xg_away": 1.122,
+          "p_home": 0.4361,
+          "p_draw": 0.2547,
+          "p_away": 0.3092,
+          "xg_home": 1.405,
+          "xg_away": 1.119,
           "scorelines": [
             {
               "home_goals": 1,
               "away_goals": 1,
-              "p": 0.12
+              "p": 0.1199
             },
             {
               "home_goals": 1,
               "away_goals": 0,
-              "p": 0.1116
+              "p": 0.1118
             },
             {
               "home_goals": 0,
               "away_goals": 1,
-              "p": 0.0917
+              "p": 0.0914
             },
             {
               "home_goals": 2,
               "away_goals": 1,
-              "p": 0.0825
+              "p": 0.0826
             },
             {
               "home_goals": 0,
@@ -907,77 +699,77 @@
             {
               "home_goals": 2,
               "away_goals": 0,
-              "p": 0.08
+              "p": 0.0803
             },
             {
               "home_goals": 1,
               "away_goals": 2,
-              "p": 0.0678
+              "p": 0.0676
             },
             {
               "home_goals": 0,
               "away_goals": 2,
-              "p": 0.054
+              "p": 0.0537
             },
             {
               "home_goals": 2,
               "away_goals": 2,
-              "p": 0.0448
+              "p": 0.0447
             },
             {
               "home_goals": 3,
               "away_goals": 0,
-              "p": 0.0402
+              "p": 0.0404
             }
           ]
         }
       ],
       "decided_by": {
-        "a_regulation": 0.1317,
-        "a_extra_time": 0.0411,
-        "a_penalties": 0.0456,
-        "b_regulation": 0.6894,
+        "a_regulation": 0.1308,
+        "a_extra_time": 0.0408,
+        "a_penalties": 0.0455,
+        "b_regulation": 0.6908,
         "b_extra_time": 0.0465,
-        "b_penalties": 0.0456
+        "b_penalties": 0.0455
       },
-      "p_extra_time": 0.1789,
-      "p_penalties": 0.0913,
+      "p_extra_time": 0.1783,
+      "p_penalties": 0.091,
       "aggregate_margin": [
         {
           "margin_a": "<= -5",
-          "p": 0.0308
+          "p": 0.0312
         },
         {
           "margin_a": "-4",
-          "p": 0.0578
+          "p": 0.0582
         },
         {
           "margin_a": "-3",
-          "p": 0.1281
+          "p": 0.1287
         },
         {
           "margin_a": "-2",
-          "p": 0.2177
+          "p": 0.218
         },
         {
           "margin_a": "-1",
-          "p": 0.2549
+          "p": 0.2547
         },
         {
           "margin_a": "0",
-          "p": 0.1789
+          "p": 0.1783
         },
         {
           "margin_a": "1",
-          "p": 0.0865
+          "p": 0.0861
         },
         {
           "margin_a": "2",
-          "p": 0.0321
+          "p": 0.0318
         },
         {
           "margin_a": "3",
-          "p": 0.0098
+          "p": 0.0097
         },
         {
           "margin_a": "4",
@@ -992,7 +784,7 @@
     },
     {
       "tie": 6,
-      "status": "scheduled",
+      "status": "first_leg_played",
       "team_a": "Scotland",
       "team_a_is": "Skotland",
       "rank_a": 19,
@@ -1001,10 +793,10 @@
       "rank_b": 10,
       "winner": null,
       "winner_is": null,
-      "p_a": 0.1673,
-      "p_b": 0.8327,
-      "p_a_interval": [0.0197, 0.4169],
-      "p_b_interval": [0.5831, 0.9803],
+      "p_a": 0.0127,
+      "p_b": 0.9873,
+      "p_a_interval": [0.0012, 0.0387],
+      "p_b_interval": [0.9613, 0.9988],
       "legs": [
         {
           "leg": 1,
@@ -1013,66 +805,9 @@
           "home_is": "Skotland",
           "away": "Sweden",
           "away_is": "Svíþjóð",
-          "played": false,
-          "goals_home": null,
-          "goals_away": null,
-          "p_home": 0.1863,
-          "p_draw": 0.2348,
-          "p_away": 0.5788,
-          "xg_home": 0.777,
-          "xg_away": 1.68,
-          "scorelines": [
-            {
-              "home_goals": 0,
-              "away_goals": 1,
-              "p": 0.1408
-            },
-            {
-              "home_goals": 0,
-              "away_goals": 2,
-              "p": 0.1177
-            },
-            {
-              "home_goals": 1,
-              "away_goals": 1,
-              "p": 0.1076
-            },
-            {
-              "home_goals": 0,
-              "away_goals": 0,
-              "p": 0.0892
-            },
-            {
-              "home_goals": 1,
-              "away_goals": 2,
-              "p": 0.0856
-            },
-            {
-              "home_goals": 1,
-              "away_goals": 0,
-              "p": 0.0716
-            },
-            {
-              "home_goals": 0,
-              "away_goals": 3,
-              "p": 0.0694
-            },
-            {
-              "home_goals": 1,
-              "away_goals": 3,
-              "p": 0.0481
-            },
-            {
-              "home_goals": 2,
-              "away_goals": 1,
-              "p": 0.0436
-            },
-            {
-              "home_goals": 2,
-              "away_goals": 2,
-              "p": 0.033
-            }
-          ]
+          "played": true,
+          "goals_home": 0,
+          "goals_away": 2
         },
         {
           "leg": 2,
@@ -1084,273 +819,122 @@
           "played": false,
           "goals_home": null,
           "goals_away": null,
-          "p_home": 0.6944,
-          "p_draw": 0.1895,
-          "p_away": 0.1161,
-          "xg_home": 2.078,
-          "xg_away": 0.628,
+          "p_home": 0.7251,
+          "p_draw": 0.1762,
+          "p_away": 0.0987,
+          "xg_home": 2.19,
+          "xg_away": 0.588,
           "scorelines": [
             {
               "home_goals": 2,
               "away_goals": 0,
-              "p": 0.1373
+              "p": 0.1423
             },
             {
               "home_goals": 1,
               "away_goals": 0,
-              "p": 0.1368
+              "p": 0.135
             },
             {
               "home_goals": 3,
               "away_goals": 0,
-              "p": 0.0972
-            },
-            {
-              "home_goals": 1,
-              "away_goals": 1,
-              "p": 0.0868
+              "p": 0.1051
             },
             {
               "home_goals": 2,
               "away_goals": 1,
-              "p": 0.083
+              "p": 0.0815
+            },
+            {
+              "home_goals": 1,
+              "away_goals": 1,
+              "p": 0.0806
             },
             {
               "home_goals": 0,
               "away_goals": 0,
-              "p": 0.0721
+              "p": 0.0673
+            },
+            {
+              "home_goals": 4,
+              "away_goals": 0,
+              "p": 0.0612
             },
             {
               "home_goals": 3,
               "away_goals": 1,
-              "p": 0.056
-            },
-            {
-              "home_goals": 4,
-              "away_goals": 0,
-              "p": 0.0545
+              "p": 0.0577
             },
             {
               "home_goals": 0,
               "away_goals": 1,
-              "p": 0.048
+              "p": 0.042
             },
             {
               "home_goals": 4,
               "away_goals": 1,
-              "p": 0.0299
+              "p": 0.0322
             }
           ]
         }
       ],
       "decided_by": {
-        "a_regulation": 0.126,
-        "a_extra_time": 0.0137,
-        "a_penalties": 0.0276,
-        "b_regulation": 0.7618,
-        "b_extra_time": 0.0433,
-        "b_penalties": 0.0276
+        "a_regulation": 0.0052,
+        "a_extra_time": 0.0025,
+        "a_penalties": 0.005,
+        "b_regulation": 0.9745,
+        "b_extra_time": 0.0079,
+        "b_penalties": 0.005
       },
-      "p_extra_time": 0.1122,
-      "p_penalties": 0.0552,
+      "p_extra_time": 0.0204,
+      "p_penalties": 0.01,
       "aggregate_margin": [
         {
           "margin_a": "<= -5",
-          "p": 0.194
+          "p": 0.2804
         },
         {
           "margin_a": "-4",
-          "p": 0.1148
+          "p": 0.2097
         },
         {
           "margin_a": "-3",
-          "p": 0.1454
+          "p": 0.235
         },
         {
           "margin_a": "-2",
-          "p": 0.1598
+          "p": 0.1762
         },
         {
           "margin_a": "-1",
-          "p": 0.1479
+          "p": 0.0731
         },
         {
           "margin_a": "0",
-          "p": 0.1122
+          "p": 0.0204
         },
         {
           "margin_a": "1",
-          "p": 0.0687
+          "p": 0.0043
         },
         {
           "margin_a": "2",
-          "p": 0.0346
+          "p": 0.0007
         },
         {
           "margin_a": "3",
-          "p": 0.0147
+          "p": 0.0001
         },
         {
           "margin_a": "4",
-          "p": 0.0054
+          "p": 0
         },
         {
           "margin_a": ">= 5",
-          "p": 0.0025
+          "p": 0
         }
       ],
-      "after_first_leg": [
-        {
-          "goals_a": 0,
-          "goals_b": 0,
-          "p_score": 0.0892,
-          "p_a": 0.203
-        },
-        {
-          "goals_a": 1,
-          "goals_b": 0,
-          "p_score": 0.0716,
-          "p_a": 0.4507
-        },
-        {
-          "goals_a": 2,
-          "goals_b": 0,
-          "p_score": 0.0305,
-          "p_a": 0.7048
-        },
-        {
-          "goals_a": 3,
-          "goals_b": 0,
-          "p_score": 0.0092,
-          "p_a": 0.876
-        },
-        {
-          "goals_a": 4,
-          "goals_b": 0,
-          "p_score": 0.0022,
-          "p_a": 0.9586
-        },
-        {
-          "goals_a": 0,
-          "goals_b": 1,
-          "p_score": 0.1408,
-          "p_a": 0.0607
-        },
-        {
-          "goals_a": 1,
-          "goals_b": 1,
-          "p_score": 0.1076,
-          "p_a": 0.2025
-        },
-        {
-          "goals_a": 2,
-          "goals_b": 1,
-          "p_score": 0.0436,
-          "p_a": 0.449
-        },
-        {
-          "goals_a": 3,
-          "goals_b": 1,
-          "p_score": 0.0125,
-          "p_a": 0.7026
-        },
-        {
-          "goals_a": 4,
-          "goals_b": 1,
-          "p_score": 0.0029,
-          "p_a": 0.8744
-        },
-        {
-          "goals_a": 0,
-          "goals_b": 2,
-          "p_score": 0.1177,
-          "p_a": 0.0127
-        },
-        {
-          "goals_a": 1,
-          "goals_b": 2,
-          "p_score": 0.0856,
-          "p_a": 0.0609
-        },
-        {
-          "goals_a": 2,
-          "goals_b": 2,
-          "p_score": 0.033,
-          "p_a": 0.202
-        },
-        {
-          "goals_a": 3,
-          "goals_b": 2,
-          "p_score": 0.009,
-          "p_a": 0.4473
-        },
-        {
-          "goals_a": 4,
-          "goals_b": 2,
-          "p_score": 0.002,
-          "p_a": 0.7004
-        },
-        {
-          "goals_a": 0,
-          "goals_b": 3,
-          "p_score": 0.0694,
-          "p_a": 0.002
-        },
-        {
-          "goals_a": 1,
-          "goals_b": 3,
-          "p_score": 0.0481,
-          "p_a": 0.0128
-        },
-        {
-          "goals_a": 2,
-          "goals_b": 3,
-          "p_score": 0.0177,
-          "p_a": 0.061
-        },
-        {
-          "goals_a": 3,
-          "goals_b": 3,
-          "p_score": 0.0046,
-          "p_a": 0.2016
-        },
-        {
-          "goals_a": 4,
-          "goals_b": 3,
-          "p_score": 0.0009,
-          "p_a": 0.4455
-        },
-        {
-          "goals_a": 0,
-          "goals_b": 4,
-          "p_score": 0.0325,
-          "p_a": 0.0002
-        },
-        {
-          "goals_a": 1,
-          "goals_b": 4,
-          "p_score": 0.0214,
-          "p_a": 0.002
-        },
-        {
-          "goals_a": 2,
-          "goals_b": 4,
-          "p_score": 0.0075,
-          "p_a": 0.0129
-        },
-        {
-          "goals_a": 3,
-          "goals_b": 4,
-          "p_score": 0.0019,
-          "p_a": 0.0612
-        },
-        {
-          "goals_a": 4,
-          "goals_b": 4,
-          "p_score": 0.0004,
-          "p_a": 0.2011
-        }
-      ]
+      "after_first_leg": null
     },
     {
       "tie": 7,
@@ -1363,10 +947,10 @@
       "rank_b": 9,
       "winner": null,
       "winner_is": null,
-      "p_a": 0.1329,
-      "p_b": 0.8671,
-      "p_a_interval": [0.0376, 0.2841],
-      "p_b_interval": [0.7159, 0.9624],
+      "p_a": 0.1327,
+      "p_b": 0.8673,
+      "p_a_interval": [0.0375, 0.2826],
+      "p_b_interval": [0.7174, 0.9625],
       "legs": [
         {
           "leg": 1,
@@ -1389,16 +973,16 @@
           "played": false,
           "goals_home": null,
           "goals_away": null,
-          "p_home": 0.534,
-          "p_draw": 0.2538,
-          "p_away": 0.2122,
-          "xg_home": 1.513,
+          "p_home": 0.5342,
+          "p_draw": 0.2539,
+          "p_away": 0.2119,
+          "xg_home": 1.514,
           "xg_away": 0.808,
           "scorelines": [
             {
               "home_goals": 1,
               "away_goals": 0,
-              "p": 0.1458
+              "p": 0.1459
             },
             {
               "home_goals": 1,
@@ -1443,21 +1027,21 @@
             {
               "home_goals": 0,
               "away_goals": 2,
-              "p": 0.036
+              "p": 0.0359
             }
           ]
         }
       ],
       "decided_by": {
-        "a_regulation": 0.0711,
-        "a_extra_time": 0.0242,
+        "a_regulation": 0.0709,
+        "a_extra_time": 0.0241,
         "a_penalties": 0.0376,
-        "b_regulation": 0.7878,
+        "b_regulation": 0.7881,
         "b_extra_time": 0.0416,
         "b_penalties": 0.0376
       },
-      "p_extra_time": 0.1411,
-      "p_penalties": 0.0753,
+      "p_extra_time": 0.141,
+      "p_penalties": 0.0752,
       "aggregate_margin": [
         {
           "margin_a": "<= -5",
@@ -1473,27 +1057,27 @@
         },
         {
           "margin_a": "-2",
-          "p": 0.2478
+          "p": 0.2479
         },
         {
           "margin_a": "-1",
-          "p": 0.2538
+          "p": 0.2539
         },
         {
           "margin_a": "0",
-          "p": 0.1411
+          "p": 0.141
         },
         {
           "margin_a": "1",
-          "p": 0.0523
+          "p": 0.0522
         },
         {
           "margin_a": "2",
-          "p": 0.0147
+          "p": 0.0146
         },
         {
           "margin_a": "3",
-          "p": 0.0034
+          "p": 0.0033
         },
         {
           "margin_a": "4",
@@ -1543,16 +1127,16 @@
           "played": false,
           "goals_home": null,
           "goals_away": null,
-          "p_home": 0.8911,
-          "p_draw": 0.0746,
+          "p_home": 0.8912,
+          "p_draw": 0.0745,
           "p_away": 0.0343,
-          "xg_home": 3.644,
+          "xg_home": 3.647,
           "xg_away": 0.539,
           "scorelines": [
             {
               "home_goals": 3,
               "away_goals": 0,
-              "p": 0.1151
+              "p": 0.115
             },
             {
               "home_goals": 4,
@@ -1562,7 +1146,7 @@
             {
               "home_goals": 2,
               "away_goals": 0,
-              "p": 0.1002
+              "p": 0.1001
             },
             {
               "home_goals": 5,
@@ -1577,17 +1161,17 @@
             {
               "home_goals": 1,
               "away_goals": 0,
-              "p": 0.0608
+              "p": 0.0607
             },
             {
               "home_goals": 2,
               "away_goals": 1,
-              "p": 0.0557
+              "p": 0.0556
             },
             {
               "home_goals": 4,
               "away_goals": 1,
-              "p": 0.0534
+              "p": 0.0533
             },
             {
               "home_goals": 6,
@@ -1615,15 +1199,15 @@
       "aggregate_margin": [
         {
           "margin_a": "<= -5",
-          "p": 0.7543
+          "p": 0.7545
         },
         {
           "margin_a": "-4",
-          "p": 0.1368
+          "p": 0.1367
         },
         {
           "margin_a": "-3",
-          "p": 0.0746
+          "p": 0.0745
         },
         {
           "margin_a": "-2",
@@ -1674,8 +1258,8 @@
       "team": "Norway",
       "team_is": "Noregur",
       "rank": 6,
-      "p_win": 0.8305,
-      "p_direct": 0.8305,
+      "p_win": 0.9393,
+      "p_direct": 0.9393,
       "p_interconf_playoff": 0
     },
     {
@@ -1690,57 +1274,57 @@
       "team": "Italy",
       "team_is": "Ítalía",
       "rank": 8,
-      "p_win": 0.9219,
-      "p_direct": 0.9219,
+      "p_win": 0.9225,
+      "p_direct": 0.9225,
       "p_interconf_playoff": 0
     },
     {
       "team": "Republic of Ireland",
       "team_is": "Írland",
       "rank": 9,
-      "p_win": 0.8671,
-      "p_direct": 0.8671,
+      "p_win": 0.8673,
+      "p_direct": 0.8673,
       "p_interconf_playoff": 0
     },
     {
       "team": "Sweden",
       "team_is": "Svíþjóð",
       "rank": 10,
-      "p_win": 0.8327,
-      "p_direct": 0.8327,
+      "p_win": 0.9873,
+      "p_direct": 0.9873,
       "p_interconf_playoff": 0
     },
     {
       "team": "Iceland",
       "team_is": "Ísland",
       "rank": 11,
-      "p_win": 0.8645,
-      "p_direct": 0.8645,
+      "p_win": 0.8647,
+      "p_direct": 0.8647,
       "p_interconf_playoff": 0
     },
     {
       "team": "Austria",
       "team_is": "Austurríki",
       "rank": 12,
-      "p_win": 0.7816,
-      "p_direct": 0.407,
-      "p_interconf_playoff": 0.3746
+      "p_win": 0.7828,
+      "p_direct": 0.2803,
+      "p_interconf_playoff": 0.5025
     },
     {
       "team": "Slovenia",
       "team_is": "Slóvenía",
       "rank": 13,
       "p_win": 0.0006,
-      "p_direct": 0.0004,
-      "p_interconf_playoff": 0.0002
+      "p_direct": 0.0003,
+      "p_interconf_playoff": 0.0003
     },
     {
       "team": "Poland",
       "team_is": "Pólland",
       "rank": 14,
-      "p_win": 0.1329,
-      "p_direct": 0.0758,
-      "p_interconf_playoff": 0.0571
+      "p_win": 0.1327,
+      "p_direct": 0.056,
+      "p_interconf_playoff": 0.0766
     },
     {
       "team": "Ukraine",
@@ -1754,41 +1338,41 @@
       "team": "Switzerland",
       "team_is": "Sviss",
       "rank": 17,
-      "p_win": 0.2184,
-      "p_direct": 0.0989,
-      "p_interconf_playoff": 0.1194
+      "p_win": 0.2172,
+      "p_direct": 0.0569,
+      "p_interconf_playoff": 0.1603
     },
     {
       "team": "Portugal",
       "team_is": "Portúgal",
       "rank": 18,
-      "p_win": 0.1355,
-      "p_direct": 0.049,
-      "p_interconf_playoff": 0.0865
+      "p_win": 0.1353,
+      "p_direct": 0.0195,
+      "p_interconf_playoff": 0.1158
     },
     {
       "team": "Scotland",
       "team_is": "Skotland",
       "rank": 19,
-      "p_win": 0.1673,
-      "p_direct": 0.0395,
-      "p_interconf_playoff": 0.1278
+      "p_win": 0.0127,
+      "p_direct": 0.0017,
+      "p_interconf_playoff": 0.0109
     },
     {
       "team": "Wales",
       "team_is": "Wales",
       "rank": 20,
-      "p_win": 0.1695,
-      "p_direct": 0.0134,
-      "p_interconf_playoff": 0.1561
+      "p_win": 0.0607,
+      "p_direct": 0.0047,
+      "p_interconf_playoff": 0.056
     },
     {
       "team": "Finland",
       "team_is": "Finnland",
       "rank": 21,
-      "p_win": 0.0781,
+      "p_win": 0.0775,
       "p_direct": 0,
-      "p_interconf_playoff": 0.0781
+      "p_interconf_playoff": 0.0775
     }
   ]
 }
