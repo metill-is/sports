@@ -4,9 +4,9 @@
 #
 # WHY THIS EXISTS
 # ---------------
-# Seven workflows in this repo commit generated data to main: fit,
-# decide-publish, scrape-odds, scrape-results, healthcheck, discover-leagues
-# and republish. Each declares its OWN `concurrency` group, which serialises a
+# Several workflows in this repo commit generated data to main (fit,
+# decide-publish, scrape-results, healthcheck, republish and others; the
+# list is in .claude/rules/ci-conventions.md). Each declares its OWN `concurrency` group, which serialises a
 # workflow against itself but does nothing across workflows -- so any two of
 # them can be in flight at once, and several routinely are (on 2026-08-25 a
 # stan fit pushed at 08:39, an odds scrape at 08:40 and a decide+publish at

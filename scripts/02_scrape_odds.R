@@ -107,8 +107,8 @@ if (odds_scrape_empty_failure(n_inseason, total_rows, force = opts$force)) {
 }
 
 # Exit non-zero when ANY league failed, after every other league has scraped.
-# scrape-odds.yml still commits what the surviving leagues wrote (its commit
-# step runs on failure too), and the red run keeps the failure visible.
+# The surviving leagues' rows are already written, and the red run keeps the
+# failure visible.
 if (nrow(res$failed) > 0L) {
   cli::cli_alert_danger("{nrow(res$failed)} league{?s} failed to scrape:")
   print(as.data.frame(res$failed))

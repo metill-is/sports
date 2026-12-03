@@ -63,23 +63,24 @@ test_that("check_orphaned_bets errors on an unreadable ledger instead of reporti
   )
 })
 
-test_that("pipeline_health no longer reads the ledger (odds and betting left CI 2026-12-03)", {
-  # Until 2026-12-03 an unreadable ledger surfaced as two check_error rows
-  # here (orphaned_bets, placement_health). Those checks left the snapshot
-  # with odds; the functions themselves still error on it (tests above).
+test_that("pipeline_health turns an unreadable ledger into check_error rows, not OK", {
   local_auto_football()
   root <- withr::local_tempdir()
   seed_health_pending_rec(root)
   corrupt_ledger_fragment(root)
   record_placement_status("placed", run_at = Sys.time(), root = root)
   out <- pipeline_health(root = root, now = Sys.time(), leagues = list())
-  betting <- c(
-    "odds_freshness", "unmapped_team_names", "capture_rate",
-    "placement_health", "orphaned_bets", "bankroll", "discovery"
-  )
-  expect_false(any(out$check %in% betting))
+  expect_false(any(out$check %in% c("orphaned_bets", "placement_health")))
   errs <- out[out$check == "check_error", , drop = FALSE]
-  expect_equal(sum(grepl("Parquet", errs$value)), 0L)
+  expect_gte(sum(grepl("Parquet", errs$value)), 2L)
+})
+
+test_that("pipeline_health leaves out the odds checks and bankroll (2026-12-03)", {
+  root <- withr::local_tempdir()
+  out <- pipeline_health(root = root, now = as.POSIXct("2026-05-30", tz = "UTC"), leagues = list())
+  expect_false(any(out$check %in% c(
+    "odds_freshness", "unmapped_team_names", "capture_rate", "bankroll", "discovery"
+  )))
 })
 
 test_that("pipeline_health returns the canonical health tibble shape", {

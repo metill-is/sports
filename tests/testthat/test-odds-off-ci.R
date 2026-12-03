@@ -7,13 +7,22 @@ lengjan_request_scripts <- c(
   "02_scrape_odds.R", "0N_discover.R", "0Nc_compare_odds_sources.R"
 )
 
+# The functions that send requests to Lengjan, so that a workflow step calling
+# one through `Rscript -e`, or a script CI runs, is caught too.
+lengjan_request_functions <- c(
+  "ingest_lengjan_api", "ingest_lengjan_odds", "ingest_one_lengjan",
+  "lengjan_api_get", "lengjan_api_snapshot", "lengjan_fetch_markets",
+  "lengjan_fetch_program", "lengjan_list_competitions", "lengjan_program_once",
+  ".lengjan_fetch", "scrape_lengjan_dom", "discover_new_competitions"
+)
+
 test_that("no workflow runs a Lengjan script or stages odds, decision or discovery data", {
   workflow_dir <- here::here(".github", "workflows")
   skip_if_not(dir.exists(workflow_dir), "workflow dir not present")
   files <- list.files(workflow_dir, pattern = "\\.ya?ml$", full.names = TRUE)
   expect_gt(length(files), 0L)
   forbidden <- c(
-    lengjan_request_scripts, "04_decide.R", "lengjan_program_once",
+    lengjan_request_scripts, lengjan_request_functions, "04_decide.R",
     "data/facts/odds", "data/decisions", "data/discovery",
     "SPORTS_ALLOW_LENGJAN_REQUESTS"
   )
@@ -29,6 +38,26 @@ test_that("no workflow runs a Lengjan script or stages odds, decision or discove
   expect_identical(hits, character())
   expect_false(file.exists(file.path(workflow_dir, "scrape-odds.yml")))
   expect_false(file.exists(file.path(workflow_dir, "discover-leagues.yml")))
+})
+
+test_that("the scripts CI runs call no function that sends requests to Lengjan", {
+  ci_scripts <- c(
+    "00_active_competitions.R", "01_ingest_results.R", "03_fit.R",
+    "05_publish.R", "07_healthcheck.R", "_lib.R"
+  )
+  hits <- character()
+  for (s in ci_scripts) {
+    src <- readLines(here::here("scripts", s), warn = FALSE)
+    body <- src[!grepl("^\\s*#", src)]
+    for (fn in lengjan_request_functions) {
+      if (any(grepl(paste0(fn, "("), body, fixed = TRUE))) hits <- c(hits, paste(s, fn))
+    }
+  }
+  expect_identical(hits, character())
+  # Every listed function still exists, so a rename cannot empty this test.
+  for (fn in lengjan_request_functions) {
+    expect_true(exists(fn, envir = asNamespace("sports"), inherits = FALSE), info = fn)
+  }
 })
 
 test_that("the publish workflow is chained from fit alone", {

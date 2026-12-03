@@ -1070,11 +1070,12 @@ check_unmapped_team_names <- function(leagues, root, now, th) {
 #' for a cell whose `fit_freshness` is PAUSED are PAUSED too: a cell with no
 #' upcoming games will not be refit, so its last fit's drift is not actionable.
 #'
-#' Odds and betting are not checked here since 2026-12-03, when odds left CI
-#' while betting is paused: `check_odds_freshness()`,
-#' `check_unmapped_team_names()`, `check_capture_rate()`,
-#' `check_placement_health()`, `check_orphaned_bets()`, `check_bankroll()` and
-#' `check_discovery()` stay in the package for the betting design to call.
+#' Odds are not checked here since 2026-12-03, when odds left CI while betting
+#' is paused: `check_odds_freshness()`, `check_unmapped_team_names()`,
+#' `check_capture_rate()` and `check_discovery()` read odds or
+#' recommendations, and `check_bankroll()` was a standing WARN on a paused
+#' pool. They stay in the package for the betting design to call. The
+#' ledger-only `check_orphaned_bets()` and `check_placement_health()` stay in.
 #'
 #' @param root Data root. Default `here::here("data")`.
 #' @param now Reference time (POSIXct). Default `Sys.time()`.
@@ -1133,6 +1134,10 @@ pipeline_health <- function(root = here::here("data"),
     fit_rows,
     safe(check_diagnostics_drift(root, th, paused_cells)),
     safe(check_engine_reference(root, now, th)),
+    # Ledger-only: no odds read. Kept while the local betting agent stays
+    # loaded, so /pipeline-doctor still sees a frozen agent or an unsettled bet.
+    safe(check_orphaned_bets(root, now, th)),
+    safe(check_placement_health(root, now, th)),
     # The publish-side checks sort last so the new rows read as a block in the
     # printed table.
     safe(check_publish_freshness(leagues, root, now, th)),

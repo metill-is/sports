@@ -26,9 +26,9 @@ concurrency:
 jobs:
   fit:
     # Same contract as decide-publish.yml: a partially failed upstream still
-    # committed real data. scrape-results is fit's ONLY scheduled trigger (1x
-    # daily), so gating on `success` here means one federation scraper erroring
-    # costs a whole day of fits for every league with no fallback path.
+    # committed real data. scrape-results is fit's ONLY scheduled trigger (2x
+    # daily since 2026-12-03), so gating on `success` here means one federation
+    # scraper erroring costs that run's fits for every league.
     # 03_fit.R re-reads the facts store and skips cells with no new results, so
     # running against a partial scrape is safe and usually a no-op.
     if: >-

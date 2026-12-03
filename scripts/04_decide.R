@@ -27,7 +27,7 @@ cli::cli_h1("Decide ({nrow(targets)} (league, sex) pairs)")
 # One (league, sex) cell's error -- e.g. a paper league's decide -- must not
 # stop the cells after it: resolve_targets() walks config order, which puts
 # football, the live money path, last. run_per_league() contains each failure;
-# the run still ends red below, and decide-publish.yml publishes regardless.
+# the run still ends red below. (Not run on CI since 2026-12-03.)
 decide_row <- function(i) {
   row <- targets[i, ]
   league_def <- leagues[[row$key]]

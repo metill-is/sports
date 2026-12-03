@@ -68,7 +68,7 @@ Rscript scripts/07_healthcheck.R                      # read-only health snapsho
 Rscript scripts/0Nc_audit_team_names.R                # LOCAL ONLY: Lengjan participant names vs team_names (no live request)
 # Odds and decide (02_scrape_odds.R, 04_decide.R, 0N_discover.R,
 # 0Nc_compare_odds_sources.R) are off while betting is paused; see above.
-Rscript scripts/hbbb_v2_scorecard.R                   # LOCAL ONLY, monthly: handball/basketball v2 against production + Lengjan -> docs/reports/<date>-hb-bb-v2-scorecard/ (run it with `ml run --`)
+Rscript scripts/hbbb_v2_scorecard.R                   # LOCAL ONLY, monthly: handball/basketball v2 against production + Lengjan (its Lengjan prices end on 2026-12-03, when odds left CI) -> docs/reports/<date>-hb-bb-v2-scorecard/ (run it with `ml run --`)
 
 # Historical replay (re-fit + re-publish for any past date; football iceland only)
 Rscript scripts/0Nr_replay.R --league football_iceland --sex male --as-of 2026-05-15

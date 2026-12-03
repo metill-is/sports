@@ -9,7 +9,8 @@
 # `ref` defaults to origin/main. Each commit is one publication: its commit
 # time is `published_at`, the fit date comes from meta.json (and stands in for
 # the fit's id: the extract partitions it would be read from are pruned), and
-# the kick-offs come from today's schedule and odds stores. Run from the repo
+# the kick-offs come from today's schedule (the odds fallback went with odds
+# leaving CI on 2026-12-03). Run from the repo
 # root.
 options(width = 160)
 suppressMessages(devtools::load_all(".", quiet = TRUE))

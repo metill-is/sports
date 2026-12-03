@@ -9,8 +9,8 @@ same shape: **symptom -> diagnose -> fix -> verify**.
 |---|---|
 | Stale odds (dormant: odds left CI on 2026-12-03) | [stale-odds.md](stale-odds.md) |
 | `fit_freshness` FAIL/WARN, `divergence_drift` / `rhat_drift` / `diagnostics_store` WARN | [failed-fit.md](failed-fit.md) |
-| `orphaned_bets` WARN, `bankroll` FAIL | [orphaned-bet.md](orphaned-bet.md) |
-| `unmapped_team_names` FAIL/WARN, a team's fixtures never produce bets | [unmapped-team-name.md](unmapped-team-name.md) |
+| `orphaned_bets` WARN (`bankroll` left the snapshot on 2026-12-03) | [orphaned-bet.md](orphaned-bet.md) |
+| Unmapped Lengjan team name (dormant: odds left CI on 2026-12-03) | [unmapped-team-name.md](unmapped-team-name.md) |
 | `decide-publish.yml` red on "Value validation" / "Schema validation" | [schema-abort.md](schema-abort.md) |
 | fly.metill.is stale despite fresh `data/publish/` JSONs | [metill-platform-desync.md](metill-platform-desync.md) |
 | `publish_freshness` FAIL, `publish_format` WARN | [stale-publish.md](stale-publish.md) |

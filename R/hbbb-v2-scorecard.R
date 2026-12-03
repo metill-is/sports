@@ -367,6 +367,14 @@ hbbb_market_line <- function(league, sex, root = here::here("data")) {
   if (is.null(o) || !nrow(o)) {
     return(NULL)
   }
+  # WHY: odds stopped arriving here when they left CI on 2026-12-03, so later
+  # games silently have no line; say where the prices end.
+  newest <- as.Date(max(o$scraped_at, na.rm = TRUE))
+  if (is.finite(newest) && newest < Sys.Date() - 7L) {
+    cli::cli_alert_warning(
+      "{league$sport}/{sex}: Lengjan prices here end on {newest}; games after it have no market line."
+    )
+  }
   o <- o[o$market == "moneyline" & !is.na(o$odds), , drop = FALSE]
   kv <- grepl(" kv$", o$home_team) | grepl(" kv$", o$away_team)
   keep <- if (sex == "female") (is.na(o$sex) & kv) | o$sex %in% "female" else (is.na(o$sex) & !kv) | o$sex %in% "male"
