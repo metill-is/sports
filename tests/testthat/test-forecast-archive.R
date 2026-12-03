@@ -84,7 +84,7 @@ test_that("republishing the same forecasts writes nothing", {
   suppressMessages(archive_forecasts(rows, root = root))
   before <- .fa_md5(root)
 
-  # The same fit republished hours later: decide-publish runs on every odds
+  # The same fit republished hours later: decide-publish ran on every odds
   # scrape, so this is the common case. Only the publication time differs.
   again <- rows
   again$published_at <- again$published_at + 3600
@@ -296,7 +296,7 @@ test_that("only forecasts published before kick-off are archived", {
   expect_no_error(dplyr::bind_rows(none, rows))
 })
 
-test_that("kick-offs come from the schedule, else from the newest odds scrape under federation names", {
+test_that("kick-offs come from the schedule only; odds on disk are not read", {
   root <- withr::local_tempdir()
   write_table(tibble::tibble(
     sport = "handball", country = "iceland", sex = "male", season = 2100L,
@@ -316,10 +316,10 @@ test_that("kick-offs come from the schedule, else from the newest odds scrape un
     lengjan = list(team_names = list(male = list(KA = "KA Akureyri", Valur = "Valur", Fram = "Fram", FH = "FH")))
   )
   k <- forecast_archive_kickoffs(league, "male", root, from = as.Date("2100-01-16"))
-  at <- function(home) format(k$kickoff_at[k$home_team == home], "%H:%M", tz = "UTC")
-  expect_equal(at("Valur"), "19:30") # the schedule wins
-  expect_equal(at("KA"), "18:15") # the newest scrape, its Lengjan name mapped
-  expect_equal(nrow(k), 2L)
+  # Valur's time is the schedule's; KA has none in the schedule, and the odds
+  # scrapes that carry one are no longer a source (odds left CI 2026-12-03).
+  expect_equal(format(k$kickoff_at, "%H:%M", tz = "UTC"), "19:30")
+  expect_equal(k$home_team, "Valur")
 })
 
 test_that("publish_one archives every published football fixture with the numbers it published", {

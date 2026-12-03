@@ -233,9 +233,9 @@ schemas <- function() {
       match_date    = arrow::date32(),
       home_team     = arrow::string(),
       away_team     = arrow::string(),
-      # "HH:MM" UTC (Iceland's time all year) from the schedule, else from the
-      # newest odds scrape, when the forecast was first published; NA when
-      # neither had one.
+      # "HH:MM" UTC (Iceland's time all year) from the schedule when the
+      # forecast was first published (until 2026-12-03 the newest odds scrape
+      # was a fallback); NA when it had none.
       kickoff_time  = arrow::string(),
       p_home_win    = arrow::float64(),
       p_draw        = arrow::float64(),

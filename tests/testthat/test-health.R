@@ -63,16 +63,23 @@ test_that("check_orphaned_bets errors on an unreadable ledger instead of reporti
   )
 })
 
-test_that("pipeline_health turns an unreadable ledger into check_error rows, not OK", {
+test_that("pipeline_health no longer reads the ledger (odds and betting left CI 2026-12-03)", {
+  # Until 2026-12-03 an unreadable ledger surfaced as two check_error rows
+  # here (orphaned_bets, placement_health). Those checks left the snapshot
+  # with odds; the functions themselves still error on it (tests above).
   local_auto_football()
   root <- withr::local_tempdir()
   seed_health_pending_rec(root)
   corrupt_ledger_fragment(root)
   record_placement_status("placed", run_at = Sys.time(), root = root)
   out <- pipeline_health(root = root, now = Sys.time(), leagues = list())
-  expect_false(any(out$check %in% c("orphaned_bets", "placement_health")))
+  betting <- c(
+    "odds_freshness", "unmapped_team_names", "capture_rate",
+    "placement_health", "orphaned_bets", "bankroll", "discovery"
+  )
+  expect_false(any(out$check %in% betting))
   errs <- out[out$check == "check_error", , drop = FALSE]
-  expect_gte(sum(grepl("Parquet", errs$value)), 2L)
+  expect_equal(sum(grepl("Parquet", errs$value)), 0L)
 })
 
 test_that("pipeline_health returns the canonical health tibble shape", {
@@ -889,7 +896,7 @@ test_that("check_unmapped_team_names matches Icelandic renderings across encodin
   expect_equal(res$status, "OK")
 })
 
-test_that("pipeline_health surfaces the unmapped_team_names check", {
+test_that("pipeline_health leaves out the unmapped_team_names check (odds left CI 2026-12-03)", {
   root <- withr::local_tempdir()
   today <- Sys.Date()
   write_table(.mini_odds(today, today + 2, "KR", "Hafnir"), "odds", root = root)
@@ -897,7 +904,11 @@ test_that("pipeline_health surfaces the unmapped_team_names check", {
     root = root, now = as.POSIXct(paste(today, "12:00:00"), tz = "UTC"),
     leagues = .tn_leagues(male = list(KR = "KR"))
   )
-  row <- out[out$check == "unmapped_team_names", ]
-  expect_equal(nrow(row), 1L)
-  expect_equal(row$status, "WARN")
+  expect_equal(sum(out$check == "unmapped_team_names"), 0L)
+  # The check itself still runs when called directly, for the betting design.
+  direct <- check_unmapped_team_names(
+    .tn_leagues(male = list(KR = "KR")), root,
+    as.POSIXct(paste(today, "12:00:00"), tz = "UTC"), health_thresholds()
+  )
+  expect_equal(direct$status, "WARN")
 })

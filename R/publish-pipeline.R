@@ -194,18 +194,12 @@ publish_one <- function(static, betting, key, sex,
       extracts_root, paste0("sport=", league$sport), paste0("country=", league$country),
       paste0("sex=", sex), paste0("fit_date=", format(extracted$fit_date, "%Y-%m-%d"))
     )
-    # The odds' kick-offs carry Lengjan's names, mapped back through the
-    # league's `team_names`, which the static slice handed in here leaves out.
-    full_league <- tryCatch(load_leagues()[[key]], error = function(e) {
-      cli::cli_alert_warning("publish_one({key}/{sex}): forecast archive without odds kick-offs, the league config did not load: {conditionMessage(e)}")
-      NULL
-    }) %||% league
     published_at <- Sys.time()
     rows <- forecast_archive_rows(
       publish_root = output_root, sport = league$sport, country = "iceland",
       sex = sex, cells = published, fit_date = extracted$fit_date,
       fit_id = forecast_archive_fit_id(fit_dir), fit_meta = extracted$fit_meta,
-      kickoffs = forecast_archive_kickoffs(full_league, sex, root, from = as.Date(published_at, tz = "UTC")),
+      kickoffs = forecast_archive_kickoffs(league, sex, root, from = as.Date(published_at, tz = "UTC")),
       published_at = published_at, code_commit = .publish_code_commit(),
       stan_model_default = league$stan_model %||% NA_character_
     )

@@ -552,30 +552,3 @@ test_that("scripts/02_scrape_odds.R and 04_decide.R isolate leagues and exit non
     expect_false(any(grepl("^for \\(", body)), info = s)
   }
 })
-
-test_that("scrape-odds commits and decide-publish publishes after a failed step", {
-  # A red scrape (one league failed) must still commit the leagues that did
-  # scrape; a red decide must still publish. `success() || failure()` rather
-  # than always(): a cancelled run commits and publishes nothing. Located by
-  # step name and scanned up to the step's run:, as in the always() guard.
-  targets <- list(
-    c("scrape-odds.yml", "Commit if data changed"),
-    c("decide-publish.yml", "Publish JSONs")
-  )
-  for (t in targets) {
-    yml <- readLines(
-      testthat::test_path("..", "..", ".github", "workflows", t[1]),
-      warn = FALSE
-    )
-    idx <- grep(paste0("^\\s*- name: ", t[2], "\\s*$"), yml)
-    expect_length(idx, 1L)
-    run_idx <- grep("^\\s*run:", yml)
-    run_idx <- run_idx[run_idx > idx][1]
-    expect_true(!is.na(run_idx), info = t[1])
-    step <- yml[(idx + 1L):(run_idx - 1L)]
-    expect_true(
-      any(grepl("^\\s*if:\\s*success\\(\\)\\s*\\|\\|\\s*failure\\(\\)\\s*$", step)),
-      info = paste(t[1], "->", t[2])
-    )
-  }
-})

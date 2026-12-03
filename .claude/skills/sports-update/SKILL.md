@@ -1,7 +1,7 @@
 ---
 name: sports-update
-description: Use when refreshing models or running the full pipeline. Runs ingest + odds + fit + decide + publish for specified leagues.
-argument-hint: "[ingest|odds|fit|decide|publish|all] [--league LEAGUE] [--sex male|female] [--force]"
+description: Use when refreshing models or running the full pipeline. Runs ingest + fit + publish for specified leagues (odds and decide are off while betting is paused).
+argument-hint: "[ingest|fit|publish|settle|all] [--league LEAGUE] [--sex male|female] [--force]"
 context: fork
 agent: general-purpose
 ---
@@ -9,8 +9,16 @@ agent: general-purpose
 # /sports-update — Full pipeline update
 
 Wraps the `scripts/0N_*.R` entry points for the active Icelandic
-leagues. Each script has its own freshness guard: `02_scrape_odds.R`
-skips when there are no upcoming games; `03_fit.R` skips when
+leagues.
+
+> **Odds and decide are off (owner, 2026-12-03).** Odds are not scraped from
+> this repository while betting is paused, so the chain is ingest, fit,
+> publish. `02_scrape_odds.R` refuses to run unless
+> `SPORTS_ALLOW_LENGJAN_REQUESTS=1` is set: never set it without the owner's
+> word, because every run sends requests to Lengjan. `04_decide.R` would only
+> read stale odds.
+
+Each script has its own freshness guard: `03_fit.R` skips when
 `needs_refit()` is FALSE: no completed game postdates the last fit, its
 training row count still matches that fit's `n_obs` (so an evening game
 dated on the fit date still triggers a refit), and the horizon rule does not
@@ -31,16 +39,16 @@ Selectors:
 
 - `--league KEY` — one league (`football_iceland`, `basketball_iceland`, `handball_iceland`)
 - `--sex SEX` — restrict to `male`, `female`, or `all`
-- `--force` — bypass the freshness guard in `03_fit.R` and `02_scrape_odds.R`
+- `--force` — bypass the freshness guard in `03_fit.R`
 
 Single-step mapping (when the user asks for one phase only):
 
 | Phrasing                          | Script invocation                              |
 | --------------------------------- | ---------------------------------------------- |
 | "ingest", "scrape results"        | `scripts/01_ingest_results.R`                  |
-| "odds", "scrape odds"             | `scripts/02_scrape_odds.R`                     |
+| "odds", "scrape odds"             | Off since 2026-12-03: say so; the owner decides |
 | "fit", "refit", "refresh models"  | `scripts/03_fit.R`                             |
-| "decide", "recompute recs"        | `scripts/04_decide.R`                          |
+| "decide", "recompute recs"        | Off while betting is paused: say so            |
 | "publish", "regenerate JSONs"     | `scripts/05_publish.R`                         |
 | "settle", "resolve bets", "settle ledger" | `scripts/06_settle.R`                  |
 
@@ -74,10 +82,7 @@ cd /Users/brynjolfurjonsson/sports && \
   nohup bash -c '
     Rscript scripts/00_active_competitions.R && \
     Rscript scripts/01_ingest_results.R && \
-    Rscript scripts/02_scrape_odds.R && \
     Rscript scripts/03_fit.R && \
-    Rscript scripts/06_settle.R && \
-    Rscript scripts/04_decide.R && \
     Rscript scripts/05_publish.R
   ' > "$LOG" 2>&1 & \
   disown && \
@@ -102,7 +107,7 @@ processes from user-level `ps` even while running. A simple `until` loop
 on `grep -qE "complete|Error" "$LOG"` with a generous timeout (1–3 h
 depending on selector + step) is sufficient.
 
-For short steps (`02_scrape_odds.R`, `04_decide.R`, `05_publish.R`)
+For short steps (`05_publish.R`, `06_settle.R`)
 running inline (without `nohup`) is fine — they complete in seconds.
 
 ## Step 4: Verify outputs
@@ -112,15 +117,13 @@ After completion, check the relevant Parquet stores:
 | Step      | Verifying read                                                                            |
 | --------- | ----------------------------------------------------------------------------------------- |
 | `ingest`  | `data/facts/results/sport=*/country=*/` partitions touched recently                       |
-| `odds`    | `data/facts/odds/sport=*/country=*/scraped_date=*/` has a fresh `scraped_date`            |
 | `fit`     | `data/beliefs/latest/sport=*/country=*/sex=*/part-0.parquet` mtime is recent             |
-| `decide`  | `data/decisions/recommendations/sport=*/country=*/run_date=*/` has a fresh `run_date`     |
 | `publish` | `data/publish/{football,basketball,handball}/iceland/{karla,kvenna}-*/*.json` mtime is recent |
 
 Or, more uniformly, via DuckDB:
 
 ```bash
-Rscript -e 'sports::rebuild_duckdb(); con <- DBI::dbConnect(duckdb::duckdb(), "sports.duckdb", read_only = TRUE); print(DBI::dbGetQuery(con, "SELECT sport, country, MAX(scraped_at) FROM odds GROUP BY 1,2"))'
+Rscript -e 'sports::rebuild_duckdb(); con <- DBI::dbConnect(duckdb::duckdb(), "sports.duckdb", read_only = TRUE); print(DBI::dbGetQuery(con, "SELECT sport, country, MAX(match_date) FROM results GROUP BY 1,2"))'
 ```
 
 ## Step 5: Report what to commit
@@ -136,24 +139,14 @@ cd /Users/brynjolfurjonsson/sports && git status --short data/ config/
 
 Do not stage or commit here: the main session asks the user and commits. Suggest
 a descriptive message such as
-`"Refresh fits + publish ({date})"` or `"Scrape odds ({date})"`.
+`"Refresh fits + publish ({date})"`.
 
 ## Common workflows
 
 ### Pre-betting refresh
 
-```bash
-# Update everything, then preview pending bets. Settle runs before decide
-# so current_pool reflects realised PnL from any newly-resolved bets.
-Rscript scripts/00_active_competitions.R
-Rscript scripts/01_ingest_results.R
-Rscript scripts/02_scrape_odds.R
-Rscript scripts/03_fit.R
-Rscript scripts/06_settle.R
-Rscript scripts/04_decide.R
-Rscript scripts/05_publish.R
-Rscript scripts/preview_bets.R
-```
+Not available while betting is paused (odds left CI on 2026-12-03). The owner
+starts the betting design when he is ready; do not rebuild this chain.
 
 ### Quick model test (smoke check)
 
@@ -164,10 +157,9 @@ model layer directly:
 Rscript -e 'devtools::load_all(); fit_one(load_leagues()$basketball_iceland, "male", iter_sampling = 200, write_archive = FALSE)'
 ```
 
-### Just refresh decide + publish (after a manual fit)
+### Just republish (after a manual fit)
 
 ```bash
-Rscript scripts/04_decide.R
 Rscript scripts/05_publish.R
 ```
 

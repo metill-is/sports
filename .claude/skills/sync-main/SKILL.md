@@ -5,8 +5,9 @@ description: Use when local main has diverged from origin/main due to cron data 
 
 # /sync-main — Bring local main in sync with origin/main
 
-This repo's CI commits to `main` 5+ times a day (cron-driven `scrape-*`, `fit`,
-`decide-publish` workflows). Local working trees drift quickly. This skill
+This repo's CI commits to `main` several times a day (cron-driven
+`scrape-results` and `healthcheck`, then `fit` and `decide-publish`, the
+publish workflow). Local working trees drift quickly. This skill
 runs the canonical sync pattern.
 
 ## Pre-flight

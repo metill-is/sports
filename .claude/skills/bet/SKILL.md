@@ -10,6 +10,13 @@ Two modes: **show** the current recommendations, or **run** the decide layer
 to generate fresh ones. Bet *placement* lives in `/place-bets`; this skill
 stops short of opening a browser.
 
+> **Paused (owner, 2026-12-03).** Odds left CI while betting is paused, so no
+> fresh odds or recommendations arrive and the newest ones in
+> `data/decisions/` are from before that date. Tell the user so before showing
+> them. `02_scrape_odds.R` refuses to run unless
+> `SPORTS_ALLOW_LENGJAN_REQUESTS=1` is set; never set it without the owner's
+> word. The betting design comes later, when he starts it.
+
 ## Mode 1: Show recommendations (default, or `show`)
 
 Display the latest recommendations from `data/decisions/recommendations/`.
@@ -103,8 +110,8 @@ decide will warn — refit first via `/sports-update fit`.
   `/sports-update fit --league {key}`.
 - **"Stale posterior warning"** → fit is older than `max_age_hours`. Refit
   first.
-- **"No odds rows for date range"** → the odds scrape hasn't run recently.
-  Run `Rscript scripts/02_scrape_odds.R`.
+- **"No odds rows for date range"** → expected since 2026-12-03: odds are not
+  scraped while betting is paused (see the note at the top).
 
 ## Reference
 

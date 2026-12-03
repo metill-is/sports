@@ -27,8 +27,12 @@ implementation plans: [`docs/superpowers/plans/`](docs/superpowers/plans/).
 
 - **Real-money betting is PAUSED (owner, 2026-10-04):** football is
   `betting.mode: paper` in `config/leagues.yml`, so no league is at `auto` or
-  `manual`; odds scraping, decide (paper recommendations), fits and publish
-  continue. The agent below stays loaded: it syncs and settles, and places
+  `manual`; fits and publish continue. **Odds left CI on 2026-12-03** (owner:
+  "We could remove the odds completely from CI"): no workflow scrapes odds,
+  runs decide or discovery, and `02_scrape_odds.R`, `0N_discover.R` and
+  `0Nc_compare_odds_sources.R` refuse to run unless
+  `SPORTS_ALLOW_LENGJAN_REQUESTS=1` is set (never without the owner's word).
+  The betting design comes later, when he starts it. The agent below stays loaded: it syncs and settles, and places
   nothing. To resume, remove that `mode:` line (or set `auto`) and revert the
   pause notes in `tests/testthat/test-betting-interlock.R`. Levers and
   consequences: the vault note `Sports/Knowledge/Lengjan Pipeline/betting-operations.md`.
@@ -56,16 +60,14 @@ LANG=en_US.UTF-8 LC_ALL=en_US.UTF-8 Rscript -e 'devtools::test()'
 Rscript scripts/00_active_competitions.R              # write active_competitions.json
 Rscript scripts/01_ingest_results.R                   # all active leagues
 Rscript scripts/01_ingest_results.R --league football_iceland
-Rscript scripts/02_scrape_odds.R                      # skips when no upcoming games
 Rscript scripts/03_fit.R                              # skips when results haven't moved or no upcoming games
 Rscript scripts/03_fit.R --league football_iceland --sex male --force
-Rscript scripts/04_decide.R
 Rscript scripts/05_publish.R
 Rscript scripts/06_settle.R                           # resolve win/pnl ad hoc (auto_place.R also settles each cycle)
 Rscript scripts/07_healthcheck.R                      # read-only health snapshot -> data/health/status.json (or /pipeline-doctor)
-Rscript scripts/0N_discover.R                         # discover Lengjan leagues we model but don't yet scrape
-Rscript scripts/0Nc_compare_odds_sources.R --competition 296 --country england  # LOCAL ONLY: DOM vs JSON API odds, in memory, writes nothing (docs/runbooks/odds-source-cutover.md; run with `ml run --`)
-Rscript scripts/0Nc_audit_team_names.R                # LOCAL ONLY: Lengjan participant names vs team_names
+Rscript scripts/0Nc_audit_team_names.R                # LOCAL ONLY: Lengjan participant names vs team_names (no live request)
+# Odds and decide (02_scrape_odds.R, 04_decide.R, 0N_discover.R,
+# 0Nc_compare_odds_sources.R) are off while betting is paused; see above.
 Rscript scripts/hbbb_v2_scorecard.R                   # LOCAL ONLY, monthly: handball/basketball v2 against production + Lengjan -> docs/reports/<date>-hb-bb-v2-scorecard/ (run it with `ml run --`)
 
 # Historical replay (re-fit + re-publish for any past date; football iceland only)
@@ -162,7 +164,7 @@ Football-only by default. Loads on `R/backtest-*.R`, `scripts/0N{b,r}_*.R`,
 
 ## Git hygiene
 
-Six CI workflows commit to `main` automatically throughout the day (four on cron, plus `fit` and `decide-publish` chained by `workflow_run`; `republish` and `world-cup` are dispatch-only), so local working trees drift quickly. The cron-collision sync pattern (stash → pull --rebase → pop), stash discipline and the ledger's always-commit layers are in [`.claude/rules/git-hygiene.md`](./.claude/rules/git-hygiene.md); branch protection and PR vs direct push are in [`docs/runbooks/git-main-branch.md`](docs/runbooks/git-main-branch.md). Operational helpers: `/sync-main` (mid-session re-alignment) and `/wrap-up-session` (end-of-session consolidation checklist).
+Four CI workflows commit to `main` automatically throughout the day (`scrape-results` and `healthcheck` on cron, plus `fit` and `decide-publish`, the publish workflow, chained by `workflow_run`; `republish` and `world-cup` are dispatch-only; the odds scrape and discovery left CI on 2026-12-03), so local working trees drift quickly. The cron-collision sync pattern (stash → pull --rebase → pop), stash discipline and the ledger's always-commit layers are in [`.claude/rules/git-hygiene.md`](./.claude/rules/git-hygiene.md); branch protection and PR vs direct push are in [`docs/runbooks/git-main-branch.md`](docs/runbooks/git-main-branch.md). Operational helpers: `/sync-main` (mid-session re-alignment) and `/wrap-up-session` (end-of-session consolidation checklist).
 
 ## Skills
 
