@@ -531,14 +531,26 @@ test_that("a relative --out under data/ stops each script before it does anythin
   target <- paste0("data/zz-out-guard-", Sys.getpid())
   withr::defer(unlink(file.path(root, target), recursive = TRUE))
   rscript <- file.path(R.home("bin"), "Rscript")
-  for (s in c("0Nc_compare_odds_sources.R", "0Nc_audit_team_names.R")) {
+  # Since 2026-12-03 the compare script stops at the Lengjan guard, before its
+  # --out check; the override stays unset here so a regression in either
+  # guard can never send a request. The static test above still pins the
+  # --out check ahead of any work.
+  expected <- c(
+    "0Nc_compare_odds_sources.R" = "SPORTS_ALLOW_LENGJAN_REQUESTS",
+    "0Nc_audit_team_names.R" = "under data/"
+  )
+  withr::local_envvar(SPORTS_ALLOW_LENGJAN_REQUESTS = NA)
+  for (s in names(expected)) {
     out <- withr::with_dir(root, suppressWarnings(system2(
       rscript,
       c(file.path("scripts", s), "--league", "no_such_league", "--out", target),
       stdout = TRUE, stderr = TRUE
     )))
     expect_false(is.null(attr(out, "status")), info = s) # non-zero exit
-    expect_true(any(grepl("under data/", out)), info = paste(s, paste(out, collapse = "\n")))
+    expect_true(
+      any(grepl(expected[[s]], out, fixed = TRUE)),
+      info = paste(s, paste(out, collapse = "\n"))
+    )
     expect_false(any(grepl("Unknown league", out)), info = s)
     expect_false(dir.exists(file.path(root, target)), info = s)
   }
