@@ -97,11 +97,11 @@ ingest_league <- function(league, sex,
     )
   }
 
-  # kickoff_time is captured in the shared KSÍ parser and rides along on
-  # results, but the results schema has no such column -- drop it so results
-  # stays clean for every source (a no-op when the source never set it). On
-  # the schedule side, non-KSÍ sources (KKÍ / HSÍ) post no time, so backfill
-  # NA to satisfy the schedules schema's now-required kickoff_time column.
+  # kickoff_time rides along on results from the KSÍ and KKÍ parsers, but the
+  # results schema has no such column -- drop it so results stays clean for
+  # every source (a no-op when the source never set it). On the schedule side,
+  # backfill NA for any source that posts no time, to satisfy the schedules
+  # schema's required kickoff_time column.
   results$kickoff_time <- NULL
   if (nrow(schedule) > 0 && !("kickoff_time" %in% names(schedule))) {
     schedule$kickoff_time <- NA_character_
@@ -472,4 +472,27 @@ ingest_one_lengjan <- function(static, lengjan, key, active_path,
 #' @noRd
 odds_scrape_empty_failure <- function(n_inseason, total_rows, force = FALSE) {
   n_inseason > 0L && total_rows == 0L && !isTRUE(force)
+}
+
+#' Normalise a federation's kick-off time strings to `"HH:MM"`.
+#'
+#' KKÍ's export writes `"19:15:00"` and HSÍ's tables `"19:00"`. Iceland keeps
+#' UTC all year, so the local time is the UTC time the forecast archive reads.
+#' Anything that is not a valid clock time, and `"00:00"`, becomes `NA`.
+#'
+#' @param x Character vector of raw time cells.
+#' @return Character vector of `"HH:MM"` or `NA`.
+#' @keywords internal
+#' @noRd
+parse_kickoff_hhmm <- function(x) {
+  m <- stringr::str_match(trimws(as.character(x)), "^(\\d{1,2}):(\\d{2})(?::\\d{2})?$")
+  hh <- suppressWarnings(as.integer(m[, 2L]))
+  mm <- suppressWarnings(as.integer(m[, 3L]))
+  ok <- !is.na(hh) & !is.na(mm) & hh < 24L & mm < 60L
+  # WHY: a midnight placeholder would tell the forecast archive the game had
+  # already begun all day, and drop every same-day forecast for it.
+  ok <- ok & !(hh == 0L & mm == 0L)
+  out <- rep(NA_character_, length(x))
+  out[ok] <- sprintf("%02d:%02d", hh[ok], mm[ok])
+  out
 }

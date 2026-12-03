@@ -34,13 +34,12 @@ NULL
 #   - nothing prunes it (tests/testthat/test-forecast-archive.R pins that).
 #
 # Pre-match: a forecast is archived only when it was published before
-# kick-off. Kick-offs come from the schedule (KSI posts them) and else from
-# the newest odds scrape (Lengjan lists them for the leagues it prices, a day
-# or two ahead). With no known kick-off a forecast for a later day is archived
-# and one for the publication day is not: it may have been published after
-# the game began. `kickoff_time` is what was known when the row was first
-# archived, so for the 2DT sports it is mostly NA except close to the match;
-# join today's schedule or odds for a kick-off when scoring.
+# kick-off. Kick-offs come from the schedule (KSI, KKI and HSI post them; the
+# last two since 2026-12-03) and else from the newest odds scrape. With no
+# known kick-off a forecast for a later day is archived and one for the
+# publication day is not: it may have been published after the game began.
+# `kickoff_time` is what was known when the row was first archived; rows
+# archived before 2026-12-03 for the 2DT sports are mostly NA.
 #
 # Only CI archives (scripts/05_publish.R, publish_archives_forecasts()): the
 # site serves what CI commits, so a local publish is not a publication.

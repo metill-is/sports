@@ -384,7 +384,8 @@ parse_baskethotel_xlsx <- function(path, sport, country, sex, division, season) 
     away_score = away_score,
     division = division,
     round = NA_integer_,
-    game_id = trimws(as.character(cleaned$id))
+    game_id = trimws(as.character(cleaned$id)),
+    kickoff_time = parse_kickoff_hhmm(cleaned$timi)
   )
 
   # Drop rows with missing dates / teams (extra safety against stray separator rows).
@@ -494,7 +495,8 @@ parse_baskethotel_xlsx_empty <- function() {
     away_score = integer(),
     division = character(),
     round = integer(),
-    game_id = character()
+    game_id = character(),
+    kickoff_time = character()
   )
 }
 
@@ -524,7 +526,8 @@ fetch_schedule_kki <- function(league, sex, seasons = NULL) {
       home_team = character(),
       away_team = character(),
       division = character(),
-      round = integer()
+      round = integer(),
+      kickoff_time = character()
     ))
   }
 
@@ -538,7 +541,7 @@ fetch_schedule_kki <- function(league, sex, seasons = NULL) {
     raw$match_date >= Sys.Date(), , drop = FALSE]
   upcoming[, c(
     "sport", "country", "sex", "season", "match_date",
-    "home_team", "away_team", "division", "round"
+    "home_team", "away_team", "division", "round", "kickoff_time"
   )]
 }
 
