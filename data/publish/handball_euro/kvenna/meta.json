@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
   "placeholder": false,
-  "generated_at": "2026-11-25T16:50:58Z",
-  "fit_date": "2026-11-25",
+  "generated_at": "2026-12-03T12:30:44Z",
+  "fit_date": "2026-12-03",
   "start_date": "2026-12-03",
   "end_date": "2026-12-20",
   "title": "Women's EHF EURO 2026",
@@ -16,14 +16,14 @@
   "champion_favourite": {
     "team": "Norway",
     "team_is": "Noregur",
-    "p_champion": 0.6642
+    "p_champion": 0.6677
   },
   "model": {
     "engine": "inla",
     "model_version": "ih-v2.0",
-    "n_train": 4136,
-    "hfa": 1.2,
-    "sigma_margin": 5.282,
+    "n_train": 4096,
+    "hfa": 1.21,
+    "sigma_margin": 5.292,
     "h2h_reapply": "none"
   }
 }
