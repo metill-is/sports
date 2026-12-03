@@ -464,3 +464,29 @@ test_that("hsi_discover_tournaments resolves sex from each tournament page title
   expect_true(all(got$verified))
   expect_true(all(got$source == "live"))
 })
+
+test_that("parse_hsi_schedule_page keeps the throw-off time (Tími)", {
+  html <- rvest::read_html(
+    fixture("male_div1_2027_schedule.html"),
+    encoding = "UTF-8"
+  )
+  sched <- parse_hsi_schedule_page(
+    html,
+    sport = "handball", country = "iceland", sex = "male",
+    division = "OD", season = 2027L
+  )
+  expect_true("kickoff_time" %in% names(sched))
+  expect_gt(nrow(sched), 20)
+  # First listed fixture on the captured page: KA - Vikingur, 3 Dec, 19:00.
+  expect_identical(sched$kickoff_time[1:3], c("19:00", "19:30", "17:30"))
+  expect_identical(sched$match_date[1], as.Date("2026-12-03"))
+  expect_true(all(grepl("^[0-9]{2}:[0-9]{2}$", sched$kickoff_time)))
+  expect_true("kickoff_time" %in% names(hsi_empty_schedule()))
+})
+
+test_that("parse_kickoff_hhmm normalises federation time strings", {
+  expect_identical(
+    parse_kickoff_hhmm(c("19:15:00", "9:30", " 17:30 ", "", NA, "00:00", "25:10", "TBA")),
+    c("19:15", "09:30", "17:30", NA, NA, NA, NA, NA)
+  )
+})

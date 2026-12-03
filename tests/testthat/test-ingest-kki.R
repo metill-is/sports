@@ -22,9 +22,12 @@ test_that("parse_baskethotel_xlsx reads a results file into canonical columns", 
     c(
       "sport", "country", "sex", "season", "match_date",
       "home_team", "away_team", "home_score", "away_score",
-      "division", "round", "game_id"
+      "division", "round", "game_id", "kickoff_time"
     )
   )
+  # The export's tími column ("19:15:00") is the tip-off time, kept as HH:MM.
+  expect_identical(parsed$kickoff_time[1:2], c("19:15", "19:15"))
+  expect_true(all(grepl("^[0-9]{2}:[0-9]{2}$", parsed$kickoff_time)))
   # The export's first column is Baskethotel's game id, which names the game's card.
   expect_type(parsed$game_id, "character")
   expect_identical(parsed$game_id[1:2], c("6040499", "6040500"))
@@ -226,4 +229,29 @@ test_that("KKI's long-form Thor names alias to the short forms used since 2022",
     aliases[["Þór Þorlákshöfn"]],
     "Þór Þ."
   )
+})
+
+test_that("fetch_schedule_kki keeps the tip-off time on upcoming fixtures", {
+  future <- Sys.Date() + 30L
+  testthat::local_mocked_bindings(
+    fetch_kki = function(...) {
+      tibble::tibble(
+        sport = "basketball", country = "iceland", sex = "male",
+        season = 2027L, match_date = c(future, future, Sys.Date() - 3L),
+        home_team = c("A", "B", "C"), away_team = c("D", "E", "F"),
+        home_score = NA_integer_, away_score = NA_integer_,
+        division = "BD", round = NA_integer_,
+        game_id = c("1", "2", "3"),
+        kickoff_time = c("19:15", NA, "18:00")
+      )
+    }
+  )
+  sched <- fetch_schedule_kki(NULL, "male")
+  expect_identical(sched$kickoff_time, c("19:15", NA))
+})
+
+test_that("fetch_schedule_kki's empty result carries the kickoff_time column", {
+  testthat::local_mocked_bindings(fetch_kki = function(...) parse_baskethotel_xlsx_empty())
+  expect_true("kickoff_time" %in% names(fetch_schedule_kki(NULL, "male")))
+  expect_true("kickoff_time" %in% names(parse_baskethotel_xlsx_empty()))
 })

@@ -390,7 +390,7 @@ parse_hsi_results_page <- function(html, sport, country, sex, division, season) 
 #'
 #' Schedule tables on HSÍ appear after the results table (table index 3+ on
 #' league pages, after a results table on tournament pages). Lacks score
-#' columns — we pull date, round, and teams only.
+#' columns — we pull date, teams and the throw-off time (`Tími`).
 #'
 #' @inheritParams parse_hsi_results_page
 #' @return Tibble with canonical schedules columns (no scores).
@@ -443,6 +443,11 @@ parse_hsi_schedule_page <- function(html, sport, country, sex, division, season)
   away_team <- stringr::str_trim(team_split[, 2L])
 
   match_date <- hsi_parse_date(tbl$dagsetning)
+  kickoff_time <- if ("timi" %in% names(tbl)) {
+    parse_kickoff_hhmm(tbl$timi)
+  } else {
+    NA_character_
+  }
 
   out <- tibble::tibble(
     sport = sport,
@@ -453,7 +458,8 @@ parse_hsi_schedule_page <- function(html, sport, country, sex, division, season)
     home_team = home_team,
     away_team = away_team,
     division = division,
-    round = NA_integer_
+    round = NA_integer_,
+    kickoff_time = kickoff_time
   )
 
   keep <- !is.na(out$match_date) &
@@ -494,7 +500,8 @@ hsi_empty_schedule <- function() {
     home_team = character(),
     away_team = character(),
     division = character(),
-    round = integer()
+    round = integer(),
+    kickoff_time = character()
   )
 }
 
