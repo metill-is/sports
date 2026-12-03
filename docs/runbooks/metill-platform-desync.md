@@ -43,7 +43,7 @@ stamps (`generated_at`) — so a republish that moves no number no longer commit
 or deploys. A push to metill-platform triggers Fly.io auto-deploy.
 
 Sports-side workflow:
-1. decide-publish.yml writes data/publish/{...}/*.json
+1. decide-publish.yml (the "Publish" workflow, after each fit) writes data/publish/{...}/*.json
 2. metill-platform's pull-sports-data.yml **polls** and picks it up on its
    next slot (it is not triggered by this push) — so expect up to a few hours'
    propagation in-window, not seconds. `gh workflow run pull-sports-data.yml

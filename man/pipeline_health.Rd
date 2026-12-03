@@ -54,5 +54,14 @@ on-call, so a FAIL is noticed within roughly twelve hours if the maintainer
 reads mail and not at all if they do not. Because the channel is that
 low-bandwidth, a permanently-WARN check is worse than no check -- which is
 why `check_season_resolution()` scopes FAIL to the league divisions and
-leaves federation-deferred cups at WARN.
+reports federation-deferred cups as PAUSED. For the same reason drift rows
+for a cell whose `fit_freshness` is PAUSED are PAUSED too: a cell with no
+upcoming games will not be refit, so its last fit's drift is not actionable.
+
+Odds are not checked here since 2026-12-03, when odds left CI while betting
+is paused: `check_odds_freshness()`, `check_unmapped_team_names()`,
+`check_capture_rate()` and `check_discovery()` read odds or
+recommendations, and `check_bankroll()` was a standing WARN on a paused
+pool. They stay in the package for the betting design to call. The
+ledger-only `check_orphaned_bets()` and `check_placement_health()` stay in.
 }

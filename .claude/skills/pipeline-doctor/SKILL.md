@@ -7,9 +7,10 @@ argument-hint: "[--refresh]"
 # /pipeline-doctor — One-screen pipeline health + triage
 
 Strictly **read-only on the money path** — never places bets, never writes the
-ledger. It composes `pipeline_health()` (fit/odds freshness, persisted Stan
-diagnostic drift, orphaned bets, bankroll/drawdown, unmapped Lengjan team
-names) into a single status table
+ledger. It composes `pipeline_health()` (fit freshness, persisted Stan diagnostic
+drift, the engine reference, publish freshness and format, season resolution,
+the international handball refresh, orphaned bets and the local placement
+agent) into a single status table
 and helps triage anything that is `WARN` or `FAIL`.
 
 ## 1. Refresh the snapshot
@@ -37,19 +38,20 @@ gh run list --repo metill-is/sports --limit 12
 For every `WARN`/`FAIL` row, map the `check` to its runbook in
 `docs/runbooks/` and follow the symptom → diagnose → fix → verify steps:
 
+The odds checks (`odds_freshness`, `unmapped_team_names`, `capture_rate`,
+`discovery`) and `bankroll` left the snapshot on 2026-12-03, when odds left CI
+while betting is paused. The ledger-only `orphaned_bets` and
+`placement_health` stay while the local betting agent is loaded.
+
 | check | likely cause | runbook |
 |---|---|---|
-| `odds_freshness` FAIL | Lengjan scrape failing or off-season | `docs/runbooks/stale-odds.md` |
 | `fit_freshness` FAIL/WARN | `fit.yml` failing, or results not moving | `docs/runbooks/failed-fit.md` |
 | `divergence_drift` / `rhat_drift` WARN | model degrading under the abort gate | `docs/runbooks/failed-fit.md` |
 | `diagnostics_store` WARN | `fit_diagnostics` store unreadable (refits fall back to the date rule) | `docs/runbooks/failed-fit.md` |
 | `orphaned_bets` WARN | a bet whose match never settled | `docs/runbooks/orphaned-bet.md` |
-| `bankroll` FAIL | realised PnL ran the pool to/under zero | `docs/runbooks/orphaned-bet.md` |
 | `publish_freshness` FAIL | publish skipped or stale; extracts missing | `docs/runbooks/stale-publish.md` |
 | `season_resolution` FAIL | a federation season id will not resolve | `docs/runbooks/season-restart.md` |
 | `publish_format` WARN | the competition format changed | `docs/runbooks/stale-publish.md` |
-| `unmapped_team_names` FAIL | Lengjan renamed a team we model; its fixtures are unbettable | `docs/runbooks/unmapped-team-name.md` |
-| `unmapped_team_names` WARN | a new/unmodelled side entered a scraped division | `docs/runbooks/unmapped-team-name.md` |
 | `check_error` | a health sub-check itself errored | inspect the message; usually a missing/corrupt partition |
 
 Confirm-intent before "fixing": a `PAUSED` cell (basketball/handball off-season)

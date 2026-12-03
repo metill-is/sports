@@ -75,6 +75,14 @@ test_that("pipeline_health turns an unreadable ledger into check_error rows, not
   expect_gte(sum(grepl("Parquet", errs$value)), 2L)
 })
 
+test_that("pipeline_health leaves out the odds checks and bankroll (2026-12-03)", {
+  root <- withr::local_tempdir()
+  out <- pipeline_health(root = root, now = as.POSIXct("2026-05-30", tz = "UTC"), leagues = list())
+  expect_false(any(out$check %in% c(
+    "odds_freshness", "unmapped_team_names", "capture_rate", "bankroll", "discovery"
+  )))
+})
+
 test_that("pipeline_health returns the canonical health tibble shape", {
   root <- withr::local_tempdir()
   out <- pipeline_health(root = root, now = as.POSIXct("2026-05-30", tz = "UTC"), leagues = list())
@@ -889,7 +897,7 @@ test_that("check_unmapped_team_names matches Icelandic renderings across encodin
   expect_equal(res$status, "OK")
 })
 
-test_that("pipeline_health surfaces the unmapped_team_names check", {
+test_that("pipeline_health leaves out the unmapped_team_names check (odds left CI 2026-12-03)", {
   root <- withr::local_tempdir()
   today <- Sys.Date()
   write_table(.mini_odds(today, today + 2, "KR", "Hafnir"), "odds", root = root)
@@ -897,7 +905,11 @@ test_that("pipeline_health surfaces the unmapped_team_names check", {
     root = root, now = as.POSIXct(paste(today, "12:00:00"), tz = "UTC"),
     leagues = .tn_leagues(male = list(KR = "KR"))
   )
-  row <- out[out$check == "unmapped_team_names", ]
-  expect_equal(nrow(row), 1L)
-  expect_equal(row$status, "WARN")
+  expect_equal(sum(out$check == "unmapped_team_names"), 0L)
+  # The check itself still runs when called directly, for the betting design.
+  direct <- check_unmapped_team_names(
+    .tn_leagues(male = list(KR = "KR")), root,
+    as.POSIXct(paste(today, "12:00:00"), tz = "UTC"), health_thresholds()
+  )
+  expect_equal(direct$status, "WARN")
 })

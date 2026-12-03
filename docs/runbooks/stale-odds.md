@@ -1,5 +1,11 @@
 # Runbook: stale odds
 
+> **Dormant since 2026-12-03.** Odds left CI while betting is paused: no
+> workflow scrapes Lengjan, the odds and betting checks left
+> `pipeline_health()`, and `02_scrape_odds.R` refuses to run unless
+> `SPORTS_ALLOW_LENGJAN_REQUESTS=1` is set (never without the owner's word).
+> Kept for the betting design.
+
 **Symptom.** `pipeline_health()` reports `odds_freshness` `FAIL` (or `WARN`) for
 football_iceland, and/or fly.metill.is shows stale recommendations.
 

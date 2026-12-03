@@ -364,9 +364,10 @@ paths:
   the 2026-05-02 operational override
   ([memory: project_kelly_frac_cut_2026_05_02](/Users/brynjolfurjonsson/.claude/projects/-Users-brynjolfurjonsson-sports/memory/project_kelly_frac_cut_2026_05_02.md)),
   per-cell values are currently scaled to ~25 % of the Browne defaults.
-- Daily driver: `Rscript scripts/04_decide.R`. Wall-clock ~seconds.
-  Runs on every odds scrape via `decide-publish.yml`'s `workflow_run`
-  trigger so recommendations stay fresh as odds drift.
+- Driver: `Rscript scripts/04_decide.R`. Wall-clock ~seconds. Not run
+  anywhere since 2026-12-03: it used to run on every odds scrape via
+  `decide-publish.yml`, and odds left CI while betting is paused. The
+  betting design that brings it back comes later, when the owner starts it.
 
 ## See also
 

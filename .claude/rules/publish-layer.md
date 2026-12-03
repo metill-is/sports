@@ -303,15 +303,16 @@ extracts were the only record of what a past fit forecast.
   forecasts keeps its `fit_id`.
 - **Written by `publish_one(archive_forecasts = TRUE)`**, after the cells are
   validated and swapped in, from the files now in place. Pre-match only:
-  kick-offs come from the schedule (KSÍ; KKÍ and HSÍ since 2026-12-03), else
-  the newest odds scrape (Lengjan's names mapped through `team_names`); a
-  forecast published at or after kick-off is not archived, nor one with no
-  known kick-off for the publication day itself (it may have been published
-  after the game began). `kickoff_time` is what was known at the row's first
+  kick-offs come from the schedule (KSÍ; KKÍ and HSÍ since 2026-12-03, when
+  the odds fallback was removed with odds leaving CI); a forecast published
+  at or after kick-off is not archived, nor one with no known kick-off for
+  the publication day itself (it may have been published after the game
+  began). `kickoff_time` is what was known at the row's first
   archiving; for basketball and handball rows archived before 2026-12-03 it is
   mostly NA.
 - **Only on CI.** `scripts/05_publish.R` archives on GitHub Actions or with
-  `--archive` (`publish_archives_forecasts()`); `decide-publish.yml` and
+  `--archive` (`publish_archives_forecasts()`); `decide-publish.yml` (the
+  "Publish" workflow) and
   `republish.yml` stage the tree on its own line, only when the directory
   exists: until something has been archived it does not, and `git add` of a
   missing path fails the whole commit step.

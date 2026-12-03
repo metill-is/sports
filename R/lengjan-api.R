@@ -678,3 +678,25 @@ ingest_lengjan_api <- function(leagues, scraped_at = Sys.time(),
   ))
   invisible(nrow(rows))
 }
+
+#' Stop unless this run was explicitly allowed to send requests to Lengjan.
+#'
+#' Odds are not scraped from this repository since 2026-12-03: no CI run needs
+#' them while betting is paused. The scripts that would still send requests
+#' (`02_scrape_odds.R`, `0N_discover.R`, `0Nc_compare_odds_sources.R`) call this
+#' first, so none of them runs by accident. Setting
+#' `SPORTS_ALLOW_LENGJAN_REQUESTS=1` allows one deliberate run.
+#'
+#' @param script The calling script's name, for the message.
+#' @return `invisible(TRUE)` when allowed; otherwise an error.
+#' @keywords internal
+#' @noRd
+stop_unless_lengjan_requests_allowed <- function(script) {
+  if (identical(Sys.getenv("SPORTS_ALLOW_LENGJAN_REQUESTS"), "1")) {
+    return(invisible(TRUE))
+  }
+  cli::cli_abort(c(
+    "{script} sends requests to Lengjan, and odds are not scraped from this repository since 2026-12-03.",
+    "i" = "Set SPORTS_ALLOW_LENGJAN_REQUESTS=1 to run it anyway, deliberately."
+  ), class = "sports_lengjan_requests_off")
+}

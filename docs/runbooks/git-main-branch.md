@@ -22,9 +22,9 @@ defence-in-depth: an accidental local `git push --force` can no longer propagate
 a history rewrite to the canonical remote.
 
 **Why nothing more — do NOT add `pull_request` or `required_status_checks`
-rules.** All nine workflows (`scrape-results`, `scrape-odds`, `fit`,
-`decide-publish`, `healthcheck`, `discover-leagues`, `republish`, `world-cup`,
-plus metill-platform's cron) push **directly** to `main` as
+rules.** The workflows that commit generated data (`scrape-results`, `fit`,
+`decide-publish`, `healthcheck`, `republish`, `world-cup`, `ih-tournament`,
+`engine-reference`, `wwc2027-playoff`) push **directly** to `main` as
 `github-actions[bot]`, dozens of times a day. Requiring a PR or status checks
 before merging would reject those direct pushes and **halt the entire
 auto-commit pipeline**. The disjoint-path design (each workflow `git add`s only

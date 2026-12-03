@@ -4,9 +4,8 @@
 # Audits Lengjan participant names against a league's lengjan.team_names
 # before its odds move to the JSON API (spec 2026-09-23 WS3). Sources:
 #   - API: participants of events listed in the league's configured
-#     competitions, from the API test fixture, a live current-program
-#     (--live: one request) and, when a local copy of archived Lengjan
-#     payloads is configured (LENGJAN_ARCHIVE_DIR or --archive-dir), one
+#     competitions, from the API test fixture and, when a local copy of
+#     archived Lengjan payloads is configured (LENGJAN_ARCHIVE_DIR or --archive-dir), one
 #     archived program per --archive-every-hours (default 6).
 #   - DOM: every name the DOM scraper wrote to data/facts/odds for the league
 #     (no sex: checked against both maps).
@@ -17,7 +16,8 @@
 #
 # Usage:
 #   Rscript scripts/0Nc_audit_team_names.R                  # football_iceland
-#   Rscript scripts/0Nc_audit_team_names.R --league football_iceland --live
+#   Rscript scripts/0Nc_audit_team_names.R --league football_iceland
+#   (No live request: --live was removed on 2026-12-03.)
 #   Options: --archive-dir <dir>, --archive-every-hours 6, --out <dir> (CSVs; never under data/)
 
 invisible(Sys.setlocale("LC_ALL", "en_US.UTF-8"))
@@ -48,12 +48,6 @@ programs <- list(fixture = list(
     simplifyVector = FALSE
   ), squish_names = FALSE)
 ))
-if ("--live" %in% args) {
-  programs$live <- list(
-    when = format(Sys.time(), "%Y-%m-%d %H:%M UTC", tz = "UTC"),
-    events = parse_lengjan_program(lengjan_fetch_program(), squish_names = FALSE)
-  )
-}
 archive_dir <- tryCatch(.lengjan_archive_dir(flag("archive-dir")), error = function(e) "")
 if (nzchar(archive_dir) && dir.exists(archive_dir)) {
   every_h <- as.numeric(flag("archive-every-hours", "6"))
@@ -71,7 +65,7 @@ if (nzchar(archive_dir) && dir.exists(archive_dir)) {
   }
   cli::cli_alert_info("Read {nrow(ix)} archived program{?s}, one per {every_h} h.")
 } else {
-  cli::cli_alert_info("No local archive configured; API names come from the fixture{if ('--live' %in% args) ' and the live program' else ''}.")
+  cli::cli_alert_info("No local archive configured; API names come from the fixture.")
 }
 
 all_events <- dplyr::bind_rows(lapply(names(programs), function(p) {

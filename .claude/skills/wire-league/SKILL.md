@@ -6,9 +6,16 @@ argument-hint: "[comp_id]"
 
 # /wire-league — Turn a discovery proposal into a config edit
 
-The `discover-leagues.yml` workflow writes `data/discovery/proposals.json` when
-Lengjan starts offering a competition we model but do not yet scrape, and the
-`discovery` health row WARNs about it. This skill turns one proposal into a
+> **Dormant (owner, 2026-12-03).** Odds left CI while betting is paused, and
+> the discovery workflow went with them: `data/discovery/proposals.json` is
+> frozen at its last run, the `discovery` health row is no longer in the CI
+> snapshot, and `0N_discover.R` / `02_scrape_odds.R` refuse to run unless
+> `SPORTS_ALLOW_LENGJAN_REQUESTS=1` is set. Never set it without the owner's
+> word. Use this skill only once he has restarted betting.
+
+Until 2026-12-03 a discovery workflow wrote `data/discovery/proposals.json` when
+Lengjan started offering a competition we model but did not yet scrape, and the
+`discovery` health row WARNed about it. This skill turns one proposal into a
 reviewed `config/leagues.yml` edit. It does NOT place bets and does NOT add a new
 modelled league (that is `/add-league`).
 
@@ -54,7 +61,7 @@ Rscript -e 'devtools::load_all(); stopifnot("<comp_id>" %in% vapply(load_leagues
 Rscript -e 'devtools::load_all(quiet = TRUE); a <- commandArgs(TRUE); lg <- load_leagues()[[a[1]]]; r <- tn_renderings(lg$lengjan$team_names[[a[2]]]); x <- unlist(r, use.names = FALSE); back <- normalise_lengjan_team_names(tibble::tibble(home_team = x, away_team = x), lg, a[2]); stopifnot(all(back$home_team == tag_utf8(rep(names(r), lengths(r))))); cat("team_names decode OK:", length(x), "renderings ->", length(r), "teams\n")' <league_key> <inferred_sex>
 
 # Dry decide produces candidates once odds exist (no ledger writes):
-Rscript scripts/02_scrape_odds.R --league <league_key>
+SPORTS_ALLOW_LENGJAN_REQUESTS=1 Rscript scripts/02_scrape_odds.R --league <league_key>  # owner's word first
 Rscript -e 'devtools::load_all(); print(decide_league("<league_key>", sex = "<inferred_sex>", write = FALSE))'
 ```
 

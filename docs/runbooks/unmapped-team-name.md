@@ -1,5 +1,11 @@
 # Runbook: unmapped Lengjan team name
 
+> **Dormant since 2026-12-03.** Odds left CI while betting is paused: no
+> workflow scrapes Lengjan, the odds and betting checks left
+> `pipeline_health()`, and `02_scrape_odds.R` refuses to run unless
+> `SPORTS_ALLOW_LENGJAN_REQUESTS=1` is set (never without the owner's word).
+> Kept for the betting design.
+
 **Symptom.** `pipeline_health()` reports `unmapped_team_names` `WARN` or `FAIL`
 for a league. Lengjan is pricing a team under a display name that
 `config/leagues.yml::<league>.lengjan.team_names` has no rendering for, so

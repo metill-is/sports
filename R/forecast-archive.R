@@ -35,9 +35,10 @@ NULL
 #
 # Pre-match: a forecast is archived only when it was published before
 # kick-off. Kick-offs come from the schedule (KSI, KKI and HSI post them; the
-# last two since 2026-12-03) and else from the newest odds scrape. With no
-# known kick-off a forecast for a later day is archived and one for the
-# publication day is not: it may have been published after the game began.
+# last two since 2026-12-03; until then the newest odds scrape was a
+# fallback). With no known kick-off a forecast for a later day is archived and
+# one for the publication day is not: it may have been published after the
+# game began.
 # `kickoff_time` is what was known when the row was first archived; rows
 # archived before 2026-12-03 for the 2DT sports are mostly NA.
 #
@@ -86,13 +87,11 @@ forecast_archive_fit_id <- function(fit_dir) {
 
 #' Kick-off instants (UTC) for a cell family's fixtures.
 #'
-#' The schedule's "HH:MM" first (KSI posts it; Iceland keeps UTC all year),
-#' else the newest odds scrape's `kickoff_at`, with Lengjan's names mapped to
-#' the federation's through the league's `team_names`. A read that fails gives
-#' no kick-offs, not an error: the archive then keeps only forecasts for later
-#' days.
+#' The schedule's "HH:MM" (KSI, KKI and HSI post it; Iceland keeps UTC all
+#' year). A read that fails gives no kick-offs, not an error: the archive then
+#' keeps only forecasts for later days.
 #'
-#' @param league Full league config (the odds names need `lengjan`).
+#' @param league League config (`sport`, `country`).
 #' @param from Earliest match date of interest.
 #' @return Tibble match_date, home_team, away_team, kickoff_at.
 #' @noRd
@@ -105,40 +104,14 @@ forecast_archive_kickoffs <- function(league, sex, root, from) {
     read_table("schedules", root = root, filter = list(sport = league$sport, country = league$country, sex = sex)),
     error = function(e) NULL
   )
-  from_schedule <- if (is.null(sched) || nrow(sched) == 0L || !"kickoff_time" %in% names(sched)) {
-    none
-  } else {
-    sched <- sched[!is.na(sched$kickoff_time) & as.Date(sched$match_date) >= from, , drop = FALSE]
-    tibble::tibble(
-      match_date = as.Date(sched$match_date), home_team = sched$home_team, away_team = sched$away_team,
-      kickoff_at = as.POSIXct(paste(format(as.Date(sched$match_date)), sched$kickoff_time), format = "%Y-%m-%d %H:%M", tz = "UTC")
-    )
+  if (is.null(sched) || nrow(sched) == 0L || !"kickoff_time" %in% names(sched)) {
+    return(none)
   }
-  odds <- tryCatch(
-    read_table("odds", root = root, filter = list(sport = league$sport, country = league$country)),
-    error = function(e) NULL
+  sched <- sched[!is.na(sched$kickoff_time) & as.Date(sched$match_date) >= from, , drop = FALSE]
+  out <- tibble::tibble(
+    match_date = as.Date(sched$match_date), home_team = sched$home_team, away_team = sched$away_team,
+    kickoff_at = as.POSIXct(paste(format(as.Date(sched$match_date)), sched$kickoff_time), format = "%Y-%m-%d %H:%M", tz = "UTC")
   )
-  from_odds <- none
-  if (!is.null(odds) && nrow(odds) > 0L && all(c("sex", "kickoff_at") %in% names(odds))) {
-    odds <- odds[!is.na(odds$sex) & odds$sex == sex & !is.na(odds$kickoff_at) & as.Date(odds$match_date) >= from, , drop = FALSE]
-    if (nrow(odds) > 0L && !is.null(league$lengjan$team_names[[sex]])) {
-      odds <- odds[order(odds$scraped_at, decreasing = TRUE), , drop = FALSE]
-      odds <- odds[!duplicated(odds[c("match_date", "home_team", "away_team")]), c("match_date", "home_team", "away_team", "kickoff_at")]
-      # A team_names map the normaliser refuses (two canonicals on one
-      # rendering) fails decide loudly; here it only costs the odds' kick-offs.
-      odds <- tryCatch(suppressMessages(normalise_lengjan_team_names(odds, league, sex)), error = function(e) {
-        cli::cli_alert_warning("Forecast archive: odds kick-offs unused for {league$sport}/{sex}: {conditionMessage(e)}")
-        NULL
-      })
-      if (!is.null(odds)) {
-        from_odds <- tibble::tibble(
-          match_date = as.Date(odds$match_date), home_team = odds$home_team, away_team = odds$away_team,
-          kickoff_at = as.POSIXct(odds$kickoff_at, tz = "UTC")
-        )
-      }
-    }
-  }
-  out <- dplyr::bind_rows(from_schedule, from_odds)
   out <- out[!is.na(out$kickoff_at), , drop = FALSE]
   out[!duplicated(out[c("match_date", "home_team", "away_team")]), , drop = FALSE]
 }

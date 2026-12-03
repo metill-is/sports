@@ -1,10 +1,11 @@
 # Git Hygiene (Sports Repo)
 
-This repo runs hot — six GitHub workflows commit to `main` automatically throughout the day
-(`scrape-results`, `scrape-odds`, `healthcheck` and `discover-leagues` on cron;
-`fit` and `decide-publish` chained by `workflow_run`); `republish` and
-`world-cup` are dispatch-only. A working session that takes hours typically sees ~10
-upstream commits land while you work. The patterns below keep local state in
+This repo runs hot — four GitHub workflows commit to `main` automatically throughout the day
+(`scrape-results` and `healthcheck` on cron; `fit` and `decide-publish`, the
+publish workflow, chained by `workflow_run`); `republish` and `world-cup` are
+dispatch-only. The odds scrape and discovery left CI on 2026-12-03. A working
+session that takes hours typically sees several upstream commits land while you
+work. The patterns below keep local state in
 sync without losing anything.
 
 ## Highest-priority data: the ledger
@@ -126,7 +127,7 @@ commit at the same path are always stale.
 
 ## Before pushing to main
 
-The six automatic CI workflows commit to `main` constantly (metill-platform's
+The four automatic CI workflows commit to `main` constantly (metill-platform's
 `pull-sports-data` only *reads* this repo — it commits to its own), so `main`
 almost always moves under you between sessions. A
 plain `git push` will be rejected as non-fast-forward (or, worse, you'll race a

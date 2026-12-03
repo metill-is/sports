@@ -51,9 +51,9 @@ semantics or a coordination mechanism.
 ## Health & monitoring (2026-05-30)
 
 `R/health.R::pipeline_health(root, now)` is a **read-only** snapshot composing
-**thirteen** checks into a `{check, scope, status, value, threshold}` tibble
+its checks into a `{check, scope, status, value, threshold}` tibble
 (`OK` < `WARN` < `FAIL`, plus `PAUSED` for off-season cells via
-`has_upcoming_games`): fit/odds freshness, persisted Stan-diagnostic drift
+`has_upcoming_games`): fit freshness, persisted Stan-diagnostic drift
 (`data/beliefs/diagnostics/`, written per fit by `fit_league`), the weekly
 Stan reference fit (`check_engine_reference`: one row per football, handball
 and basketball cell; WARN when the cell's newest
@@ -62,11 +62,12 @@ a mean or a single fixture's difference past the limits the row carries) or
 is over 15 days old, or
 when a run covered its sport (the rows' `run_sports`) and wrote no row for it;
 PAUSED before the first run and for a sport no run has covered yet),
-orphaned-bet,
-**placement-capture-rate** (recommendations for now-played matches that never
-reached the ledger — the forensic review found ~45% capture), placement health,
-bankroll/drawdown, discovery, and the three publish-side checks added
-2026-09-04. Thresholds are named constants in the function. A ledger read
+orphaned-bet, placement health, and the publish-side checks added
+2026-09-04. **Since 2026-12-03** (odds left CI while betting is paused) the
+odds checks — odds freshness, **placement-capture-rate**, `unmapped_team_names`,
+discovery — and bankroll/drawdown (a standing WARN on the paused pool) are no
+longer composed; their functions stay for the betting design, and the notes
+on them below describe them as written. Thresholds are named constants in the function. A ledger read
 error in the orphaned-bet or placement-health check propagates and becomes a
 `check_error` row (FAIL), not OK; `settle_ledger()` and `void_bet()` likewise
 stop on it, so `06_settle.R` fails loudly (the autoplace settle step still

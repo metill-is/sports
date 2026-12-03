@@ -12,9 +12,14 @@
 #   Rscript scripts/02_scrape_odds.R                    # all active leagues
 #   Rscript scripts/02_scrape_odds.R --league football_iceland
 #   Rscript scripts/02_scrape_odds.R --force            # bypass guard
+#
+# Since 2026-12-03 odds are not scraped from this repository (no CI run needs
+# them while betting is paused): the script refuses to run unless
+# SPORTS_ALLOW_LENGJAN_REQUESTS=1 is set.
 
 invisible(Sys.setlocale("LC_ALL", "en_US.UTF-8"))
 suppressPackageStartupMessages(devtools::load_all(here::here(), quiet = TRUE))
+stop_unless_lengjan_requests_allowed("02_scrape_odds.R")
 source(here::here("scripts", "_lib.R"))
 
 opts <- parse_pipeline_args()
@@ -102,8 +107,8 @@ if (odds_scrape_empty_failure(n_inseason, total_rows, force = opts$force)) {
 }
 
 # Exit non-zero when ANY league failed, after every other league has scraped.
-# scrape-odds.yml still commits what the surviving leagues wrote (its commit
-# step runs on failure too), and the red run keeps the failure visible.
+# The surviving leagues' rows are already written, and the red run keeps the
+# failure visible.
 if (nrow(res$failed) > 0L) {
   cli::cli_alert_danger("{nrow(res$failed)} league{?s} failed to scrape:")
   print(as.data.frame(res$failed))

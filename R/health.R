@@ -25,9 +25,9 @@ health_thresholds <- function() {
     placement_stale_warn_hours = 6, # pending bets + last healthy run older -> WARN
     placement_stale_fail_hours = 14, # ...older still -> FAIL
     # A published cell older than this is stale. Judgement, not measurement:
-    # decide-publish commits roughly 4x/day (git log -3 -- data/publish/ on
-    # 2026-09-02 shows 12:37Z, 18:00Z, 22:27Z), so 36h is a full day of missed
-    # runs plus slack. Too tight and every quiet weekend goes red; too loose
+    # since 2026-12-03 publish runs after each fit, which follows each of the
+    # twice-daily results scrapes, so 36h is a full day of missed runs plus
+    # slack. Too tight and every quiet weekend goes red; too loose
     # and a two-day publish outage looks healthy. Revisit after the first
     # month of bb/hb publishing, citing observed inter-commit gaps.
     publish_max_age_hours = 36,
@@ -1070,6 +1070,13 @@ check_unmapped_team_names <- function(leagues, root, now, th) {
 #' for a cell whose `fit_freshness` is PAUSED are PAUSED too: a cell with no
 #' upcoming games will not be refit, so its last fit's drift is not actionable.
 #'
+#' Odds are not checked here since 2026-12-03, when odds left CI while betting
+#' is paused: `check_odds_freshness()`, `check_unmapped_team_names()`,
+#' `check_capture_rate()` and `check_discovery()` read odds or
+#' recommendations, and `check_bankroll()` was a standing WARN on a paused
+#' pool. They stay in the package for the betting design to call. The
+#' ledger-only `check_orphaned_bets()` and `check_placement_health()` stay in.
+#'
 #' @param root Data root. Default `here::here("data")`.
 #' @param now Reference time (POSIXct). Default `Sys.time()`.
 #' @param leagues Pre-loaded leagues list. Default `NULL` = `load_leagues()`.
@@ -1125,15 +1132,12 @@ pipeline_health <- function(root = here::here("data"),
       )
     },
     fit_rows,
-    safe(check_odds_freshness(leagues, root, now, th)),
     safe(check_diagnostics_drift(root, th, paused_cells)),
     safe(check_engine_reference(root, now, th)),
+    # Ledger-only: no odds read. Kept while the local betting agent stays
+    # loaded, so /pipeline-doctor still sees a frozen agent or an unsettled bet.
     safe(check_orphaned_bets(root, now, th)),
-    safe(check_capture_rate(root, now, th, leagues)),
     safe(check_placement_health(root, now, th)),
-    safe(check_bankroll(root, th)),
-    safe(check_discovery(root, th)),
-    safe(check_unmapped_team_names(leagues, root, now, th)),
     # The publish-side checks sort last so the new rows read as a block in the
     # printed table.
     safe(check_publish_freshness(leagues, root, now, th)),

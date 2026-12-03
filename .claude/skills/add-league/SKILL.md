@@ -106,6 +106,11 @@ either a real-network test (skip in CI) or an HTML/XLSX fixture-driven test.
 
 ## Step 5: (If betting) populate `team_names`
 
+> **Skip while betting is paused (owner, 2026-12-03).** Odds are not scraped
+> from this repository, and `02_scrape_odds.R` refuses to run unless
+> `SPORTS_ALLOW_LENGJAN_REQUESTS=1` is set; never set it without the owner's
+> word. Steps that need odds wait for the betting design.
+
 The `team_names` invariant is **load-bearing**: a recommendation with a team
 not keyed in `lengjan.team_names` will fail
 `validate_team_names_config()` pre-flight, before the placer opens a Chrome
@@ -128,7 +133,6 @@ Ingest first (cheap, tests the scraper):
 ```bash
 Rscript scripts/00_active_competitions.R
 Rscript scripts/01_ingest_results.R --league {key}
-Rscript scripts/02_scrape_odds.R --league {key}
 ```
 
 Verify Parquet writes:
@@ -167,12 +171,12 @@ dispatcher uses sport-level routing.
 - [ ] `Stan/{league_key}/{model}.stan` exists and matches `stan_model:` path
 - [ ] (If new federation) `R/ingest-{federation}-{sport}.R` written + registered
 - [ ] (If new federation) ingest test added
-- [ ] `lengjan.team_names` populated for any teams that appear in odds scrape
+- [ ] (Once betting resumes) `lengjan.team_names` populated for any teams that appear in odds
 - [ ] `scripts/01_ingest_results.R --league {key}` succeeds (results in Parquet)
-- [ ] `scripts/02_scrape_odds.R --league {key}` succeeds (odds rows in Parquet)
 - [ ] First fit converges (no divergences, ESS > 400, R̂ < 1.01)
-- [ ] (If betting) `scripts/04_decide.R --league {key}` produces non-zero
-      recommendations or a clear "no candidates passed EV threshold" message
+- [ ] (Once betting resumes) `scripts/04_decide.R --league {key}` produces
+      non-zero recommendations or a clear "no candidates passed EV threshold"
+      message
 
 ## Reference
 

@@ -1,8 +1,13 @@
-name: Decide + Publish
+name: Publish
+
+# Publishes after every fit run. Until 2026-12-03 this was "Decide + Publish",
+# also chained from the Lengjan odds scrape and running the decide layer
+# first; odds are no longer needed on CI while betting is paused, so both went
+# and the filename stayed (run history is kept per file).
 
 on:
   workflow_run:
-    workflows: ["Fit Stan Models", "Scrape Lengjan Odds"]
+    workflows: ["Fit Stan Models"]
     types: [completed]
     branches: [main]
   workflow_dispatch: {}
@@ -57,15 +62,7 @@ jobs:
         run: |
           Rscript -e 'install.packages("V8", type = "source", repos = c(CRAN = "https://cloud.r-project.org"))'
 
-      - name: Decide (Kelly + portfolio + calibration)
-        run: Rscript scripts/04_decide.R
-
       - name: Publish JSONs
-        # Publish even when decide failed: scripts/04_decide.R isolates each
-        # (league, sex) cell (run_per_league()) and exits non-zero if ANY
-        # failed, so a paper league's decide error must not also block
-        # football's publish. Not always(): a cancelled run publishes nothing.
-        if: success() || failure()
         run: Rscript scripts/05_publish.R
 
       - name: Commit if outputs changed
@@ -73,9 +70,9 @@ jobs:
         # scripts/05_publish.R exits non-zero if ANY cell failed (a red run
         # must not hide a broken cell), but the JSONs the surviving cells wrote
         # are real. Without always(), one basketball failure would throw away
-        # football's nine published cells AND the decide layer's
-        # recommendations from the same run -- and basketball is target #1 of 6
-        # because resolve_targets() walks config/leagues.yml order.
+        # football's nine published cells from the same run -- and basketball
+        # is target #1 of 6 because resolve_targets() walks config/leagues.yml
+        # order.
         if: always()
         run: |
           git config user.name  "github-actions[bot]"
@@ -86,13 +83,13 @@ jobs:
           # GitHub Actions. On its own line, and only when the directory exists:
           # until a run has archived something it does not, and `git add` of a
           # missing path would stage nothing at all and fail the commit.
-          git add data/decisions/candidates/ data/decisions/recommendations/ data/publish/ data/beliefs/round_predictions_history/
+          git add data/publish/ data/beliefs/round_predictions_history/
           if [ -d data/archive/forecasts ]; then git add data/archive/forecasts/; fi
           if git diff --cached --quiet; then
-            echo "No decisions or publish JSONs changed"
+            echo "No publish JSONs changed"
             exit 0
           fi
-          git commit -m "data: decide + publish $(date -u +%Y-%m-%dT%H:%MZ)"
+          git commit -m "data: publish $(date -u +%Y-%m-%dT%H:%MZ)"
           # Concurrent sibling workflows push to main constantly; retry the
           # fetch/rebase/push cycle instead of losing the run to a race.
           .github/scripts/push-with-retry.sh --prefer-ours

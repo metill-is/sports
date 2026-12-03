@@ -2,7 +2,12 @@ name: Scrape Federation Results and Schedules
 
 on:
   schedule:
-    - cron: '0 6 * * *'   # 1x daily UTC
+    # Twice daily UTC. Since 2026-12-03 this chain (results -> fit -> publish)
+    # is the only thing that publishes, and GitHub drops or delays many
+    # scheduled runs, so a second slot keeps one lost run from letting the
+    # published files age past publish_max_age_hours (36h).
+    - cron: '0 6 * * *'
+    - cron: '0 18 * * *'
   workflow_dispatch: {}
 
 permissions:

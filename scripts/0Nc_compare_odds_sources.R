@@ -18,6 +18,7 @@
 #       # throwaway league: one Lengjan competition (off-season shadow runs)
 #   Options: --sport football (with --competition), --max-detail 10,
 #            --out <dir> (a report folder, never under data/)
+#   Needs SPORTS_ALLOW_LENGJAN_REQUESTS=1 (since 2026-12-03).
 
 invisible(Sys.setlocale("LC_ALL", "en_US.UTF-8"))
 options(width = 150)
@@ -25,6 +26,7 @@ if (nzchar(Sys.getenv("GITHUB_ACTIONS")) || nzchar(Sys.getenv("CI"))) {
   stop("0Nc_compare_odds_sources.R runs locally only, never on CI.")
 }
 suppressPackageStartupMessages(devtools::load_all(here::here(), quiet = TRUE))
+stop_unless_lengjan_requests_allowed("0Nc_compare_odds_sources.R")
 
 args <- commandArgs(trailingOnly = TRUE)
 flag <- function(name, default = NULL) {
