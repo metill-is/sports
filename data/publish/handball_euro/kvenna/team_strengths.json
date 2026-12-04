@@ -1,222 +1,222 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-04T17:54:10Z",
+  "generated_at": "2026-12-04T18:58:00Z",
   "fit_date": "2026-12-04",
   "teams": [
     {
       "team": "Norway",
       "team_is": "Noregur",
       "iso2": "no",
-      "rating": 13.757,
-      "offence": 7.002,
-      "defence": 6.755,
+      "rating": 13.753,
+      "offence": 7.009,
+      "defence": 6.744,
       "rating_rank": 1
     },
     {
       "team": "Denmark",
       "team_is": "Danmörk",
       "iso2": "dk",
-      "rating": 9.748,
-      "offence": 5.118,
-      "defence": 4.63,
+      "rating": 9.774,
+      "offence": 5.128,
+      "defence": 4.646,
       "rating_rank": 2
     },
     {
       "team": "France",
       "team_is": "Frakkland",
       "iso2": "fr",
-      "rating": 8.722,
-      "offence": 3.504,
-      "defence": 5.218,
+      "rating": 8.7,
+      "offence": 3.496,
+      "defence": 5.205,
       "rating_rank": 3
     },
     {
       "team": "Germany",
       "team_is": "Þýskaland",
       "iso2": "de",
-      "rating": 7.034,
-      "offence": 3.39,
-      "defence": 3.644,
+      "rating": 7.374,
+      "offence": 3.378,
+      "defence": 3.996,
       "rating_rank": 4
     },
     {
       "team": "Netherlands",
       "team_is": "Holland",
       "iso2": "nl",
-      "rating": 6.184,
-      "offence": 3.576,
-      "defence": 2.608,
+      "rating": 6.236,
+      "offence": 3.684,
+      "defence": 2.552,
       "rating_rank": 5
     },
     {
       "team": "Hungary",
       "team_is": "Ungverjaland",
       "iso2": "hu",
-      "rating": 5.528,
-      "offence": 3.262,
-      "defence": 2.266,
+      "rating": 5.49,
+      "offence": 3.246,
+      "defence": 2.243,
       "rating_rank": 6
     },
     {
       "team": "Sweden",
       "team_is": "Svíþjóð",
       "iso2": "se",
-      "rating": 4.865,
-      "offence": 2.908,
-      "defence": 1.956,
+      "rating": 4.592,
+      "offence": 2.702,
+      "defence": 1.89,
       "rating_rank": 7
     },
     {
       "team": "Romania",
       "team_is": "Rúmenía",
       "iso2": "ro",
-      "rating": 3.936,
-      "offence": 3.736,
-      "defence": 0.2,
+      "rating": 3.939,
+      "offence": 3.714,
+      "defence": 0.226,
       "rating_rank": 8
     },
     {
       "team": "Spain",
       "team_is": "Spánn",
       "iso2": "es",
-      "rating": 1.761,
-      "offence": 1.01,
-      "defence": 0.752,
+      "rating": 1.626,
+      "offence": 0.95,
+      "defence": 0.676,
       "rating_rank": 9
     },
     {
       "team": "Montenegro",
       "team_is": "Svartfjallaland",
       "iso2": "me",
-      "rating": 1.59,
-      "offence": -0.159,
-      "defence": 1.749,
+      "rating": 1.615,
+      "offence": -0.132,
+      "defence": 1.747,
       "rating_rank": 10
     },
     {
       "team": "Slovenia",
       "team_is": "Slóvenía",
       "iso2": "si",
-      "rating": 0.182,
-      "offence": 0.376,
-      "defence": -0.194,
+      "rating": 0.138,
+      "offence": 0.361,
+      "defence": -0.223,
       "rating_rank": 11
     },
     {
       "team": "Poland",
       "team_is": "Pólland",
       "iso2": "pl",
-      "rating": -0.215,
-      "offence": 0.339,
-      "defence": -0.553,
+      "rating": -0.22,
+      "offence": 0.37,
+      "defence": -0.59,
       "rating_rank": 12
-    },
-    {
-      "team": "Switzerland",
-      "team_is": "Sviss",
-      "iso2": "ch",
-      "rating": -1.458,
-      "offence": -0.955,
-      "defence": -0.503,
-      "rating_rank": 13
     },
     {
       "team": "Croatia",
       "team_is": "Króatía",
       "iso2": "hr",
-      "rating": -1.65,
-      "offence": -2.645,
-      "defence": 0.995,
-      "rating_rank": 14
+      "rating": -1.636,
+      "offence": -2.754,
+      "defence": 1.118,
+      "rating_rank": 13
     },
     {
       "team": "Czech Republic",
       "team_is": "Tékkland",
       "iso2": "cz",
-      "rating": -1.925,
-      "offence": -0.911,
-      "defence": -1.014,
+      "rating": -1.974,
+      "offence": -0.93,
+      "defence": -1.044,
+      "rating_rank": 14
+    },
+    {
+      "team": "Switzerland",
+      "team_is": "Sviss",
+      "iso2": "ch",
+      "rating": -2.121,
+      "offence": -1.266,
+      "defence": -0.854,
       "rating_rank": 15
     },
     {
       "team": "Faroe Islands",
       "team_is": "Færeyjar",
       "iso2": "fo",
-      "rating": -2.221,
-      "offence": -0.888,
-      "defence": -1.333,
+      "rating": -2.194,
+      "offence": -0.882,
+      "defence": -1.312,
       "rating_rank": 16
     },
     {
       "team": "Iceland",
       "team_is": "Ísland",
       "iso2": "is",
-      "rating": -2.512,
-      "offence": -0.489,
-      "defence": -2.023,
+      "rating": -2.517,
+      "offence": -0.502,
+      "defence": -2.016,
       "rating_rank": 17
     },
     {
       "team": "Austria",
       "team_is": "Austurríki",
       "iso2": "at",
-      "rating": -3.118,
-      "offence": -0.224,
-      "defence": -2.894,
+      "rating": -2.811,
+      "offence": -0.19,
+      "defence": -2.621,
       "rating_rank": 18
     },
     {
       "team": "Serbia",
       "team_is": "Serbía",
       "iso2": "rs",
-      "rating": -5.118,
-      "offence": -3.652,
-      "defence": -1.466,
+      "rating": -5.214,
+      "offence": -3.622,
+      "defence": -1.592,
       "rating_rank": 19
     },
     {
       "team": "Slovakia",
       "team_is": "Slóvakía",
       "iso2": "sk",
-      "rating": -6.316,
-      "offence": -3.754,
-      "defence": -2.562,
+      "rating": -6.324,
+      "offence": -3.748,
+      "defence": -2.576,
       "rating_rank": 20
     },
     {
       "team": "Ukraine",
       "team_is": "Úkraína",
       "iso2": "ua",
-      "rating": -8.053,
-      "offence": -4.767,
-      "defence": -3.285,
+      "rating": -7.913,
+      "offence": -4.535,
+      "defence": -3.378,
       "rating_rank": 21
-    },
-    {
-      "team": "Turkey",
-      "team_is": "Tyrkland",
-      "iso2": "tr",
-      "rating": -8.708,
-      "offence": -3.166,
-      "defence": -5.542,
-      "rating_rank": 22
     },
     {
       "team": "Greece",
       "team_is": "Grikkland",
       "iso2": "gr",
-      "rating": -8.764,
-      "offence": -4.724,
-      "defence": -4.04,
+      "rating": -8.672,
+      "offence": -4.68,
+      "defence": -3.992,
+      "rating_rank": 22
+    },
+    {
+      "team": "Turkey",
+      "team_is": "Tyrkland",
+      "iso2": "tr",
+      "rating": -8.711,
+      "offence": -3.131,
+      "defence": -5.58,
       "rating_rank": 23
     },
     {
       "team": "North Macedonia",
       "team_is": "Norður-Makedónía",
       "iso2": "mk",
-      "rating": -13.249,
-      "offence": -7.888,
-      "defence": -5.361,
+      "rating": -12.93,
+      "offence": -7.667,
+      "defence": -5.263,
       "rating_rank": 24
     }
   ],
@@ -227,9 +227,9 @@
       "component": "total",
       "location": "avg",
       "coverage": 0.5,
-      "median": 5.51,
-      "lower": 4.42,
-      "upper": 6.62
+      "median": 5.489,
+      "lower": 4.383,
+      "upper": 6.577
     },
     {
       "team": "Hungary",
@@ -237,9 +237,9 @@
       "component": "total",
       "location": "avg",
       "coverage": 0.8,
-      "median": 5.51,
-      "lower": 3.462,
-      "upper": 7.623
+      "median": 5.489,
+      "lower": 3.388,
+      "upper": 7.608
     },
     {
       "team": "Hungary",
@@ -247,9 +247,9 @@
       "component": "total",
       "location": "avg",
       "coverage": 0.95,
-      "median": 5.51,
-      "lower": 2.254,
-      "upper": 8.76
+      "median": 5.489,
+      "lower": 2.268,
+      "upper": 8.653
     },
     {
       "team": "Hungary",
@@ -257,9 +257,9 @@
       "component": "offence",
       "location": "avg",
       "coverage": 0.5,
-      "median": 3.249,
-      "lower": 2.474,
-      "upper": 4.051
+      "median": 3.252,
+      "lower": 2.45,
+      "upper": 4.063
     },
     {
       "team": "Hungary",
@@ -267,9 +267,9 @@
       "component": "offence",
       "location": "avg",
       "coverage": 0.8,
-      "median": 3.249,
-      "lower": 1.751,
-      "upper": 4.777
+      "median": 3.252,
+      "lower": 1.723,
+      "upper": 4.798
     },
     {
       "team": "Hungary",
@@ -277,9 +277,9 @@
       "component": "offence",
       "location": "avg",
       "coverage": 0.95,
-      "median": 3.249,
-      "lower": 1.025,
-      "upper": 5.588
+      "median": 3.252,
+      "lower": 0.908,
+      "upper": 5.547
     },
     {
       "team": "Hungary",
@@ -287,9 +287,9 @@
       "component": "defence",
       "location": "avg",
       "coverage": 0.5,
-      "median": 2.279,
-      "lower": 1.448,
-      "upper": 3.038
+      "median": 2.258,
+      "lower": 1.439,
+      "upper": 3.03
     },
     {
       "team": "Hungary",
@@ -297,9 +297,9 @@
       "component": "defence",
       "location": "avg",
       "coverage": 0.8,
-      "median": 2.279,
-      "lower": 0.764,
-      "upper": 3.755
+      "median": 2.258,
+      "lower": 0.696,
+      "upper": 3.78
     },
     {
       "team": "Hungary",
@@ -307,9 +307,9 @@
       "component": "defence",
       "location": "avg",
       "coverage": 0.95,
-      "median": 2.279,
-      "lower": 0.06,
-      "upper": 4.54
+      "median": 2.258,
+      "lower": -0.093,
+      "upper": 4.531
     },
     {
       "team": "Montenegro",
@@ -317,9 +317,9 @@
       "component": "total",
       "location": "avg",
       "coverage": 0.5,
-      "median": 1.613,
-      "lower": 0.403,
-      "upper": 2.774
+      "median": 1.62,
+      "lower": 0.397,
+      "upper": 2.802
     },
     {
       "team": "Montenegro",
@@ -327,9 +327,9 @@
       "component": "total",
       "location": "avg",
       "coverage": 0.8,
-      "median": 1.613,
-      "lower": -0.684,
-      "upper": 3.854
+      "median": 1.62,
+      "lower": -0.626,
+      "upper": 3.911
     },
     {
       "team": "Montenegro",
@@ -337,9 +337,9 @@
       "component": "total",
       "location": "avg",
       "coverage": 0.95,
-      "median": 1.613,
-      "lower": -1.855,
-      "upper": 4.998
+      "median": 1.62,
+      "lower": -1.717,
+      "upper": 5.034
     },
     {
       "team": "Montenegro",
@@ -347,9 +347,9 @@
       "component": "offence",
       "location": "avg",
       "coverage": 0.5,
-      "median": -0.155,
-      "lower": -1.011,
-      "upper": 0.695
+      "median": -0.114,
+      "lower": -0.957,
+      "upper": 0.716
     },
     {
       "team": "Montenegro",
@@ -357,1229 +357,1229 @@
       "component": "offence",
       "location": "avg",
       "coverage": 0.8,
-      "median": -0.155,
-      "lower": -1.743,
+      "median": -0.114,
+      "lower": -1.744,
+      "upper": 1.448
+    },
+    {
+      "team": "Montenegro",
+      "team_is": "Svartfjallaland",
+      "component": "offence",
+      "location": "avg",
+      "coverage": 0.95,
+      "median": -0.114,
+      "lower": -2.627,
+      "upper": 2.357
+    },
+    {
+      "team": "Montenegro",
+      "team_is": "Svartfjallaland",
+      "component": "defence",
+      "location": "avg",
+      "coverage": 0.5,
+      "median": 1.737,
+      "lower": 0.905,
+      "upper": 2.589
+    },
+    {
+      "team": "Montenegro",
+      "team_is": "Svartfjallaland",
+      "component": "defence",
+      "location": "avg",
+      "coverage": 0.8,
+      "median": 1.737,
+      "lower": 0.131,
+      "upper": 3.377
+    },
+    {
+      "team": "Montenegro",
+      "team_is": "Svartfjallaland",
+      "component": "defence",
+      "location": "avg",
+      "coverage": 0.95,
+      "median": 1.737,
+      "lower": -0.641,
+      "upper": 4.143
+    },
+    {
+      "team": "Slovenia",
+      "team_is": "Slóvenía",
+      "component": "total",
+      "location": "avg",
+      "coverage": 0.5,
+      "median": 0.145,
+      "lower": -1.057,
+      "upper": 1.308
+    },
+    {
+      "team": "Slovenia",
+      "team_is": "Slóvenía",
+      "component": "total",
+      "location": "avg",
+      "coverage": 0.8,
+      "median": 0.145,
+      "lower": -2.101,
+      "upper": 2.37
+    },
+    {
+      "team": "Slovenia",
+      "team_is": "Slóvenía",
+      "component": "total",
+      "location": "avg",
+      "coverage": 0.95,
+      "median": 0.145,
+      "lower": -3.21,
+      "upper": 3.658
+    },
+    {
+      "team": "Slovenia",
+      "team_is": "Slóvenía",
+      "component": "offence",
+      "location": "avg",
+      "coverage": 0.5,
+      "median": 0.347,
+      "lower": -0.46,
+      "upper": 1.193
+    },
+    {
+      "team": "Slovenia",
+      "team_is": "Slóvenía",
+      "component": "offence",
+      "location": "avg",
+      "coverage": 0.8,
+      "median": 0.347,
+      "lower": -1.239,
+      "upper": 1.949
+    },
+    {
+      "team": "Slovenia",
+      "team_is": "Slóvenía",
+      "component": "offence",
+      "location": "avg",
+      "coverage": 0.95,
+      "median": 0.347,
+      "lower": -2.007,
+      "upper": 2.835
+    },
+    {
+      "team": "Slovenia",
+      "team_is": "Slóvenía",
+      "component": "defence",
+      "location": "avg",
+      "coverage": 0.5,
+      "median": -0.211,
+      "lower": -1.083,
+      "upper": 0.64
+    },
+    {
+      "team": "Slovenia",
+      "team_is": "Slóvenía",
+      "component": "defence",
+      "location": "avg",
+      "coverage": 0.8,
+      "median": -0.211,
+      "lower": -1.852,
+      "upper": 1.406
+    },
+    {
+      "team": "Slovenia",
+      "team_is": "Slóvenía",
+      "component": "defence",
+      "location": "avg",
+      "coverage": 0.95,
+      "median": -0.211,
+      "lower": -2.703,
+      "upper": 2.216
+    },
+    {
+      "team": "Iceland",
+      "team_is": "Ísland",
+      "component": "total",
+      "location": "avg",
+      "coverage": 0.5,
+      "median": -2.487,
+      "lower": -3.87,
+      "upper": -1.162
+    },
+    {
+      "team": "Iceland",
+      "team_is": "Ísland",
+      "component": "total",
+      "location": "avg",
+      "coverage": 0.8,
+      "median": -2.487,
+      "lower": -5.056,
+      "upper": -0.038
+    },
+    {
+      "team": "Iceland",
+      "team_is": "Ísland",
+      "component": "total",
+      "location": "avg",
+      "coverage": 0.95,
+      "median": -2.487,
+      "lower": -6.522,
+      "upper": 1.427
+    },
+    {
+      "team": "Iceland",
+      "team_is": "Ísland",
+      "component": "offence",
+      "location": "avg",
+      "coverage": 0.5,
+      "median": -0.516,
+      "lower": -1.432,
+      "upper": 0.442
+    },
+    {
+      "team": "Iceland",
+      "team_is": "Ísland",
+      "component": "offence",
+      "location": "avg",
+      "coverage": 0.8,
+      "median": -0.516,
+      "lower": -2.325,
+      "upper": 1.283
+    },
+    {
+      "team": "Iceland",
+      "team_is": "Ísland",
+      "component": "offence",
+      "location": "avg",
+      "coverage": 0.95,
+      "median": -0.516,
+      "lower": -3.206,
+      "upper": 2.241
+    },
+    {
+      "team": "Iceland",
+      "team_is": "Ísland",
+      "component": "defence",
+      "location": "avg",
+      "coverage": 0.5,
+      "median": -2.024,
+      "lower": -2.952,
+      "upper": -1.099
+    },
+    {
+      "team": "Iceland",
+      "team_is": "Ísland",
+      "component": "defence",
+      "location": "avg",
+      "coverage": 0.8,
+      "median": -2.024,
+      "lower": -3.761,
+      "upper": -0.225
+    },
+    {
+      "team": "Iceland",
+      "team_is": "Ísland",
+      "component": "defence",
+      "location": "avg",
+      "coverage": 0.95,
+      "median": -2.024,
+      "lower": -4.799,
+      "upper": 0.712
+    },
+    {
+      "team": "Norway",
+      "team_is": "Noregur",
+      "component": "total",
+      "location": "avg",
+      "coverage": 0.5,
+      "median": 13.721,
+      "lower": 12.625,
+      "upper": 14.897
+    },
+    {
+      "team": "Norway",
+      "team_is": "Noregur",
+      "component": "total",
+      "location": "avg",
+      "coverage": 0.8,
+      "median": 13.721,
+      "lower": 11.591,
+      "upper": 15.985
+    },
+    {
+      "team": "Norway",
+      "team_is": "Noregur",
+      "component": "total",
+      "location": "avg",
+      "coverage": 0.95,
+      "median": 13.721,
+      "lower": 10.403,
+      "upper": 17.1
+    },
+    {
+      "team": "Norway",
+      "team_is": "Noregur",
+      "component": "offence",
+      "location": "avg",
+      "coverage": 0.5,
+      "median": 6.997,
+      "lower": 6.173,
+      "upper": 7.801
+    },
+    {
+      "team": "Norway",
+      "team_is": "Noregur",
+      "component": "offence",
+      "location": "avg",
+      "coverage": 0.8,
+      "median": 6.997,
+      "lower": 5.459,
+      "upper": 8.583
+    },
+    {
+      "team": "Norway",
+      "team_is": "Noregur",
+      "component": "offence",
+      "location": "avg",
+      "coverage": 0.95,
+      "median": 6.997,
+      "lower": 4.728,
+      "upper": 9.434
+    },
+    {
+      "team": "Norway",
+      "team_is": "Noregur",
+      "component": "defence",
+      "location": "avg",
+      "coverage": 0.5,
+      "median": 6.759,
+      "lower": 5.962,
+      "upper": 7.538
+    },
+    {
+      "team": "Norway",
+      "team_is": "Noregur",
+      "component": "defence",
+      "location": "avg",
+      "coverage": 0.8,
+      "median": 6.759,
+      "lower": 5.194,
+      "upper": 8.245
+    },
+    {
+      "team": "Norway",
+      "team_is": "Noregur",
+      "component": "defence",
+      "location": "avg",
+      "coverage": 0.95,
+      "median": 6.759,
+      "lower": 4.394,
+      "upper": 9.092
+    },
+    {
+      "team": "Romania",
+      "team_is": "Rúmenía",
+      "component": "total",
+      "location": "avg",
+      "coverage": 0.5,
+      "median": 3.94,
+      "lower": 2.814,
+      "upper": 5.081
+    },
+    {
+      "team": "Romania",
+      "team_is": "Rúmenía",
+      "component": "total",
+      "location": "avg",
+      "coverage": 0.8,
+      "median": 3.94,
+      "lower": 1.727,
+      "upper": 6.126
+    },
+    {
+      "team": "Romania",
+      "team_is": "Rúmenía",
+      "component": "total",
+      "location": "avg",
+      "coverage": 0.95,
+      "median": 3.94,
+      "lower": 0.537,
+      "upper": 7.294
+    },
+    {
+      "team": "Romania",
+      "team_is": "Rúmenía",
+      "component": "offence",
+      "location": "avg",
+      "coverage": 0.5,
+      "median": 3.7,
+      "lower": 2.906,
+      "upper": 4.543
+    },
+    {
+      "team": "Romania",
+      "team_is": "Rúmenía",
+      "component": "offence",
+      "location": "avg",
+      "coverage": 0.8,
+      "median": 3.7,
+      "lower": 2.156,
+      "upper": 5.282
+    },
+    {
+      "team": "Romania",
+      "team_is": "Rúmenía",
+      "component": "offence",
+      "location": "avg",
+      "coverage": 0.95,
+      "median": 3.7,
+      "lower": 1.296,
+      "upper": 6.176
+    },
+    {
+      "team": "Romania",
+      "team_is": "Rúmenía",
+      "component": "defence",
+      "location": "avg",
+      "coverage": 0.5,
+      "median": 0.21,
+      "lower": -0.609,
+      "upper": 1.057
+    },
+    {
+      "team": "Romania",
+      "team_is": "Rúmenía",
+      "component": "defence",
+      "location": "avg",
+      "coverage": 0.8,
+      "median": 0.21,
+      "lower": -1.305,
+      "upper": 1.801
+    },
+    {
+      "team": "Romania",
+      "team_is": "Rúmenía",
+      "component": "defence",
+      "location": "avg",
+      "coverage": 0.95,
+      "median": 0.21,
+      "lower": -2.08,
+      "upper": 2.632
+    },
+    {
+      "team": "Switzerland",
+      "team_is": "Sviss",
+      "component": "total",
+      "location": "avg",
+      "coverage": 0.5,
+      "median": -2.081,
+      "lower": -3.499,
+      "upper": -0.739
+    },
+    {
+      "team": "Switzerland",
+      "team_is": "Sviss",
+      "component": "total",
+      "location": "avg",
+      "coverage": 0.8,
+      "median": -2.081,
+      "lower": -4.691,
+      "upper": 0.44
+    },
+    {
+      "team": "Switzerland",
+      "team_is": "Sviss",
+      "component": "total",
+      "location": "avg",
+      "coverage": 0.95,
+      "median": -2.081,
+      "lower": -5.955,
+      "upper": 1.702
+    },
+    {
+      "team": "Switzerland",
+      "team_is": "Sviss",
+      "component": "offence",
+      "location": "avg",
+      "coverage": 0.5,
+      "median": -1.241,
+      "lower": -2.232,
+      "upper": -0.322
+    },
+    {
+      "team": "Switzerland",
+      "team_is": "Sviss",
+      "component": "offence",
+      "location": "avg",
+      "coverage": 0.8,
+      "median": -1.241,
+      "lower": -3.064,
+      "upper": 0.497
+    },
+    {
+      "team": "Switzerland",
+      "team_is": "Sviss",
+      "component": "offence",
+      "location": "avg",
+      "coverage": 0.95,
+      "median": -1.241,
+      "lower": -3.985,
       "upper": 1.431
     },
     {
-      "team": "Montenegro",
-      "team_is": "Svartfjallaland",
-      "component": "offence",
-      "location": "avg",
-      "coverage": 0.95,
-      "median": -0.155,
-      "lower": -2.601,
-      "upper": 2.277
-    },
-    {
-      "team": "Montenegro",
-      "team_is": "Svartfjallaland",
+      "team": "Switzerland",
+      "team_is": "Sviss",
       "component": "defence",
       "location": "avg",
       "coverage": 0.5,
-      "median": 1.757,
-      "lower": 0.895,
-      "upper": 2.627
+      "median": -0.848,
+      "lower": -1.791,
+      "upper": 0.081
     },
     {
-      "team": "Montenegro",
-      "team_is": "Svartfjallaland",
+      "team": "Switzerland",
+      "team_is": "Sviss",
       "component": "defence",
       "location": "avg",
       "coverage": 0.8,
-      "median": 1.757,
-      "lower": 0.087,
-      "upper": 3.385
+      "median": -0.848,
+      "lower": -2.622,
+      "upper": 0.887
     },
     {
-      "team": "Montenegro",
-      "team_is": "Svartfjallaland",
+      "team": "Switzerland",
+      "team_is": "Sviss",
       "component": "defence",
       "location": "avg",
       "coverage": 0.95,
-      "median": 1.757,
-      "lower": -0.71,
-      "upper": 4.142
+      "median": -0.848,
+      "lower": -3.545,
+      "upper": 1.82
     },
     {
-      "team": "Slovenia",
-      "team_is": "Slóvenía",
+      "team": "North Macedonia",
+      "team_is": "Norður-Makedónía",
       "component": "total",
       "location": "avg",
       "coverage": 0.5,
-      "median": 0.205,
-      "lower": -1.029,
-      "upper": 1.384
+      "median": -12.932,
+      "lower": -13.965,
+      "upper": -11.919
     },
     {
-      "team": "Slovenia",
-      "team_is": "Slóvenía",
+      "team": "North Macedonia",
+      "team_is": "Norður-Makedónía",
       "component": "total",
       "location": "avg",
       "coverage": 0.8,
-      "median": 0.205,
-      "lower": -2.076,
-      "upper": 2.478
+      "median": -12.932,
+      "lower": -14.855,
+      "upper": -11
     },
     {
-      "team": "Slovenia",
-      "team_is": "Slóvenía",
+      "team": "North Macedonia",
+      "team_is": "Norður-Makedónía",
       "component": "total",
       "location": "avg",
       "coverage": 0.95,
-      "median": 0.205,
-      "lower": -3.269,
-      "upper": 3.514
+      "median": -12.932,
+      "lower": -15.792,
+      "upper": -10.021
     },
     {
-      "team": "Slovenia",
-      "team_is": "Slóvenía",
+      "team": "North Macedonia",
+      "team_is": "Norður-Makedónía",
       "component": "offence",
       "location": "avg",
       "coverage": 0.5,
-      "median": 0.371,
-      "lower": -0.491,
-      "upper": 1.225
+      "median": -7.67,
+      "lower": -8.391,
+      "upper": -6.942
     },
     {
-      "team": "Slovenia",
-      "team_is": "Slóvenía",
+      "team": "North Macedonia",
+      "team_is": "Norður-Makedónía",
       "component": "offence",
       "location": "avg",
       "coverage": 0.8,
-      "median": 0.371,
-      "lower": -1.234,
-      "upper": 2.012
+      "median": -7.67,
+      "lower": -9.041,
+      "upper": -6.29
     },
     {
-      "team": "Slovenia",
-      "team_is": "Slóvenía",
+      "team": "North Macedonia",
+      "team_is": "Norður-Makedónía",
       "component": "offence",
       "location": "avg",
       "coverage": 0.95,
-      "median": 0.371,
-      "lower": -2.032,
-      "upper": 2.822
+      "median": -7.67,
+      "lower": -9.752,
+      "upper": -5.524
     },
     {
-      "team": "Slovenia",
-      "team_is": "Slóvenía",
+      "team": "North Macedonia",
+      "team_is": "Norður-Makedónía",
       "component": "defence",
       "location": "avg",
       "coverage": 0.5,
-      "median": -0.2,
-      "lower": -1.059,
-      "upper": 0.684
+      "median": -5.259,
+      "lower": -5.942,
+      "upper": -4.547
     },
     {
-      "team": "Slovenia",
-      "team_is": "Slóvenía",
+      "team": "North Macedonia",
+      "team_is": "Norður-Makedónía",
       "component": "defence",
       "location": "avg",
       "coverage": 0.8,
-      "median": -0.2,
-      "lower": -1.837,
+      "median": -5.259,
+      "lower": -6.61,
+      "upper": -3.939
+    },
+    {
+      "team": "North Macedonia",
+      "team_is": "Norður-Makedónía",
+      "component": "defence",
+      "location": "avg",
+      "coverage": 0.95,
+      "median": -5.259,
+      "lower": -7.372,
+      "upper": -3.243
+    },
+    {
+      "team": "Denmark",
+      "team_is": "Danmörk",
+      "component": "total",
+      "location": "avg",
+      "coverage": 0.5,
+      "median": 9.768,
+      "lower": 8.634,
+      "upper": 10.882
+    },
+    {
+      "team": "Denmark",
+      "team_is": "Danmörk",
+      "component": "total",
+      "location": "avg",
+      "coverage": 0.8,
+      "median": 9.768,
+      "lower": 7.644,
+      "upper": 11.907
+    },
+    {
+      "team": "Denmark",
+      "team_is": "Danmörk",
+      "component": "total",
+      "location": "avg",
+      "coverage": 0.95,
+      "median": 9.768,
+      "lower": 6.68,
+      "upper": 13.005
+    },
+    {
+      "team": "Denmark",
+      "team_is": "Danmörk",
+      "component": "offence",
+      "location": "avg",
+      "coverage": 0.5,
+      "median": 5.092,
+      "lower": 4.322,
+      "upper": 5.937
+    },
+    {
+      "team": "Denmark",
+      "team_is": "Danmörk",
+      "component": "offence",
+      "location": "avg",
+      "coverage": 0.8,
+      "median": 5.092,
+      "lower": 3.57,
+      "upper": 6.667
+    },
+    {
+      "team": "Denmark",
+      "team_is": "Danmörk",
+      "component": "offence",
+      "location": "avg",
+      "coverage": 0.95,
+      "median": 5.092,
+      "lower": 2.83,
+      "upper": 7.515
+    },
+    {
+      "team": "Denmark",
+      "team_is": "Danmörk",
+      "component": "defence",
+      "location": "avg",
+      "coverage": 0.5,
+      "median": 4.665,
+      "lower": 3.818,
+      "upper": 5.452
+    },
+    {
+      "team": "Denmark",
+      "team_is": "Danmörk",
+      "component": "defence",
+      "location": "avg",
+      "coverage": 0.8,
+      "median": 4.665,
+      "lower": 3.105,
+      "upper": 6.15
+    },
+    {
+      "team": "Denmark",
+      "team_is": "Danmörk",
+      "component": "defence",
+      "location": "avg",
+      "coverage": 0.95,
+      "median": 4.665,
+      "lower": 2.338,
+      "upper": 6.954
+    },
+    {
+      "team": "Spain",
+      "team_is": "Spánn",
+      "component": "total",
+      "location": "avg",
+      "coverage": 0.5,
+      "median": 1.622,
+      "lower": 0.446,
+      "upper": 2.78
+    },
+    {
+      "team": "Spain",
+      "team_is": "Spánn",
+      "component": "total",
+      "location": "avg",
+      "coverage": 0.8,
+      "median": 1.622,
+      "lower": -0.578,
+      "upper": 3.875
+    },
+    {
+      "team": "Spain",
+      "team_is": "Spánn",
+      "component": "total",
+      "location": "avg",
+      "coverage": 0.95,
+      "median": 1.622,
+      "lower": -1.845,
+      "upper": 4.993
+    },
+    {
+      "team": "Spain",
+      "team_is": "Spánn",
+      "component": "offence",
+      "location": "avg",
+      "coverage": 0.5,
+      "median": 0.95,
+      "lower": 0.096,
+      "upper": 1.791
+    },
+    {
+      "team": "Spain",
+      "team_is": "Spánn",
+      "component": "offence",
+      "location": "avg",
+      "coverage": 0.8,
+      "median": 0.95,
+      "lower": -0.651,
+      "upper": 2.55
+    },
+    {
+      "team": "Spain",
+      "team_is": "Spánn",
+      "component": "offence",
+      "location": "avg",
+      "coverage": 0.95,
+      "median": 0.95,
+      "lower": -1.516,
+      "upper": 3.44
+    },
+    {
+      "team": "Spain",
+      "team_is": "Spánn",
+      "component": "defence",
+      "location": "avg",
+      "coverage": 0.5,
+      "median": 0.66,
+      "lower": -0.113,
       "upper": 1.491
     },
     {
-      "team": "Slovenia",
-      "team_is": "Slóvenía",
-      "component": "defence",
-      "location": "avg",
-      "coverage": 0.95,
-      "median": -0.2,
-      "lower": -2.702,
-      "upper": 2.253
-    },
-    {
-      "team": "Iceland",
-      "team_is": "Ísland",
-      "component": "total",
-      "location": "avg",
-      "coverage": 0.5,
-      "median": -2.487,
-      "lower": -3.839,
-      "upper": -1.175
-    },
-    {
-      "team": "Iceland",
-      "team_is": "Ísland",
-      "component": "total",
-      "location": "avg",
-      "coverage": 0.8,
-      "median": -2.487,
-      "lower": -5.028,
-      "upper": 0.013
-    },
-    {
-      "team": "Iceland",
-      "team_is": "Ísland",
-      "component": "total",
-      "location": "avg",
-      "coverage": 0.95,
-      "median": -2.487,
-      "lower": -6.462,
-      "upper": 1.4
-    },
-    {
-      "team": "Iceland",
-      "team_is": "Ísland",
-      "component": "offence",
-      "location": "avg",
-      "coverage": 0.5,
-      "median": -0.492,
-      "lower": -1.423,
-      "upper": 0.457
-    },
-    {
-      "team": "Iceland",
-      "team_is": "Ísland",
-      "component": "offence",
-      "location": "avg",
-      "coverage": 0.8,
-      "median": -0.492,
-      "lower": -2.233,
-      "upper": 1.271
-    },
-    {
-      "team": "Iceland",
-      "team_is": "Ísland",
-      "component": "offence",
-      "location": "avg",
-      "coverage": 0.95,
-      "median": -0.492,
-      "lower": -3.182,
-      "upper": 2.176
-    },
-    {
-      "team": "Iceland",
-      "team_is": "Ísland",
-      "component": "defence",
-      "location": "avg",
-      "coverage": 0.5,
-      "median": -2.03,
-      "lower": -2.969,
-      "upper": -1.103
-    },
-    {
-      "team": "Iceland",
-      "team_is": "Ísland",
+      "team": "Spain",
+      "team_is": "Spánn",
       "component": "defence",
       "location": "avg",
       "coverage": 0.8,
-      "median": -2.03,
-      "lower": -3.776,
-      "upper": -0.289
+      "median": 0.66,
+      "lower": -0.854,
+      "upper": 2.251
     },
     {
-      "team": "Iceland",
-      "team_is": "Ísland",
+      "team": "Spain",
+      "team_is": "Spánn",
       "component": "defence",
       "location": "avg",
       "coverage": 0.95,
-      "median": -2.03,
-      "lower": -4.741,
-      "upper": 0.66
+      "median": 0.66,
+      "lower": -1.696,
+      "upper": 3.011
     },
     {
-      "team": "Norway",
-      "team_is": "Noregur",
+      "team": "Turkey",
+      "team_is": "Tyrkland",
       "component": "total",
       "location": "avg",
       "coverage": 0.5,
-      "median": 13.735,
-      "lower": 12.635,
-      "upper": 14.899
+      "median": -8.693,
+      "lower": -10.122,
+      "upper": -7.249
     },
     {
-      "team": "Norway",
-      "team_is": "Noregur",
-      "component": "total",
-      "location": "avg",
-      "coverage": 0.8,
-      "median": 13.735,
-      "lower": 11.632,
-      "upper": 15.952
-    },
-    {
-      "team": "Norway",
-      "team_is": "Noregur",
-      "component": "total",
-      "location": "avg",
-      "coverage": 0.95,
-      "median": 13.735,
-      "lower": 10.4,
-      "upper": 17.065
-    },
-    {
-      "team": "Norway",
-      "team_is": "Noregur",
-      "component": "offence",
-      "location": "avg",
-      "coverage": 0.5,
-      "median": 7.013,
-      "lower": 6.234,
-      "upper": 7.825
-    },
-    {
-      "team": "Norway",
-      "team_is": "Noregur",
-      "component": "offence",
-      "location": "avg",
-      "coverage": 0.8,
-      "median": 7.013,
-      "lower": 5.437,
-      "upper": 8.497
-    },
-    {
-      "team": "Norway",
-      "team_is": "Noregur",
-      "component": "offence",
-      "location": "avg",
-      "coverage": 0.95,
-      "median": 7.013,
-      "lower": 4.631,
-      "upper": 9.323
-    },
-    {
-      "team": "Norway",
-      "team_is": "Noregur",
-      "component": "defence",
-      "location": "avg",
-      "coverage": 0.5,
-      "median": 6.748,
-      "lower": 5.949,
-      "upper": 7.575
-    },
-    {
-      "team": "Norway",
-      "team_is": "Noregur",
-      "component": "defence",
-      "location": "avg",
-      "coverage": 0.8,
-      "median": 6.748,
-      "lower": 5.235,
-      "upper": 8.305
-    },
-    {
-      "team": "Norway",
-      "team_is": "Noregur",
-      "component": "defence",
-      "location": "avg",
-      "coverage": 0.95,
-      "median": 6.748,
-      "lower": 4.4,
-      "upper": 9.103
-    },
-    {
-      "team": "Romania",
-      "team_is": "Rúmenía",
-      "component": "total",
-      "location": "avg",
-      "coverage": 0.5,
-      "median": 3.962,
-      "lower": 2.74,
-      "upper": 5.088
-    },
-    {
-      "team": "Romania",
-      "team_is": "Rúmenía",
+      "team": "Turkey",
+      "team_is": "Tyrkland",
       "component": "total",
       "location": "avg",
       "coverage": 0.8,
-      "median": 3.962,
-      "lower": 1.705,
-      "upper": 6.111
+      "median": -8.693,
+      "lower": -11.46,
+      "upper": -6.027
     },
     {
-      "team": "Romania",
-      "team_is": "Rúmenía",
+      "team": "Turkey",
+      "team_is": "Tyrkland",
       "component": "total",
       "location": "avg",
       "coverage": 0.95,
-      "median": 3.962,
-      "lower": 0.552,
-      "upper": 7.374
+      "median": -8.693,
+      "lower": -12.894,
+      "upper": -4.586
     },
     {
-      "team": "Romania",
-      "team_is": "Rúmenía",
+      "team": "Turkey",
+      "team_is": "Tyrkland",
       "component": "offence",
       "location": "avg",
       "coverage": 0.5,
-      "median": 3.724,
-      "lower": 2.934,
-      "upper": 4.545
+      "median": -3.125,
+      "lower": -4.126,
+      "upper": -2.133
     },
     {
-      "team": "Romania",
-      "team_is": "Rúmenía",
+      "team": "Turkey",
+      "team_is": "Tyrkland",
       "component": "offence",
       "location": "avg",
       "coverage": 0.8,
-      "median": 3.724,
-      "lower": 2.21,
-      "upper": 5.301
+      "median": -3.125,
+      "lower": -4.975,
+      "upper": -1.316
     },
     {
-      "team": "Romania",
-      "team_is": "Rúmenía",
+      "team": "Turkey",
+      "team_is": "Tyrkland",
       "component": "offence",
       "location": "avg",
       "coverage": 0.95,
-      "median": 3.724,
-      "lower": 1.357,
-      "upper": 6.103
+      "median": -3.125,
+      "lower": -5.993,
+      "upper": -0.25
     },
     {
-      "team": "Romania",
-      "team_is": "Rúmenía",
+      "team": "Turkey",
+      "team_is": "Tyrkland",
       "component": "defence",
       "location": "avg",
       "coverage": 0.5,
-      "median": 0.223,
-      "lower": -0.649,
-      "upper": 1.034
+      "median": -5.596,
+      "lower": -6.568,
+      "upper": -4.601
     },
     {
-      "team": "Romania",
-      "team_is": "Rúmenía",
+      "team": "Turkey",
+      "team_is": "Tyrkland",
       "component": "defence",
       "location": "avg",
       "coverage": 0.8,
-      "median": 0.223,
-      "lower": -1.393,
-      "upper": 1.78
+      "median": -5.596,
+      "lower": -7.434,
+      "upper": -3.697
     },
     {
-      "team": "Romania",
-      "team_is": "Rúmenía",
+      "team": "Turkey",
+      "team_is": "Tyrkland",
       "component": "defence",
       "location": "avg",
       "coverage": 0.95,
-      "median": 0.223,
-      "lower": -2.244,
-      "upper": 2.611
+      "median": -5.596,
+      "lower": -8.424,
+      "upper": -2.676
     },
     {
-      "team": "Switzerland",
-      "team_is": "Sviss",
+      "team": "Greece",
+      "team_is": "Grikkland",
       "component": "total",
       "location": "avg",
       "coverage": 0.5,
-      "median": -1.45,
-      "lower": -2.937,
+      "median": -8.665,
+      "lower": -9.83,
+      "upper": -7.515
+    },
+    {
+      "team": "Greece",
+      "team_is": "Grikkland",
+      "component": "total",
+      "location": "avg",
+      "coverage": 0.8,
+      "median": -8.665,
+      "lower": -10.793,
+      "upper": -6.576
+    },
+    {
+      "team": "Greece",
+      "team_is": "Grikkland",
+      "component": "total",
+      "location": "avg",
+      "coverage": 0.95,
+      "median": -8.665,
+      "lower": -11.855,
+      "upper": -5.42
+    },
+    {
+      "team": "Greece",
+      "team_is": "Grikkland",
+      "component": "offence",
+      "location": "avg",
+      "coverage": 0.5,
+      "median": -4.628,
+      "lower": -5.467,
+      "upper": -3.867
+    },
+    {
+      "team": "Greece",
+      "team_is": "Grikkland",
+      "component": "offence",
+      "location": "avg",
+      "coverage": 0.8,
+      "median": -4.628,
+      "lower": -6.196,
+      "upper": -3.209
+    },
+    {
+      "team": "Greece",
+      "team_is": "Grikkland",
+      "component": "offence",
+      "location": "avg",
+      "coverage": 0.95,
+      "median": -4.628,
+      "lower": -7.015,
+      "upper": -2.405
+    },
+    {
+      "team": "Greece",
+      "team_is": "Grikkland",
+      "component": "defence",
+      "location": "avg",
+      "coverage": 0.5,
+      "median": -4.004,
+      "lower": -4.767,
+      "upper": -3.217
+    },
+    {
+      "team": "Greece",
+      "team_is": "Grikkland",
+      "component": "defence",
+      "location": "avg",
+      "coverage": 0.8,
+      "median": -4.004,
+      "lower": -5.459,
+      "upper": -2.501
+    },
+    {
+      "team": "Greece",
+      "team_is": "Grikkland",
+      "component": "defence",
+      "location": "avg",
+      "coverage": 0.95,
+      "median": -4.004,
+      "lower": -6.255,
+      "upper": -1.695
+    },
+    {
+      "team": "Netherlands",
+      "team_is": "Holland",
+      "component": "total",
+      "location": "avg",
+      "coverage": 0.5,
+      "median": 6.28,
+      "lower": 4.91,
+      "upper": 7.568
+    },
+    {
+      "team": "Netherlands",
+      "team_is": "Holland",
+      "component": "total",
+      "location": "avg",
+      "coverage": 0.8,
+      "median": 6.28,
+      "lower": 3.669,
+      "upper": 8.699
+    },
+    {
+      "team": "Netherlands",
+      "team_is": "Holland",
+      "component": "total",
+      "location": "avg",
+      "coverage": 0.95,
+      "median": 6.28,
+      "lower": 2.305,
+      "upper": 10.064
+    },
+    {
+      "team": "Netherlands",
+      "team_is": "Holland",
+      "component": "offence",
+      "location": "avg",
+      "coverage": 0.5,
+      "median": 3.678,
+      "lower": 2.729,
+      "upper": 4.619
+    },
+    {
+      "team": "Netherlands",
+      "team_is": "Holland",
+      "component": "offence",
+      "location": "avg",
+      "coverage": 0.8,
+      "median": 3.678,
+      "lower": 1.953,
+      "upper": 5.446
+    },
+    {
+      "team": "Netherlands",
+      "team_is": "Holland",
+      "component": "offence",
+      "location": "avg",
+      "coverage": 0.95,
+      "median": 3.678,
+      "lower": 0.963,
+      "upper": 6.299
+    },
+    {
+      "team": "Netherlands",
+      "team_is": "Holland",
+      "component": "defence",
+      "location": "avg",
+      "coverage": 0.5,
+      "median": 2.547,
+      "lower": 1.664,
+      "upper": 3.454
+    },
+    {
+      "team": "Netherlands",
+      "team_is": "Holland",
+      "component": "defence",
+      "location": "avg",
+      "coverage": 0.8,
+      "median": 2.547,
+      "lower": 0.858,
+      "upper": 4.244
+    },
+    {
+      "team": "Netherlands",
+      "team_is": "Holland",
+      "component": "defence",
+      "location": "avg",
+      "coverage": 0.95,
+      "median": 2.547,
+      "lower": -0.139,
+      "upper": 5.24
+    },
+    {
+      "team": "Czech Republic",
+      "team_is": "Tékkland",
+      "component": "total",
+      "location": "avg",
+      "coverage": 0.5,
+      "median": -1.982,
+      "lower": -3.16,
+      "upper": -0.794
+    },
+    {
+      "team": "Czech Republic",
+      "team_is": "Tékkland",
+      "component": "total",
+      "location": "avg",
+      "coverage": 0.8,
+      "median": -1.982,
+      "lower": -4.208,
+      "upper": 0.365
+    },
+    {
+      "team": "Czech Republic",
+      "team_is": "Tékkland",
+      "component": "total",
+      "location": "avg",
+      "coverage": 0.95,
+      "median": -1.982,
+      "lower": -5.45,
+      "upper": 1.416
+    },
+    {
+      "team": "Czech Republic",
+      "team_is": "Tékkland",
+      "component": "offence",
+      "location": "avg",
+      "coverage": 0.5,
+      "median": -0.932,
+      "lower": -1.783,
+      "upper": -0.105
+    },
+    {
+      "team": "Czech Republic",
+      "team_is": "Tékkland",
+      "component": "offence",
+      "location": "avg",
+      "coverage": 0.8,
+      "median": -0.932,
+      "lower": -2.509,
+      "upper": 0.679
+    },
+    {
+      "team": "Czech Republic",
+      "team_is": "Tékkland",
+      "component": "offence",
+      "location": "avg",
+      "coverage": 0.95,
+      "median": -0.932,
+      "lower": -3.346,
+      "upper": 1.544
+    },
+    {
+      "team": "Czech Republic",
+      "team_is": "Tékkland",
+      "component": "defence",
+      "location": "avg",
+      "coverage": 0.5,
+      "median": -1.047,
+      "lower": -1.878,
+      "upper": -0.221
+    },
+    {
+      "team": "Czech Republic",
+      "team_is": "Tékkland",
+      "component": "defence",
+      "location": "avg",
+      "coverage": 0.8,
+      "median": -1.047,
+      "lower": -2.639,
+      "upper": 0.576
+    },
+    {
+      "team": "Czech Republic",
+      "team_is": "Tékkland",
+      "component": "defence",
+      "location": "avg",
+      "coverage": 0.95,
+      "median": -1.047,
+      "lower": -3.504,
+      "upper": 1.356
+    },
+    {
+      "team": "Austria",
+      "team_is": "Austurríki",
+      "component": "total",
+      "location": "avg",
+      "coverage": 0.5,
+      "median": -2.809,
+      "lower": -4.109,
+      "upper": -1.551
+    },
+    {
+      "team": "Austria",
+      "team_is": "Austurríki",
+      "component": "total",
+      "location": "avg",
+      "coverage": 0.8,
+      "median": -2.809,
+      "lower": -5.235,
+      "upper": -0.399
+    },
+    {
+      "team": "Austria",
+      "team_is": "Austurríki",
+      "component": "total",
+      "location": "avg",
+      "coverage": 0.95,
+      "median": -2.809,
+      "lower": -6.553,
+      "upper": 0.964
+    },
+    {
+      "team": "Austria",
+      "team_is": "Austurríki",
+      "component": "offence",
+      "location": "avg",
+      "coverage": 0.5,
+      "median": -0.18,
+      "lower": -1.091,
+      "upper": 0.717
+    },
+    {
+      "team": "Austria",
+      "team_is": "Austurríki",
+      "component": "offence",
+      "location": "avg",
+      "coverage": 0.8,
+      "median": -0.18,
+      "lower": -1.892,
+      "upper": 1.495
+    },
+    {
+      "team": "Austria",
+      "team_is": "Austurríki",
+      "component": "offence",
+      "location": "avg",
+      "coverage": 0.95,
+      "median": -0.18,
+      "lower": -2.815,
+      "upper": 2.369
+    },
+    {
+      "team": "Austria",
+      "team_is": "Austurríki",
+      "component": "defence",
+      "location": "avg",
+      "coverage": 0.5,
+      "median": -2.612,
+      "lower": -3.505,
+      "upper": -1.718
+    },
+    {
+      "team": "Austria",
+      "team_is": "Austurríki",
+      "component": "defence",
+      "location": "avg",
+      "coverage": 0.8,
+      "median": -2.612,
+      "lower": -4.319,
+      "upper": -0.927
+    },
+    {
+      "team": "Austria",
+      "team_is": "Austurríki",
+      "component": "defence",
+      "location": "avg",
+      "coverage": 0.95,
+      "median": -2.612,
+      "lower": -5.22,
       "upper": 0.002
     },
     {
-      "team": "Switzerland",
-      "team_is": "Sviss",
-      "component": "total",
-      "location": "avg",
-      "coverage": 0.8,
-      "median": -1.45,
-      "lower": -4.214,
-      "upper": 1.294
-    },
-    {
-      "team": "Switzerland",
-      "team_is": "Sviss",
-      "component": "total",
-      "location": "avg",
-      "coverage": 0.95,
-      "median": -1.45,
-      "lower": -5.563,
-      "upper": 2.643
-    },
-    {
-      "team": "Switzerland",
-      "team_is": "Sviss",
-      "component": "offence",
-      "location": "avg",
-      "coverage": 0.5,
-      "median": -0.953,
-      "lower": -1.985,
-      "upper": 0.05
-    },
-    {
-      "team": "Switzerland",
-      "team_is": "Sviss",
-      "component": "offence",
-      "location": "avg",
-      "coverage": 0.8,
-      "median": -0.953,
-      "lower": -2.875,
-      "upper": 0.927
-    },
-    {
-      "team": "Switzerland",
-      "team_is": "Sviss",
-      "component": "offence",
-      "location": "avg",
-      "coverage": 0.95,
-      "median": -0.953,
-      "lower": -3.815,
-      "upper": 1.936
-    },
-    {
-      "team": "Switzerland",
-      "team_is": "Sviss",
-      "component": "defence",
-      "location": "avg",
-      "coverage": 0.5,
-      "median": -0.512,
-      "lower": -1.526,
-      "upper": 0.498
-    },
-    {
-      "team": "Switzerland",
-      "team_is": "Sviss",
-      "component": "defence",
-      "location": "avg",
-      "coverage": 0.8,
-      "median": -0.512,
-      "lower": -2.341,
-      "upper": 1.421
-    },
-    {
-      "team": "Switzerland",
-      "team_is": "Sviss",
-      "component": "defence",
-      "location": "avg",
-      "coverage": 0.95,
-      "median": -0.512,
-      "lower": -3.406,
-      "upper": 2.407
-    },
-    {
-      "team": "North Macedonia",
-      "team_is": "Norður-Makedónía",
-      "component": "total",
-      "location": "avg",
-      "coverage": 0.5,
-      "median": -13.246,
-      "lower": -14.291,
-      "upper": -12.187
-    },
-    {
-      "team": "North Macedonia",
-      "team_is": "Norður-Makedónía",
-      "component": "total",
-      "location": "avg",
-      "coverage": 0.8,
-      "median": -13.246,
-      "lower": -15.217,
-      "upper": -11.303
-    },
-    {
-      "team": "North Macedonia",
-      "team_is": "Norður-Makedónía",
-      "component": "total",
-      "location": "avg",
-      "coverage": 0.95,
-      "median": -13.246,
-      "lower": -16.221,
-      "upper": -10.179
-    },
-    {
-      "team": "North Macedonia",
-      "team_is": "Norður-Makedónía",
-      "component": "offence",
-      "location": "avg",
-      "coverage": 0.5,
-      "median": -7.862,
-      "lower": -8.631,
-      "upper": -7.137
-    },
-    {
-      "team": "North Macedonia",
-      "team_is": "Norður-Makedónía",
-      "component": "offence",
-      "location": "avg",
-      "coverage": 0.8,
-      "median": -7.862,
-      "lower": -9.304,
-      "upper": -6.516
-    },
-    {
-      "team": "North Macedonia",
-      "team_is": "Norður-Makedónía",
-      "component": "offence",
-      "location": "avg",
-      "coverage": 0.95,
-      "median": -7.862,
-      "lower": -10.08,
-      "upper": -5.836
-    },
-    {
-      "team": "North Macedonia",
-      "team_is": "Norður-Makedónía",
-      "component": "defence",
-      "location": "avg",
-      "coverage": 0.5,
-      "median": -5.359,
-      "lower": -6.113,
-      "upper": -4.603
-    },
-    {
-      "team": "North Macedonia",
-      "team_is": "Norður-Makedónía",
-      "component": "defence",
-      "location": "avg",
-      "coverage": 0.8,
-      "median": -5.359,
-      "lower": -6.754,
-      "upper": -3.943
-    },
-    {
-      "team": "North Macedonia",
-      "team_is": "Norður-Makedónía",
-      "component": "defence",
-      "location": "avg",
-      "coverage": 0.95,
-      "median": -5.359,
-      "lower": -7.547,
-      "upper": -3.251
-    },
-    {
-      "team": "Denmark",
-      "team_is": "Danmörk",
-      "component": "total",
-      "location": "avg",
-      "coverage": 0.5,
-      "median": 9.747,
-      "lower": 8.602,
-      "upper": 10.857
-    },
-    {
-      "team": "Denmark",
-      "team_is": "Danmörk",
-      "component": "total",
-      "location": "avg",
-      "coverage": 0.8,
-      "median": 9.747,
-      "lower": 7.646,
-      "upper": 11.878
-    },
-    {
-      "team": "Denmark",
-      "team_is": "Danmörk",
-      "component": "total",
-      "location": "avg",
-      "coverage": 0.95,
-      "median": 9.747,
-      "lower": 6.721,
-      "upper": 12.944
-    },
-    {
-      "team": "Denmark",
-      "team_is": "Danmörk",
-      "component": "offence",
-      "location": "avg",
-      "coverage": 0.5,
-      "median": 5.103,
-      "lower": 4.319,
-      "upper": 5.954
-    },
-    {
-      "team": "Denmark",
-      "team_is": "Danmörk",
-      "component": "offence",
-      "location": "avg",
-      "coverage": 0.8,
-      "median": 5.103,
-      "lower": 3.597,
-      "upper": 6.699
-    },
-    {
-      "team": "Denmark",
-      "team_is": "Danmörk",
-      "component": "offence",
-      "location": "avg",
-      "coverage": 0.95,
-      "median": 5.103,
-      "lower": 2.789,
-      "upper": 7.456
-    },
-    {
-      "team": "Denmark",
-      "team_is": "Danmörk",
-      "component": "defence",
-      "location": "avg",
-      "coverage": 0.5,
-      "median": 4.639,
-      "lower": 3.801,
-      "upper": 5.406
-    },
-    {
-      "team": "Denmark",
-      "team_is": "Danmörk",
-      "component": "defence",
-      "location": "avg",
-      "coverage": 0.8,
-      "median": 4.639,
-      "lower": 3.141,
-      "upper": 6.123
-    },
-    {
-      "team": "Denmark",
-      "team_is": "Danmörk",
-      "component": "defence",
-      "location": "avg",
-      "coverage": 0.95,
-      "median": 4.639,
-      "lower": 2.358,
-      "upper": 6.882
-    },
-    {
-      "team": "Spain",
-      "team_is": "Spánn",
-      "component": "total",
-      "location": "avg",
-      "coverage": 0.5,
-      "median": 1.76,
-      "lower": 0.579,
-      "upper": 2.913
-    },
-    {
-      "team": "Spain",
-      "team_is": "Spánn",
-      "component": "total",
-      "location": "avg",
-      "coverage": 0.8,
-      "median": 1.76,
-      "lower": -0.398,
-      "upper": 3.968
-    },
-    {
-      "team": "Spain",
-      "team_is": "Spánn",
-      "component": "total",
-      "location": "avg",
-      "coverage": 0.95,
-      "median": 1.76,
-      "lower": -1.691,
-      "upper": 5.192
-    },
-    {
-      "team": "Spain",
-      "team_is": "Spánn",
-      "component": "offence",
-      "location": "avg",
-      "coverage": 0.5,
-      "median": 1.002,
-      "lower": 0.169,
-      "upper": 1.859
-    },
-    {
-      "team": "Spain",
-      "team_is": "Spánn",
-      "component": "offence",
-      "location": "avg",
-      "coverage": 0.8,
-      "median": 1.002,
-      "lower": -0.582,
-      "upper": 2.594
-    },
-    {
-      "team": "Spain",
-      "team_is": "Spánn",
-      "component": "offence",
-      "location": "avg",
-      "coverage": 0.95,
-      "median": 1.002,
-      "lower": -1.422,
-      "upper": 3.415
-    },
-    {
-      "team": "Spain",
-      "team_is": "Spánn",
-      "component": "defence",
-      "location": "avg",
-      "coverage": 0.5,
-      "median": 0.768,
-      "lower": -0.065,
-      "upper": 1.572
-    },
-    {
-      "team": "Spain",
-      "team_is": "Spánn",
-      "component": "defence",
-      "location": "avg",
-      "coverage": 0.8,
-      "median": 0.768,
-      "lower": -0.819,
-      "upper": 2.311
-    },
-    {
-      "team": "Spain",
-      "team_is": "Spánn",
-      "component": "defence",
-      "location": "avg",
-      "coverage": 0.95,
-      "median": 0.768,
-      "lower": -1.678,
-      "upper": 3.157
-    },
-    {
-      "team": "Turkey",
-      "team_is": "Tyrkland",
-      "component": "total",
-      "location": "avg",
-      "coverage": 0.5,
-      "median": -8.697,
-      "lower": -10.13,
-      "upper": -7.238
-    },
-    {
-      "team": "Turkey",
-      "team_is": "Tyrkland",
-      "component": "total",
-      "location": "avg",
-      "coverage": 0.8,
-      "median": -8.697,
-      "lower": -11.476,
-      "upper": -5.97
-    },
-    {
-      "team": "Turkey",
-      "team_is": "Tyrkland",
-      "component": "total",
-      "location": "avg",
-      "coverage": 0.95,
-      "median": -8.697,
-      "lower": -13.002,
-      "upper": -4.592
-    },
-    {
-      "team": "Turkey",
-      "team_is": "Tyrkland",
-      "component": "offence",
-      "location": "avg",
-      "coverage": 0.5,
-      "median": -3.111,
-      "lower": -4.144,
-      "upper": -2.162
-    },
-    {
-      "team": "Turkey",
-      "team_is": "Tyrkland",
-      "component": "offence",
-      "location": "avg",
-      "coverage": 0.8,
-      "median": -3.111,
-      "lower": -5.11,
-      "upper": -1.313
-    },
-    {
-      "team": "Turkey",
-      "team_is": "Tyrkland",
-      "component": "offence",
-      "location": "avg",
-      "coverage": 0.95,
-      "median": -3.111,
-      "lower": -6.118,
-      "upper": -0.37
-    },
-    {
-      "team": "Turkey",
-      "team_is": "Tyrkland",
-      "component": "defence",
-      "location": "avg",
-      "coverage": 0.5,
-      "median": -5.541,
-      "lower": -6.566,
-      "upper": -4.546
-    },
-    {
-      "team": "Turkey",
-      "team_is": "Tyrkland",
-      "component": "defence",
-      "location": "avg",
-      "coverage": 0.8,
-      "median": -5.541,
-      "lower": -7.46,
-      "upper": -3.651
-    },
-    {
-      "team": "Turkey",
-      "team_is": "Tyrkland",
-      "component": "defence",
-      "location": "avg",
-      "coverage": 0.95,
-      "median": -5.541,
-      "lower": -8.401,
-      "upper": -2.496
-    },
-    {
-      "team": "Greece",
-      "team_is": "Grikkland",
-      "component": "total",
-      "location": "avg",
-      "coverage": 0.5,
-      "median": -8.751,
-      "lower": -9.894,
-      "upper": -7.651
-    },
-    {
-      "team": "Greece",
-      "team_is": "Grikkland",
-      "component": "total",
-      "location": "avg",
-      "coverage": 0.8,
-      "median": -8.751,
-      "lower": -10.94,
-      "upper": -6.624
-    },
-    {
-      "team": "Greece",
-      "team_is": "Grikkland",
-      "component": "total",
-      "location": "avg",
-      "coverage": 0.95,
-      "median": -8.751,
-      "lower": -11.94,
-      "upper": -5.622
-    },
-    {
-      "team": "Greece",
-      "team_is": "Grikkland",
-      "component": "offence",
-      "location": "avg",
-      "coverage": 0.5,
-      "median": -4.688,
-      "lower": -5.49,
-      "upper": -3.928
-    },
-    {
-      "team": "Greece",
-      "team_is": "Grikkland",
-      "component": "offence",
-      "location": "avg",
-      "coverage": 0.8,
-      "median": -4.688,
-      "lower": -6.206,
-      "upper": -3.256
-    },
-    {
-      "team": "Greece",
-      "team_is": "Grikkland",
-      "component": "offence",
-      "location": "avg",
-      "coverage": 0.95,
-      "median": -4.688,
-      "lower": -7.009,
-      "upper": -2.502
-    },
-    {
-      "team": "Greece",
-      "team_is": "Grikkland",
-      "component": "defence",
-      "location": "avg",
-      "coverage": 0.5,
-      "median": -4.02,
-      "lower": -4.812,
-      "upper": -3.254
-    },
-    {
-      "team": "Greece",
-      "team_is": "Grikkland",
-      "component": "defence",
-      "location": "avg",
-      "coverage": 0.8,
-      "median": -4.02,
-      "lower": -5.526,
-      "upper": -2.546
-    },
-    {
-      "team": "Greece",
-      "team_is": "Grikkland",
-      "component": "defence",
-      "location": "avg",
-      "coverage": 0.95,
-      "median": -4.02,
-      "lower": -6.342,
-      "upper": -1.815
-    },
-    {
-      "team": "Netherlands",
-      "team_is": "Holland",
-      "component": "total",
-      "location": "avg",
-      "coverage": 0.5,
-      "median": 6.199,
-      "lower": 4.859,
-      "upper": 7.493
-    },
-    {
-      "team": "Netherlands",
-      "team_is": "Holland",
-      "component": "total",
-      "location": "avg",
-      "coverage": 0.8,
-      "median": 6.199,
-      "lower": 3.603,
-      "upper": 8.712
-    },
-    {
-      "team": "Netherlands",
-      "team_is": "Holland",
-      "component": "total",
-      "location": "avg",
-      "coverage": 0.95,
-      "median": 6.199,
-      "lower": 2.294,
-      "upper": 10.073
-    },
-    {
-      "team": "Netherlands",
-      "team_is": "Holland",
-      "component": "offence",
-      "location": "avg",
-      "coverage": 0.5,
-      "median": 3.567,
-      "lower": 2.672,
-      "upper": 4.483
-    },
-    {
-      "team": "Netherlands",
-      "team_is": "Holland",
-      "component": "offence",
-      "location": "avg",
-      "coverage": 0.8,
-      "median": 3.567,
-      "lower": 1.865,
-      "upper": 5.316
-    },
-    {
-      "team": "Netherlands",
-      "team_is": "Holland",
-      "component": "offence",
-      "location": "avg",
-      "coverage": 0.95,
-      "median": 3.567,
-      "lower": 0.936,
-      "upper": 6.225
-    },
-    {
-      "team": "Netherlands",
-      "team_is": "Holland",
-      "component": "defence",
-      "location": "avg",
-      "coverage": 0.5,
-      "median": 2.609,
-      "lower": 1.707,
-      "upper": 3.518
-    },
-    {
-      "team": "Netherlands",
-      "team_is": "Holland",
-      "component": "defence",
-      "location": "avg",
-      "coverage": 0.8,
-      "median": 2.609,
-      "lower": 0.859,
-      "upper": 4.363
-    },
-    {
-      "team": "Netherlands",
-      "team_is": "Holland",
-      "component": "defence",
-      "location": "avg",
-      "coverage": 0.95,
-      "median": 2.609,
-      "lower": -0.062,
-      "upper": 5.217
-    },
-    {
-      "team": "Czech Republic",
-      "team_is": "Tékkland",
-      "component": "total",
-      "location": "avg",
-      "coverage": 0.5,
-      "median": -1.941,
-      "lower": -3.134,
-      "upper": -0.751
-    },
-    {
-      "team": "Czech Republic",
-      "team_is": "Tékkland",
-      "component": "total",
-      "location": "avg",
-      "coverage": 0.8,
-      "median": -1.941,
-      "lower": -4.147,
-      "upper": 0.394
-    },
-    {
-      "team": "Czech Republic",
-      "team_is": "Tékkland",
-      "component": "total",
-      "location": "avg",
-      "coverage": 0.95,
-      "median": -1.941,
-      "lower": -5.343,
-      "upper": 1.457
-    },
-    {
-      "team": "Czech Republic",
-      "team_is": "Tékkland",
-      "component": "offence",
-      "location": "avg",
-      "coverage": 0.5,
-      "median": -0.915,
-      "lower": -1.757,
-      "upper": -0.057
-    },
-    {
-      "team": "Czech Republic",
-      "team_is": "Tékkland",
-      "component": "offence",
-      "location": "avg",
-      "coverage": 0.8,
-      "median": -0.915,
-      "lower": -2.501,
-      "upper": 0.724
-    },
-    {
-      "team": "Czech Republic",
-      "team_is": "Tékkland",
-      "component": "offence",
-      "location": "avg",
-      "coverage": 0.95,
-      "median": -0.915,
-      "lower": -3.381,
-      "upper": 1.476
-    },
-    {
-      "team": "Czech Republic",
-      "team_is": "Tékkland",
-      "component": "defence",
-      "location": "avg",
-      "coverage": 0.5,
-      "median": -1.013,
-      "lower": -1.853,
-      "upper": -0.214
-    },
-    {
-      "team": "Czech Republic",
-      "team_is": "Tékkland",
-      "component": "defence",
-      "location": "avg",
-      "coverage": 0.8,
-      "median": -1.013,
-      "lower": -2.574,
-      "upper": 0.584
-    },
-    {
-      "team": "Czech Republic",
-      "team_is": "Tékkland",
-      "component": "defence",
-      "location": "avg",
-      "coverage": 0.95,
-      "median": -1.013,
-      "lower": -3.313,
-      "upper": 1.393
-    },
-    {
-      "team": "Austria",
-      "team_is": "Austurríki",
-      "component": "total",
-      "location": "avg",
-      "coverage": 0.5,
-      "median": -3.104,
-      "lower": -4.488,
-      "upper": -1.785
-    },
-    {
-      "team": "Austria",
-      "team_is": "Austurríki",
-      "component": "total",
-      "location": "avg",
-      "coverage": 0.8,
-      "median": -3.104,
-      "lower": -5.709,
-      "upper": -0.588
-    },
-    {
-      "team": "Austria",
-      "team_is": "Austurríki",
-      "component": "total",
-      "location": "avg",
-      "coverage": 0.95,
-      "median": -3.104,
-      "lower": -7.052,
-      "upper": 0.858
-    },
-    {
-      "team": "Austria",
-      "team_is": "Austurríki",
-      "component": "offence",
-      "location": "avg",
-      "coverage": 0.5,
-      "median": -0.228,
-      "lower": -1.138,
-      "upper": 0.689
-    },
-    {
-      "team": "Austria",
-      "team_is": "Austurríki",
-      "component": "offence",
-      "location": "avg",
-      "coverage": 0.8,
-      "median": -0.228,
-      "lower": -2.014,
-      "upper": 1.559
-    },
-    {
-      "team": "Austria",
-      "team_is": "Austurríki",
-      "component": "offence",
-      "location": "avg",
-      "coverage": 0.95,
-      "median": -0.228,
-      "lower": -2.874,
-      "upper": 2.424
-    },
-    {
-      "team": "Austria",
-      "team_is": "Austurríki",
-      "component": "defence",
-      "location": "avg",
-      "coverage": 0.5,
-      "median": -2.888,
-      "lower": -3.867,
-      "upper": -1.941
-    },
-    {
-      "team": "Austria",
-      "team_is": "Austurríki",
-      "component": "defence",
-      "location": "avg",
-      "coverage": 0.8,
-      "median": -2.888,
-      "lower": -4.727,
-      "upper": -1.084
-    },
-    {
-      "team": "Austria",
-      "team_is": "Austurríki",
-      "component": "defence",
-      "location": "avg",
-      "coverage": 0.95,
-      "median": -2.888,
-      "lower": -5.76,
-      "upper": -0.031
-    },
-    {
       "team": "Croatia",
       "team_is": "Króatía",
       "component": "total",
       "location": "avg",
       "coverage": 0.5,
-      "median": -1.665,
-      "lower": -2.833,
-      "upper": -0.467
+      "median": -1.647,
+      "lower": -2.774,
+      "upper": -0.514
     },
     {
       "team": "Croatia",
@@ -1587,9 +1587,9 @@
       "component": "total",
       "location": "avg",
       "coverage": 0.8,
-      "median": -1.665,
-      "lower": -3.877,
-      "upper": 0.554
+      "median": -1.647,
+      "lower": -3.739,
+      "upper": 0.446
     },
     {
       "team": "Croatia",
@@ -1597,9 +1597,9 @@
       "component": "total",
       "location": "avg",
       "coverage": 0.95,
-      "median": -1.665,
-      "lower": -5.118,
-      "upper": 1.818
+      "median": -1.647,
+      "lower": -4.929,
+      "upper": 1.643
     },
     {
       "team": "Croatia",
@@ -1607,9 +1607,9 @@
       "component": "offence",
       "location": "avg",
       "coverage": 0.5,
-      "median": -2.669,
-      "lower": -3.503,
-      "upper": -1.804
+      "median": -2.773,
+      "lower": -3.544,
+      "upper": -1.94
     },
     {
       "team": "Croatia",
@@ -1617,9 +1617,9 @@
       "component": "offence",
       "location": "avg",
       "coverage": 0.8,
-      "median": -2.669,
-      "lower": -4.226,
-      "upper": -1
+      "median": -2.773,
+      "lower": -4.292,
+      "upper": -1.256
     },
     {
       "team": "Croatia",
@@ -1627,9 +1627,9 @@
       "component": "offence",
       "location": "avg",
       "coverage": 0.95,
-      "median": -2.669,
-      "lower": -5.055,
-      "upper": -0.167
+      "median": -2.773,
+      "lower": -5.138,
+      "upper": -0.409
     },
     {
       "team": "Croatia",
@@ -1637,9 +1637,9 @@
       "component": "defence",
       "location": "avg",
       "coverage": 0.5,
-      "median": 0.989,
-      "lower": 0.187,
-      "upper": 1.811
+      "median": 1.146,
+      "lower": 0.309,
+      "upper": 1.934
     },
     {
       "team": "Croatia",
@@ -1647,9 +1647,9 @@
       "component": "defence",
       "location": "avg",
       "coverage": 0.8,
-      "median": 0.989,
-      "lower": -0.602,
-      "upper": 2.565
+      "median": 1.146,
+      "lower": -0.388,
+      "upper": 2.625
     },
     {
       "team": "Croatia",
@@ -1657,9 +1657,9 @@
       "component": "defence",
       "location": "avg",
       "coverage": 0.95,
-      "median": 0.989,
-      "lower": -1.352,
-      "upper": 3.426
+      "median": 1.146,
+      "lower": -1.201,
+      "upper": 3.394
     },
     {
       "team": "France",
@@ -1667,9 +1667,9 @@
       "component": "total",
       "location": "avg",
       "coverage": 0.5,
-      "median": 8.715,
-      "lower": 7.461,
-      "upper": 9.975
+      "median": 8.665,
+      "lower": 7.474,
+      "upper": 9.934
     },
     {
       "team": "France",
@@ -1677,9 +1677,9 @@
       "component": "total",
       "location": "avg",
       "coverage": 0.8,
-      "median": 8.715,
-      "lower": 6.429,
-      "upper": 11.021
+      "median": 8.665,
+      "lower": 6.373,
+      "upper": 10.959
     },
     {
       "team": "France",
@@ -1687,9 +1687,9 @@
       "component": "total",
       "location": "avg",
       "coverage": 0.95,
-      "median": 8.715,
-      "lower": 5.228,
-      "upper": 12.266
+      "median": 8.665,
+      "lower": 5.193,
+      "upper": 12.279
     },
     {
       "team": "France",
@@ -1697,9 +1697,9 @@
       "component": "offence",
       "location": "avg",
       "coverage": 0.5,
-      "median": 3.498,
-      "lower": 2.643,
-      "upper": 4.374
+      "median": 3.488,
+      "lower": 2.635,
+      "upper": 4.349
     },
     {
       "team": "France",
@@ -1707,9 +1707,9 @@
       "component": "offence",
       "location": "avg",
       "coverage": 0.8,
-      "median": 3.498,
-      "lower": 1.868,
-      "upper": 5.167
+      "median": 3.488,
+      "lower": 1.905,
+      "upper": 5.121
     },
     {
       "team": "France",
@@ -1717,9 +1717,9 @@
       "component": "offence",
       "location": "avg",
       "coverage": 0.95,
-      "median": 3.498,
-      "lower": 1.029,
-      "upper": 5.969
+      "median": 3.488,
+      "lower": 1.017,
+      "upper": 6.06
     },
     {
       "team": "France",
@@ -1727,9 +1727,9 @@
       "component": "defence",
       "location": "avg",
       "coverage": 0.5,
-      "median": 5.218,
-      "lower": 4.338,
-      "upper": 6.07
+      "median": 5.208,
+      "lower": 4.321,
+      "upper": 6.05
     },
     {
       "team": "France",
@@ -1737,9 +1737,9 @@
       "component": "defence",
       "location": "avg",
       "coverage": 0.8,
-      "median": 5.218,
-      "lower": 3.603,
-      "upper": 6.861
+      "median": 5.208,
+      "lower": 3.585,
+      "upper": 6.836
     },
     {
       "team": "France",
@@ -1747,9 +1747,9 @@
       "component": "defence",
       "location": "avg",
       "coverage": 0.95,
-      "median": 5.218,
-      "lower": 2.682,
-      "upper": 7.778
+      "median": 5.208,
+      "lower": 2.802,
+      "upper": 7.763
     },
     {
       "team": "Poland",
@@ -1757,9 +1757,9 @@
       "component": "total",
       "location": "avg",
       "coverage": 0.5,
-      "median": -0.216,
-      "lower": -1.365,
-      "upper": 0.976
+      "median": -0.24,
+      "lower": -1.389,
+      "upper": 0.967
     },
     {
       "team": "Poland",
@@ -1767,9 +1767,9 @@
       "component": "total",
       "location": "avg",
       "coverage": 0.8,
-      "median": -0.216,
-      "lower": -2.435,
-      "upper": 2.005
+      "median": -0.24,
+      "lower": -2.441,
+      "upper": 2.008
     },
     {
       "team": "Poland",
@@ -1777,9 +1777,9 @@
       "component": "total",
       "location": "avg",
       "coverage": 0.95,
-      "median": -0.216,
-      "lower": -3.697,
-      "upper": 3.134
+      "median": -0.24,
+      "lower": -3.696,
+      "upper": 3.117
     },
     {
       "team": "Poland",
@@ -1787,9 +1787,9 @@
       "component": "offence",
       "location": "avg",
       "coverage": 0.5,
-      "median": 0.328,
-      "lower": -0.482,
-      "upper": 1.163
+      "median": 0.366,
+      "lower": -0.48,
+      "upper": 1.218
     },
     {
       "team": "Poland",
@@ -1797,9 +1797,9 @@
       "component": "offence",
       "location": "avg",
       "coverage": 0.8,
-      "median": 0.328,
-      "lower": -1.238,
-      "upper": 1.946
+      "median": 0.366,
+      "lower": -1.2,
+      "upper": 1.979
     },
     {
       "team": "Poland",
@@ -1807,9 +1807,9 @@
       "component": "offence",
       "location": "avg",
       "coverage": 0.95,
-      "median": 0.328,
-      "lower": -2.018,
-      "upper": 2.764
+      "median": 0.366,
+      "lower": -1.986,
+      "upper": 2.767
     },
     {
       "team": "Poland",
@@ -1817,9 +1817,9 @@
       "component": "defence",
       "location": "avg",
       "coverage": 0.5,
-      "median": -0.544,
-      "lower": -1.374,
-      "upper": 0.277
+      "median": -0.593,
+      "lower": -1.432,
+      "upper": 0.231
     },
     {
       "team": "Poland",
@@ -1827,9 +1827,9 @@
       "component": "defence",
       "location": "avg",
       "coverage": 0.8,
-      "median": -0.544,
-      "lower": -2.124,
-      "upper": 1.026
+      "median": -0.593,
+      "lower": -2.16,
+      "upper": 1.016
     },
     {
       "team": "Poland",
@@ -1837,9 +1837,9 @@
       "component": "defence",
       "location": "avg",
       "coverage": 0.95,
-      "median": -0.544,
-      "lower": -2.954,
-      "upper": 1.862
+      "median": -0.593,
+      "lower": -2.934,
+      "upper": 1.767
     },
     {
       "team": "Faroe Islands",
@@ -1847,9 +1847,9 @@
       "component": "total",
       "location": "avg",
       "coverage": 0.5,
-      "median": -2.2,
-      "lower": -3.655,
-      "upper": -0.847
+      "median": -2.147,
+      "lower": -3.593,
+      "upper": -0.815
     },
     {
       "team": "Faroe Islands",
@@ -1857,9 +1857,9 @@
       "component": "total",
       "location": "avg",
       "coverage": 0.8,
-      "median": -2.2,
-      "lower": -4.884,
-      "upper": 0.383
+      "median": -2.147,
+      "lower": -4.857,
+      "upper": 0.422
     },
     {
       "team": "Faroe Islands",
@@ -1867,9 +1867,9 @@
       "component": "total",
       "location": "avg",
       "coverage": 0.95,
-      "median": -2.2,
-      "lower": -6.167,
-      "upper": 1.766
+      "median": -2.147,
+      "lower": -6.213,
+      "upper": 1.83
     },
     {
       "team": "Faroe Islands",
@@ -1877,9 +1877,9 @@
       "component": "offence",
       "location": "avg",
       "coverage": 0.5,
-      "median": -0.887,
-      "lower": -1.849,
-      "upper": 0.079
+      "median": -0.853,
+      "lower": -1.816,
+      "upper": 0.075
     },
     {
       "team": "Faroe Islands",
@@ -1887,9 +1887,9 @@
       "component": "offence",
       "location": "avg",
       "coverage": 0.8,
-      "median": -0.887,
-      "lower": -2.744,
-      "upper": 0.956
+      "median": -0.853,
+      "lower": -2.712,
+      "upper": 0.93
     },
     {
       "team": "Faroe Islands",
@@ -1897,9 +1897,9 @@
       "component": "offence",
       "location": "avg",
       "coverage": 0.95,
-      "median": -0.887,
-      "lower": -3.71,
-      "upper": 1.945
+      "median": -0.853,
+      "lower": -3.688,
+      "upper": 1.882
     },
     {
       "team": "Faroe Islands",
@@ -1907,9 +1907,9 @@
       "component": "defence",
       "location": "avg",
       "coverage": 0.5,
-      "median": -1.357,
-      "lower": -2.292,
-      "upper": -0.361
+      "median": -1.355,
+      "lower": -2.282,
+      "upper": -0.329
     },
     {
       "team": "Faroe Islands",
@@ -1917,9 +1917,9 @@
       "component": "defence",
       "location": "avg",
       "coverage": 0.8,
-      "median": -1.357,
-      "lower": -3.149,
-      "upper": 0.521
+      "median": -1.355,
+      "lower": -3.154,
+      "upper": 0.585
     },
     {
       "team": "Faroe Islands",
@@ -1927,9 +1927,9 @@
       "component": "defence",
       "location": "avg",
       "coverage": 0.95,
-      "median": -1.357,
-      "lower": -4.142,
-      "upper": 1.449
+      "median": -1.355,
+      "lower": -4.083,
+      "upper": 1.536
     },
     {
       "team": "Ukraine",
@@ -1937,9 +1937,9 @@
       "component": "total",
       "location": "avg",
       "coverage": 0.5,
-      "median": -8.014,
-      "lower": -9.832,
-      "upper": -6.246
+      "median": -7.978,
+      "lower": -9.709,
+      "upper": -6.019
     },
     {
       "team": "Ukraine",
@@ -1947,9 +1947,9 @@
       "component": "total",
       "location": "avg",
       "coverage": 0.8,
-      "median": -8.014,
-      "lower": -11.368,
-      "upper": -4.708
+      "median": -7.978,
+      "lower": -11.339,
+      "upper": -4.456
     },
     {
       "team": "Ukraine",
@@ -1957,9 +1957,9 @@
       "component": "total",
       "location": "avg",
       "coverage": 0.95,
-      "median": -8.014,
-      "lower": -13.343,
-      "upper": -3.142
+      "median": -7.978,
+      "lower": -13.195,
+      "upper": -2.775
     },
     {
       "team": "Ukraine",
@@ -1967,9 +1967,9 @@
       "component": "offence",
       "location": "avg",
       "coverage": 0.5,
-      "median": -4.761,
-      "lower": -5.942,
-      "upper": -3.564
+      "median": -4.559,
+      "lower": -5.738,
+      "upper": -3.325
     },
     {
       "team": "Ukraine",
@@ -1977,9 +1977,9 @@
       "component": "offence",
       "location": "avg",
       "coverage": 0.8,
-      "median": -4.761,
-      "lower": -7.05,
-      "upper": -2.478
+      "median": -4.559,
+      "lower": -6.778,
+      "upper": -2.251
     },
     {
       "team": "Ukraine",
@@ -1987,9 +1987,9 @@
       "component": "offence",
       "location": "avg",
       "coverage": 0.95,
-      "median": -4.761,
-      "lower": -8.228,
-      "upper": -1.359
+      "median": -4.559,
+      "lower": -7.969,
+      "upper": -1.017
     },
     {
       "team": "Ukraine",
@@ -1997,9 +1997,9 @@
       "component": "defence",
       "location": "avg",
       "coverage": 0.5,
-      "median": -3.285,
-      "lower": -4.451,
-      "upper": -2.119
+      "median": -3.403,
+      "lower": -4.582,
+      "upper": -2.176
     },
     {
       "team": "Ukraine",
@@ -2007,9 +2007,9 @@
       "component": "defence",
       "location": "avg",
       "coverage": 0.8,
-      "median": -3.285,
-      "lower": -5.462,
-      "upper": -1.124
+      "median": -3.403,
+      "lower": -5.615,
+      "upper": -1.13
     },
     {
       "team": "Ukraine",
@@ -2017,9 +2017,9 @@
       "component": "defence",
       "location": "avg",
       "coverage": 0.95,
-      "median": -3.285,
-      "lower": -6.58,
-      "upper": 0.094
+      "median": -3.403,
+      "lower": -6.86,
+      "upper": 0.035
     },
     {
       "team": "Sweden",
@@ -2027,9 +2027,9 @@
       "component": "total",
       "location": "avg",
       "coverage": 0.5,
-      "median": 4.839,
-      "lower": 3.625,
-      "upper": 6.131
+      "median": 4.6,
+      "lower": 3.417,
+      "upper": 5.787
     },
     {
       "team": "Sweden",
@@ -2037,9 +2037,9 @@
       "component": "total",
       "location": "avg",
       "coverage": 0.8,
-      "median": 4.839,
-      "lower": 2.459,
-      "upper": 7.342
+      "median": 4.6,
+      "lower": 2.303,
+      "upper": 6.883
     },
     {
       "team": "Sweden",
@@ -2047,9 +2047,9 @@
       "component": "total",
       "location": "avg",
       "coverage": 0.95,
-      "median": 4.839,
-      "lower": 1.103,
-      "upper": 8.48
+      "median": 4.6,
+      "lower": 1.049,
+      "upper": 8.068
     },
     {
       "team": "Sweden",
@@ -2057,9 +2057,9 @@
       "component": "offence",
       "location": "avg",
       "coverage": 0.5,
-      "median": 2.902,
-      "lower": 2.021,
-      "upper": 3.813
+      "median": 2.704,
+      "lower": 1.824,
+      "upper": 3.56
     },
     {
       "team": "Sweden",
@@ -2067,9 +2067,9 @@
       "component": "offence",
       "location": "avg",
       "coverage": 0.8,
-      "median": 2.902,
-      "lower": 1.259,
-      "upper": 4.579
+      "median": 2.704,
+      "lower": 1.076,
+      "upper": 4.31
     },
     {
       "team": "Sweden",
@@ -2077,9 +2077,9 @@
       "component": "offence",
       "location": "avg",
       "coverage": 0.95,
-      "median": 2.902,
-      "lower": 0.311,
-      "upper": 5.503
+      "median": 2.704,
+      "lower": 0.279,
+      "upper": 5.17
     },
     {
       "team": "Sweden",
@@ -2087,9 +2087,9 @@
       "component": "defence",
       "location": "avg",
       "coverage": 0.5,
-      "median": 1.963,
-      "lower": 1.073,
-      "upper": 2.829
+      "median": 1.922,
+      "lower": 1.056,
+      "upper": 2.718
     },
     {
       "team": "Sweden",
@@ -2097,9 +2097,9 @@
       "component": "defence",
       "location": "avg",
       "coverage": 0.8,
-      "median": 1.963,
-      "lower": 0.266,
-      "upper": 3.669
+      "median": 1.922,
+      "lower": 0.282,
+      "upper": 3.481
     },
     {
       "team": "Sweden",
@@ -2107,9 +2107,9 @@
       "component": "defence",
       "location": "avg",
       "coverage": 0.95,
-      "median": 1.963,
-      "lower": -0.741,
-      "upper": 4.482
+      "median": 1.922,
+      "lower": -0.62,
+      "upper": 4.336
     },
     {
       "team": "Germany",
@@ -2117,9 +2117,9 @@
       "component": "total",
       "location": "avg",
       "coverage": 0.5,
-      "median": 7.037,
-      "lower": 5.841,
-      "upper": 8.203
+      "median": 7.37,
+      "lower": 6.236,
+      "upper": 8.509
     },
     {
       "team": "Germany",
@@ -2127,9 +2127,9 @@
       "component": "total",
       "location": "avg",
       "coverage": 0.8,
-      "median": 7.037,
-      "lower": 4.725,
-      "upper": 9.369
+      "median": 7.37,
+      "lower": 5.148,
+      "upper": 9.607
     },
     {
       "team": "Germany",
@@ -2137,9 +2137,9 @@
       "component": "total",
       "location": "avg",
       "coverage": 0.95,
-      "median": 7.037,
-      "lower": 3.553,
-      "upper": 10.726
+      "median": 7.37,
+      "lower": 4.06,
+      "upper": 10.748
     },
     {
       "team": "Germany",
@@ -2147,9 +2147,9 @@
       "component": "offence",
       "location": "avg",
       "coverage": 0.5,
-      "median": 3.368,
-      "lower": 2.526,
-      "upper": 4.246
+      "median": 3.399,
+      "lower": 2.552,
+      "upper": 4.216
     },
     {
       "team": "Germany",
@@ -2157,9 +2157,9 @@
       "component": "offence",
       "location": "avg",
       "coverage": 0.8,
-      "median": 3.368,
-      "lower": 1.804,
-      "upper": 5.038
+      "median": 3.399,
+      "lower": 1.792,
+      "upper": 4.939
     },
     {
       "team": "Germany",
@@ -2167,9 +2167,9 @@
       "component": "offence",
       "location": "avg",
       "coverage": 0.95,
-      "median": 3.368,
-      "lower": 0.864,
-      "upper": 5.867
+      "median": 3.399,
+      "lower": 0.978,
+      "upper": 5.798
     },
     {
       "team": "Germany",
@@ -2177,9 +2177,9 @@
       "component": "defence",
       "location": "avg",
       "coverage": 0.5,
-      "median": 3.642,
-      "lower": 2.772,
-      "upper": 4.504
+      "median": 3.977,
+      "lower": 3.151,
+      "upper": 4.845
     },
     {
       "team": "Germany",
@@ -2187,9 +2187,9 @@
       "component": "defence",
       "location": "avg",
       "coverage": 0.8,
-      "median": 3.642,
-      "lower": 2.027,
-      "upper": 5.318
+      "median": 3.977,
+      "lower": 2.416,
+      "upper": 5.615
     },
     {
       "team": "Germany",
@@ -2197,9 +2197,9 @@
       "component": "defence",
       "location": "avg",
       "coverage": 0.95,
-      "median": 3.642,
-      "lower": 1.151,
-      "upper": 6.121
+      "median": 3.977,
+      "lower": 1.569,
+      "upper": 6.404
     },
     {
       "team": "Slovakia",
@@ -2207,9 +2207,9 @@
       "component": "total",
       "location": "avg",
       "coverage": 0.5,
-      "median": -6.305,
-      "lower": -7.708,
-      "upper": -4.896
+      "median": -6.33,
+      "lower": -7.776,
+      "upper": -4.89
     },
     {
       "team": "Slovakia",
@@ -2217,9 +2217,9 @@
       "component": "total",
       "location": "avg",
       "coverage": 0.8,
-      "median": -6.305,
-      "lower": -9.053,
-      "upper": -3.592
+      "median": -6.33,
+      "lower": -8.995,
+      "upper": -3.6
     },
     {
       "team": "Slovakia",
@@ -2227,9 +2227,9 @@
       "component": "total",
       "location": "avg",
       "coverage": 0.95,
-      "median": -6.305,
-      "lower": -10.488,
-      "upper": -2.225
+      "median": -6.33,
+      "lower": -10.59,
+      "upper": -2.148
     },
     {
       "team": "Slovakia",
@@ -2237,9 +2237,9 @@
       "component": "offence",
       "location": "avg",
       "coverage": 0.5,
-      "median": -3.778,
-      "lower": -4.686,
-      "upper": -2.792
+      "median": -3.761,
+      "lower": -4.747,
+      "upper": -2.777
     },
     {
       "team": "Slovakia",
@@ -2247,9 +2247,9 @@
       "component": "offence",
       "location": "avg",
       "coverage": 0.8,
-      "median": -3.778,
-      "lower": -5.613,
-      "upper": -1.88
+      "median": -3.761,
+      "lower": -5.616,
+      "upper": -1.856
     },
     {
       "team": "Slovakia",
@@ -2257,9 +2257,9 @@
       "component": "offence",
       "location": "avg",
       "coverage": 0.95,
-      "median": -3.778,
-      "lower": -6.617,
-      "upper": -0.915
+      "median": -3.761,
+      "lower": -6.597,
+      "upper": -0.844
     },
     {
       "team": "Slovakia",
@@ -2267,9 +2267,9 @@
       "component": "defence",
       "location": "avg",
       "coverage": 0.5,
-      "median": -2.541,
-      "lower": -3.546,
-      "upper": -1.574
+      "median": -2.589,
+      "lower": -3.532,
+      "upper": -1.589
     },
     {
       "team": "Slovakia",
@@ -2277,9 +2277,9 @@
       "component": "defence",
       "location": "avg",
       "coverage": 0.8,
-      "median": -2.541,
-      "lower": -4.455,
-      "upper": -0.692
+      "median": -2.589,
+      "lower": -4.464,
+      "upper": -0.749
     },
     {
       "team": "Slovakia",
@@ -2287,9 +2287,9 @@
       "component": "defence",
       "location": "avg",
       "coverage": 0.95,
-      "median": -2.541,
-      "lower": -5.445,
-      "upper": 0.322
+      "median": -2.589,
+      "lower": -5.387,
+      "upper": 0.297
     },
     {
       "team": "Serbia",
@@ -2297,9 +2297,9 @@
       "component": "total",
       "location": "avg",
       "coverage": 0.5,
-      "median": -5.136,
-      "lower": -6.279,
-      "upper": -3.954
+      "median": -5.228,
+      "lower": -6.41,
+      "upper": -4.063
     },
     {
       "team": "Serbia",
@@ -2307,9 +2307,9 @@
       "component": "total",
       "location": "avg",
       "coverage": 0.8,
-      "median": -5.136,
-      "lower": -7.311,
-      "upper": -2.883
+      "median": -5.228,
+      "lower": -7.392,
+      "upper": -3.002
     },
     {
       "team": "Serbia",
@@ -2317,9 +2317,9 @@
       "component": "total",
       "location": "avg",
       "coverage": 0.95,
-      "median": -5.136,
-      "lower": -8.508,
-      "upper": -1.665
+      "median": -5.228,
+      "lower": -8.52,
+      "upper": -1.764
     },
     {
       "team": "Serbia",
@@ -2327,9 +2327,9 @@
       "component": "offence",
       "location": "avg",
       "coverage": 0.5,
-      "median": -3.669,
-      "lower": -4.475,
-      "upper": -2.83
+      "median": -3.635,
+      "lower": -4.432,
+      "upper": -2.809
     },
     {
       "team": "Serbia",
@@ -2337,9 +2337,9 @@
       "component": "offence",
       "location": "avg",
       "coverage": 0.8,
-      "median": -3.669,
-      "lower": -5.19,
-      "upper": -2.099
+      "median": -3.635,
+      "lower": -5.195,
+      "upper": -2.05
     },
     {
       "team": "Serbia",
@@ -2347,9 +2347,9 @@
       "component": "offence",
       "location": "avg",
       "coverage": 0.95,
-      "median": -3.669,
-      "lower": -6.026,
-      "upper": -1.277
+      "median": -3.635,
+      "lower": -6.062,
+      "upper": -1.108
     },
     {
       "team": "Serbia",
@@ -2357,9 +2357,9 @@
       "component": "defence",
       "location": "avg",
       "coverage": 0.5,
-      "median": -1.478,
-      "lower": -2.305,
-      "upper": -0.661
+      "median": -1.602,
+      "lower": -2.433,
+      "upper": -0.788
     },
     {
       "team": "Serbia",
@@ -2367,9 +2367,9 @@
       "component": "defence",
       "location": "avg",
       "coverage": 0.8,
-      "median": -1.478,
-      "lower": -3.021,
-      "upper": 0.091
+      "median": -1.602,
+      "lower": -3.195,
+      "upper": 0
     },
     {
       "team": "Serbia",
@@ -2377,9 +2377,9 @@
       "component": "defence",
       "location": "avg",
       "coverage": 0.95,
-      "median": -1.478,
-      "lower": -3.745,
-      "upper": 0.95
+      "median": -1.602,
+      "lower": -3.94,
+      "upper": 0.884
     }
   ]
 }
