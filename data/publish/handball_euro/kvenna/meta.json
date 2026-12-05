@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "placeholder": false,
-  "generated_at": "2026-12-05T18:48:21Z",
+  "generated_at": "2026-12-05T20:56:32Z",
   "fit_date": "2026-12-05",
   "start_date": "2026-12-03",
   "end_date": "2026-12-20",
@@ -9,21 +9,21 @@
   "n_teams": 24,
   "n_groups": 6,
   "n_draws": 20000,
-  "matches_played": 13,
+  "matches_played": 15,
   "matches_group_total": 36,
   "focus_team": "Iceland",
   "focus_round": "MR",
   "champion_favourite": {
     "team": "Norway",
     "team_is": "Noregur",
-    "p_champion": 0.6103
+    "p_champion": 0.6038
   },
   "model": {
     "engine": "inla",
     "model_version": "ih-v2.0",
     "n_train": 4094,
-    "hfa": 1.204,
-    "sigma_margin": 5.291,
+    "hfa": 1.206,
+    "sigma_margin": 5.292,
     "h2h_reapply": "none"
   }
 }

@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-05T18:48:21Z",
+  "generated_at": "2026-12-05T20:56:32Z",
   "groups": [
     {
       "group": "A",
@@ -21,59 +21,59 @@
           "gf": 61,
           "ga": 48,
           "gd": 13,
-          "proj_points": 5.22,
-          "proj_gd": 14.6,
+          "proj_points": 5.14,
+          "proj_gd": 14.06,
           "p_pos": [
-            0.7218,
-            0.2314,
-            0.0469,
+            0.6042,
+            0.3958,
+            0,
             0
           ],
-          "p_advance": 0.9532
+          "p_advance": 1
         },
         {
           "team": "Slovenia",
           "team_is": "Slóvenía",
           "iso2": "si",
-          "played": 1,
+          "played": 2,
           "won": 1,
-          "drawn": 0,
+          "drawn": 1,
           "lost": 0,
-          "points": 2,
-          "gf": 33,
-          "ga": 29,
+          "points": 3,
+          "gf": 63,
+          "ga": 59,
           "gd": 4,
-          "proj_points": 3.16,
-          "proj_gd": -2.84,
+          "proj_points": 3.86,
+          "proj_gd": 2.94,
           "p_pos": [
-            0.1631,
-            0.1588,
-            0.6644,
-            0.0137
+            0.3958,
+            0.2088,
+            0.3953,
+            0
           ],
-          "p_advance": 0.3219
+          "p_advance": 0.6047
         },
         {
           "team": "Hungary",
           "team_is": "Ungverjaland",
           "iso2": "hu",
-          "played": 1,
+          "played": 2,
           "won": 0,
-          "drawn": 0,
+          "drawn": 1,
           "lost": 1,
-          "points": 0,
-          "gf": 28,
-          "ga": 33,
+          "points": 1,
+          "gf": 58,
+          "ga": 63,
           "gd": -5,
-          "proj_points": 3.48,
-          "proj_gd": 8.8,
+          "proj_points": 2.83,
+          "proj_gd": 3.06,
           "p_pos": [
-            0.1151,
-            0.6067,
-            0.2404,
-            0.0378
+            0,
+            0.3953,
+            0.533,
+            0.0717
           ],
-          "p_advance": 0.7218
+          "p_advance": 0.3953
         },
         {
           "team": "Iceland",
@@ -87,15 +87,15 @@
           "gf": 49,
           "ga": 61,
           "gd": -12,
-          "proj_points": 0.15,
-          "proj_gd": -20.57,
+          "proj_points": 0.17,
+          "proj_gd": -20.06,
           "p_pos": [
             0,
-            0.0032,
-            0.0482,
-            0.9486
+            0,
+            0.0717,
+            0.9284
           ],
-          "p_advance": 0.0032
+          "p_advance": 0
         }
       ]
     },
@@ -119,14 +119,14 @@
           "ga": 23,
           "gd": 7,
           "proj_points": 2.19,
-          "proj_gd": -16.79,
+          "proj_gd": -16.82,
           "p_pos": [
-            0.0008,
-            0.0761,
-            0.9231,
+            0.0006,
+            0.077,
+            0.9224,
             0
           ],
-          "p_advance": 0.0769
+          "p_advance": 0.0775
         },
         {
           "team": "Norway",
@@ -141,10 +141,10 @@
           "ga": 24,
           "gd": 2,
           "proj_points": 5.99,
-          "proj_gd": 43.99,
+          "proj_gd": 44.17,
           "p_pos": [
-            0.9978,
-            0.0019,
+            0.998,
+            0.0016,
             0.0004,
             0
           ],
@@ -163,14 +163,14 @@
           "ga": 26,
           "gd": -2,
           "proj_points": 3.82,
-          "proj_gd": 24.48,
+          "proj_gd": 24.5,
           "p_pos": [
             0.0014,
-            0.922,
-            0.0765,
+            0.9214,
+            0.0771,
             0.0001
           ],
-          "p_advance": 0.9234
+          "p_advance": 0.9228
         },
         {
           "team": "North Macedonia",
@@ -185,12 +185,12 @@
           "ga": 30,
           "gd": -7,
           "proj_points": 0,
-          "proj_gd": -51.68,
+          "proj_gd": -51.85,
           "p_pos": [
             0,
             0,
             0.0001,
-            0.9999
+            0.9998
           ],
           "p_advance": 0
         }
@@ -207,45 +207,23 @@
           "team": "Denmark",
           "team_is": "Danmörk",
           "iso2": "dk",
-          "played": 1,
-          "won": 1,
+          "played": 2,
+          "won": 2,
           "drawn": 0,
           "lost": 0,
-          "points": 2,
-          "gf": 36,
-          "ga": 23,
-          "gd": 13,
-          "proj_points": 5.99,
-          "proj_gd": 48.53,
+          "points": 4,
+          "gf": 76,
+          "ga": 39,
+          "gd": 37,
+          "proj_points": 6,
+          "proj_gd": 56.38,
           "p_pos": [
-            0.9997,
-            0.0003,
+            1,
+            0,
             0,
             0
           ],
           "p_advance": 1
-        },
-        {
-          "team": "Turkey",
-          "team_is": "Tyrkland",
-          "iso2": "tr",
-          "played": 1,
-          "won": 1,
-          "drawn": 0,
-          "lost": 0,
-          "points": 2,
-          "gf": 24,
-          "ga": 22,
-          "gd": 2,
-          "proj_points": 2.14,
-          "proj_gd": -23.95,
-          "p_pos": [
-            0.0003,
-            0.0575,
-            0.9422,
-            0
-          ],
-          "p_advance": 0.0578
         },
         {
           "team": "Spain",
@@ -259,15 +237,37 @@
           "gf": 56,
           "ga": 57,
           "gd": -1,
-          "proj_points": 3.87,
-          "proj_gd": 7.94,
+          "proj_points": 3.9,
+          "proj_gd": 8.88,
           "p_pos": [
             0,
-            0.9422,
-            0.0578,
+            0.9598,
+            0.0402,
             0
           ],
-          "p_advance": 0.9422
+          "p_advance": 0.9598
+        },
+        {
+          "team": "Turkey",
+          "team_is": "Tyrkland",
+          "iso2": "tr",
+          "played": 2,
+          "won": 1,
+          "drawn": 0,
+          "lost": 1,
+          "points": 2,
+          "gf": 40,
+          "ga": 62,
+          "gd": -22,
+          "proj_points": 2.1,
+          "proj_gd": -31.88,
+          "p_pos": [
+            0,
+            0.0402,
+            0.9598,
+            0
+          ],
+          "p_advance": 0.0402
         },
         {
           "team": "Greece",
@@ -282,7 +282,7 @@
           "ga": 57,
           "gd": -14,
           "proj_points": 0,
-          "proj_gd": -32.52,
+          "proj_gd": -33.38,
           "p_pos": [
             0,
             0,
@@ -313,14 +313,14 @@
           "ga": 20,
           "gd": 13,
           "proj_points": 5.74,
-          "proj_gd": 31.14,
+          "proj_gd": 31.17,
           "p_pos": [
-            0.9326,
-            0.0625,
-            0.0036,
-            0.0013
+            0.933,
+            0.0624,
+            0.0034,
+            0.0012
           ],
-          "p_advance": 0.995
+          "p_advance": 0.9954
         },
         {
           "team": "Croatia",
@@ -334,15 +334,15 @@
           "gf": 26,
           "ga": 25,
           "gd": 1,
-          "proj_points": 3.19,
-          "proj_gd": -7.18,
+          "proj_points": 3.17,
+          "proj_gd": -7.28,
           "p_pos": [
-            0.0548,
-            0.491,
-            0.3477,
-            0.1065
+            0.0534,
+            0.486,
+            0.3522,
+            0.1084
           ],
-          "p_advance": 0.5458
+          "p_advance": 0.5394
         },
         {
           "team": "Austria",
@@ -356,15 +356,15 @@
           "gf": 25,
           "ga": 26,
           "gd": -1,
-          "proj_points": 0.94,
-          "proj_gd": -11.98,
+          "proj_points": 0.93,
+          "proj_gd": -12.04,
           "p_pos": [
-            0.0112,
-            0.1041,
-            0.2991,
-            0.5857
+            0.012,
+            0.1033,
+            0.2972,
+            0.5874
           ],
-          "p_advance": 0.1152
+          "p_advance": 0.1154
         },
         {
           "team": "Czech Republic",
@@ -378,15 +378,15 @@
           "gf": 20,
           "ga": 33,
           "gd": -13,
-          "proj_points": 2.14,
-          "proj_gd": -11.97,
+          "proj_points": 2.16,
+          "proj_gd": -11.86,
           "p_pos": [
             0.0015,
-            0.3424,
-            0.3496,
-            0.3065
+            0.3482,
+            0.3472,
+            0.303
           ],
-          "p_advance": 0.344
+          "p_advance": 0.3497
         }
       ]
     },
@@ -410,7 +410,7 @@
           "ga": 17,
           "gd": 13,
           "proj_points": 5.93,
-          "proj_gd": 41.27,
+          "proj_gd": 41.1,
           "p_pos": [
             0.9844,
             0.0153,
@@ -431,15 +431,15 @@
           "gf": 0,
           "ga": 0,
           "gd": 0,
-          "proj_points": 2.37,
+          "proj_points": 2.36,
           "proj_gd": -7.84,
           "p_pos": [
             0.0147,
-            0.3052,
-            0.5366,
-            0.1436
+            0.3001,
+            0.5394,
+            0.1457
           ],
-          "p_advance": 0.3199
+          "p_advance": 0.3148
         },
         {
           "team": "Ukraine",
@@ -454,14 +454,14 @@
           "ga": 0,
           "gd": 0,
           "proj_points": 0.54,
-          "proj_gd": -31.56,
+          "proj_gd": -31.51,
           "p_pos": [
-            0.0006,
-            0.0339,
-            0.1512,
-            0.8144
+            0.0007,
+            0.0332,
+            0.1526,
+            0.8136
           ],
-          "p_advance": 0.0345
+          "p_advance": 0.0338
         },
         {
           "team": "Poland",
@@ -475,15 +475,15 @@
           "gf": 17,
           "ga": 30,
           "gd": -13,
-          "proj_points": 3.16,
-          "proj_gd": -1.87,
+          "proj_points": 3.18,
+          "proj_gd": -1.74,
           "p_pos": [
-            0.0003,
-            0.6456,
-            0.3122,
-            0.042
+            0.0001,
+            0.6514,
+            0.3078,
+            0.0406
           ],
-          "p_advance": 0.6458
+          "p_advance": 0.6516
         }
       ]
     },
@@ -507,36 +507,14 @@
           "ga": 23,
           "gd": 6,
           "proj_points": 5.93,
-          "proj_gd": 31,
+          "proj_gd": 31.11,
           "p_pos": [
-            0.9965,
-            0.0029,
-            0.0004,
-            0.0002
+            0.997,
+            0.0026,
+            0.0003,
+            0.0001
           ],
-          "p_advance": 0.9994
-        },
-        {
-          "team": "Serbia",
-          "team_is": "Serbía",
-          "iso2": "rs",
-          "played": 1,
-          "won": 0,
-          "drawn": 1,
-          "lost": 0,
-          "points": 1,
-          "gf": 22,
-          "ga": 22,
-          "gd": 0,
-          "proj_points": 1.13,
-          "proj_gd": -22.22,
-          "p_pos": [
-            0.0014,
-            0.0384,
-            0.4664,
-            0.4938
-          ],
-          "p_advance": 0.0398
+          "p_advance": 0.9996
         },
         {
           "team": "Slovakia",
@@ -551,14 +529,36 @@
           "ga": 22,
           "gd": 0,
           "proj_points": 1.14,
-          "proj_gd": -22.34,
+          "proj_gd": -22.36,
           "p_pos": [
-            0.0015,
-            0.0395,
-            0.4578,
-            0.5012
+            0.0013,
+            0.0406,
+            0.4616,
+            0.4965
           ],
-          "p_advance": 0.041
+          "p_advance": 0.0418
+        },
+        {
+          "team": "Serbia",
+          "team_is": "Serbía",
+          "iso2": "rs",
+          "played": 1,
+          "won": 0,
+          "drawn": 1,
+          "lost": 0,
+          "points": 1,
+          "gf": 22,
+          "ga": 22,
+          "gd": 0,
+          "proj_points": 1.13,
+          "proj_gd": -22.33,
+          "p_pos": [
+            0.0013,
+            0.0387,
+            0.4612,
+            0.4988
+          ],
+          "p_advance": 0.04
         },
         {
           "team": "Sweden",
@@ -573,14 +573,14 @@
           "ga": 29,
           "gd": -6,
           "proj_points": 3.8,
-          "proj_gd": 13.56,
+          "proj_gd": 13.58,
           "p_pos": [
-            0.0006,
-            0.9192,
-            0.0754,
-            0.0048
+            0.0004,
+            0.9182,
+            0.0769,
+            0.0046
           ],
-          "p_advance": 0.9198
+          "p_advance": 0.9186
         }
       ]
     }
