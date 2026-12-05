@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-05T17:09:00Z",
+  "generated_at": "2026-12-05T17:54:18Z",
   "fit_date": "2026-12-05",
   "state_as_of": "2026-12-01",
   "data_through": "2026-10-13",
@@ -373,19 +373,19 @@
     },
     {
       "tie": 4,
-      "status": "first_leg_played",
+      "status": "decided",
       "team_a": "Wales",
       "team_a_is": "Wales",
       "rank_a": 20,
       "team_b": "Norway",
       "team_b_is": "Noregur",
       "rank_b": 6,
-      "winner": null,
-      "winner_is": null,
-      "p_a": 0.0607,
-      "p_b": 0.9393,
-      "p_a_interval": [0.0116, 0.147],
-      "p_b_interval": [0.853, 0.9884],
+      "winner": "Norway",
+      "winner_is": "Noregur",
+      "p_a": 0,
+      "p_b": 1,
+      "p_a_interval": [0, 0],
+      "p_b_interval": [1, 1],
       "legs": [
         {
           "leg": 1,
@@ -405,125 +405,22 @@
           "home_is": "Noregur",
           "away": "Wales",
           "away_is": "Wales",
-          "played": false,
-          "goals_home": null,
-          "goals_away": null,
-          "p_home": 0.6959,
-          "p_draw": 0.1912,
-          "p_away": 0.1129,
-          "xg_home": 2.049,
-          "xg_away": 0.612,
-          "scorelines": [
-            {
-              "home_goals": 1,
-              "away_goals": 0,
-              "p": 0.1412
-            },
-            {
-              "home_goals": 2,
-              "away_goals": 0,
-              "p": 0.1407
-            },
-            {
-              "home_goals": 3,
-              "away_goals": 0,
-              "p": 0.0981
-            },
-            {
-              "home_goals": 1,
-              "away_goals": 1,
-              "p": 0.0871
-            },
-            {
-              "home_goals": 2,
-              "away_goals": 1,
-              "p": 0.0832
-            },
-            {
-              "home_goals": 0,
-              "away_goals": 0,
-              "p": 0.0744
-            },
-            {
-              "home_goals": 3,
-              "away_goals": 1,
-              "p": 0.0557
-            },
-            {
-              "home_goals": 4,
-              "away_goals": 0,
-              "p": 0.0538
-            },
-            {
-              "home_goals": 0,
-              "away_goals": 1,
-              "p": 0.048
-            },
-            {
-              "home_goals": 4,
-              "away_goals": 1,
-              "p": 0.0293
-            }
-          ]
+          "played": true,
+          "goals_home": 7,
+          "goals_away": 0,
+          "extra_time": false,
+          "penalties_home": null,
+          "penalties_away": null
         }
       ],
-      "decided_by": {
-        "a_regulation": 0.0302,
-        "a_extra_time": 0.01,
-        "a_penalties": 0.0204,
-        "b_regulation": 0.8871,
-        "b_extra_time": 0.0317,
-        "b_penalties": 0.0204
-      },
-      "p_extra_time": 0.0826,
-      "p_penalties": 0.0409,
-      "aggregate_margin": [
-        {
-          "margin_a": "<= -5",
-          "p": 0.1164
-        },
-        {
-          "margin_a": "-4",
-          "p": 0.1313
-        },
-        {
-          "margin_a": "-3",
-          "p": 0.2055
-        },
-        {
-          "margin_a": "-2",
-          "p": 0.2428
-        },
-        {
-          "margin_a": "-1",
-          "p": 0.1912
-        },
-        {
-          "margin_a": "0",
-          "p": 0.0826
-        },
-        {
-          "margin_a": "1",
-          "p": 0.0239
-        },
-        {
-          "margin_a": "2",
-          "p": 0.0052
-        },
-        {
-          "margin_a": "3",
-          "p": 0.0009
-        },
-        {
-          "margin_a": "4",
-          "p": 0.0001
-        },
-        {
-          "margin_a": ">= 5",
-          "p": 0
-        }
-      ],
-      "after_first_leg": null
+      "decided_by": null,
+      "p_extra_time": null,
+      "p_penalties": null,
+      "aggregate_margin": null,
+      "after_first_leg": null,
+      "aggregate_a": 1,
+      "aggregate_b": 9,
+      "decided_in": "regulation"
     },
     {
       "tie": 5,
@@ -949,8 +846,8 @@
       "team": "Norway",
       "team_is": "Noregur",
       "rank": 6,
-      "p_win": 0.9393,
-      "p_direct": 0.9393,
+      "p_win": 1,
+      "p_direct": 1,
       "p_interconf_playoff": 0
     },
     {
@@ -998,15 +895,15 @@
       "team_is": "Austurríki",
       "rank": 12,
       "p_win": 1,
-      "p_direct": 0.2488,
-      "p_interconf_playoff": 0.7512
+      "p_direct": 0.2003,
+      "p_interconf_playoff": 0.7997
     },
     {
       "team": "Slovenia",
       "team_is": "Slóvenía",
       "rank": 13,
       "p_win": 0.0006,
-      "p_direct": 0.0002,
+      "p_direct": 0.0001,
       "p_interconf_playoff": 0.0005
     },
     {
@@ -1014,8 +911,8 @@
       "team_is": "Pólland",
       "rank": 14,
       "p_win": 0.1327,
-      "p_direct": 0.0179,
-      "p_interconf_playoff": 0.1148
+      "p_direct": 0.0104,
+      "p_interconf_playoff": 0.1223
     },
     {
       "team": "Ukraine",
@@ -1053,9 +950,9 @@
       "team": "Wales",
       "team_is": "Wales",
       "rank": 20,
-      "p_win": 0.0607,
-      "p_direct": 0.0047,
-      "p_interconf_playoff": 0.056
+      "p_win": 0,
+      "p_direct": 0,
+      "p_interconf_playoff": 0
     },
     {
       "team": "Finland",
