@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-05T19:00:49Z",
+  "generated_at": "2026-12-05T19:31:31Z",
   "fit_date": "2026-12-05",
   "state_as_of": "2026-12-01",
   "data_through": "2026-10-13",
@@ -14,15 +14,15 @@
   "ties": [
     {
       "tie": 1,
-      "status": "first_leg_played",
+      "status": "decided",
       "team_a": "Ukraine",
       "team_a_is": "Úkraína",
       "rank_a": 16,
       "team_b": "England",
       "team_b_is": "England",
       "rank_b": 5,
-      "winner": null,
-      "winner_is": null,
+      "winner": "England",
+      "winner_is": "England",
       "p_a": 0,
       "p_b": 1,
       "p_a_interval": [0, 0],
@@ -46,125 +46,22 @@
           "home_is": "England",
           "away": "Ukraine",
           "away_is": "Úkraína",
-          "played": false,
-          "goals_home": null,
-          "goals_away": null,
-          "p_home": 0.9335,
-          "p_draw": 0.0513,
-          "p_away": 0.0152,
-          "xg_home": 3.844,
-          "xg_away": 0.337,
-          "scorelines": [
-            {
-              "home_goals": 3,
-              "away_goals": 0,
-              "p": 0.1376
-            },
-            {
-              "home_goals": 4,
-              "away_goals": 0,
-              "p": 0.1295
-            },
-            {
-              "home_goals": 2,
-              "away_goals": 0,
-              "p": 0.1138
-            },
-            {
-              "home_goals": 5,
-              "away_goals": 0,
-              "p": 0.1009
-            },
-            {
-              "home_goals": 6,
-              "away_goals": 0,
-              "p": 0.0679
-            },
-            {
-              "home_goals": 1,
-              "away_goals": 0,
-              "p": 0.0651
-            },
-            {
-              "home_goals": 3,
-              "away_goals": 1,
-              "p": 0.0467
-            },
-            {
-              "home_goals": 4,
-              "away_goals": 1,
-              "p": 0.0425
-            },
-            {
-              "home_goals": 7,
-              "away_goals": 0,
-              "p": 0.0405
-            },
-            {
-              "home_goals": 2,
-              "away_goals": 1,
-              "p": 0.0399
-            }
-          ]
+          "played": true,
+          "goals_home": 3,
+          "goals_away": 0,
+          "extra_time": false,
+          "penalties_home": null,
+          "penalties_away": null
         }
       ],
-      "decided_by": {
-        "a_regulation": 0,
-        "a_extra_time": 0,
-        "a_penalties": 0,
-        "b_regulation": 1,
-        "b_extra_time": 0,
-        "b_penalties": 0
-      },
-      "p_extra_time": 0,
-      "p_penalties": 0,
-      "aggregate_margin": [
-        {
-          "margin_a": "<= -5",
-          "p": 0.9335
-        },
-        {
-          "margin_a": "-4",
-          "p": 0.0513
-        },
-        {
-          "margin_a": "-3",
-          "p": 0.0128
-        },
-        {
-          "margin_a": "-2",
-          "p": 0.0021
-        },
-        {
-          "margin_a": "-1",
-          "p": 0.0003
-        },
-        {
-          "margin_a": "0",
-          "p": 0
-        },
-        {
-          "margin_a": "1",
-          "p": 0
-        },
-        {
-          "margin_a": "2",
-          "p": 0
-        },
-        {
-          "margin_a": "3",
-          "p": 0
-        },
-        {
-          "margin_a": "4",
-          "p": 0
-        },
-        {
-          "margin_a": ">= 5",
-          "p": 0
-        }
-      ],
-      "after_first_leg": null
+      "decided_by": null,
+      "p_extra_time": null,
+      "p_penalties": null,
+      "aggregate_margin": null,
+      "after_first_leg": null,
+      "aggregate_a": 0,
+      "aggregate_b": 7,
+      "decided_in": "regulation"
     },
     {
       "tie": 2,
