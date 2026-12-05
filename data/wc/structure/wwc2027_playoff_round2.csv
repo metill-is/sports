@@ -1,6 +1,6 @@
 team_a,team_b,rank_a,rank_b,leg1_venue,leg2_venue,leg1_date,leg2_date,leg1_goals_a,leg1_goals_b,winner,leg2_goals_a,leg2_goals_b,leg2_pens_a,leg2_pens_b,decided_in
 Ukraine,England,16,5,0,1,2026-12-01,2026-12-05,0,4,England,0,3,,,regulation
-Finland,Italy,21,8,1,1,2026-12-01,2026-12-05,0,1,,,,,,
+Finland,Italy,21,8,1,1,2026-12-01,2026-12-05,0,1,Italy,0,2,,,regulation
 Portugal,Iceland,18,11,1,1,2026-12-01,2026-12-05,1,2,Iceland,1,3,,,regulation
 Wales,Norway,20,6,1,1,2026-12-01,2026-12-05,1,2,Norway,0,7,,,regulation
 Switzerland,Austria,17,12,1,1,2026-12-01,2026-12-05,0,1,Austria,1,1,,,regulation
